@@ -5,21 +5,21 @@ Le serveur (un vieux PC avec l'écran presque mort) tourne sur Proxmox, mais il 
 
 **La Réponse Technique (Confirmée en Prod) :**
 - **Hardware de Survie :** Adaptateur USB-C Ethernet (MAC whitelistée) et SSD de 1 To pour les performances E/S.
-- **Topologie Réelle :** IP Publique Ecole `129.104.234.138` avec un masque large en `/22` (segment réseau institutionnel vaste).
+- **Topologie Réelle :** IP Publique Ecole `<IP_PVE_LAN>` avec un masque large en `/22` (segment réseau institutionnel vaste).
 - **Sécurisation Initiale :** 
     - Sécurisation de l'accès SSH : port `2222` pour réduire le bruit des bots.
     - Authentification par clé SSH uniquement. (Voir [Sécurité 3 : Le Bouclier d'Inactivité (Auto-Logout & SSH)](https://kpihx-labs.github.io/presentation/#/tutos_live/security/3-bouclier-inactivite-ssh.md))
     - Désactivation du login `root` direct.
-    - Création de l’utilisateur `ivann` avec droits `sudo`.
+    - Création de l’utilisateur `kpihx` avec droits `sudo`.
     - Ajout des clés publiques de tous les appareils dans les `authorized_keys`.
 - **Le "Hack" de la Confiance :** Ajustement du `SECLEVEL=0` d'OpenSSL dans Debian 12 pour forcer la compatibilité avec les chiffrements anciens du Radius de l'X (EAP-TTLS / PAP).
 - **Le Routeur Fantôme :** Proxmox ne se contente pas d'héberger, il route via `vmbr1` (NAT) avec Masquerading via `iptables` pour donner l'accès au LXC `10.10.10.10` sans exposer sa MAC.
 
 ## 🧱 Ingénierie de la Connexion (@.ssh/config)
 Pour simplifier l’accès à travers cette jungle réseau, un `.ssh/config` propre a été construit (vérifié via `kpihx-labs-ui`) :
-- **Host `homelab` :** Atteint Proxmox directement (`homelab.local`, User `ivann`, Port `2222`).
-- **Host `docker-host` :** Passe automatiquement par Proxmox via `ProxyJump` pour atteindre le conteneur interne (`10.10.10.10`) avec `ForwardAgent yes`. (Voir [Tuto 2 : Mise sur pied du Docker-Host et Routage Intelligent](https://kpihx-labs.github.io/presentation/#/tutos_live/2-mise-en-place-docker-host.md))
-- **Sur PC :** Utilisation d'**Avahi** (mDNS) pour résoudre `homelab.local` malgré les changements d’IP.
+- **Host `pve` :** Atteint Proxmox directement (`pve.local`, User `kpihx`, Port `2222`).
+- **Host `homelab` :** Passe automatiquement par Proxmox via `ProxyJump` pour atteindre le conteneur interne (`10.10.10.10`) avec `ForwardAgent yes`. (Voir [Tuto 2 : Mise sur pied du Docker-Host et Routage Intelligent](https://kpihx-labs.github.io/presentation/#/tutos_live/2-mise-en-place-homelab.md))
+- **Sur PC :** Utilisation d'**Avahi** (mDNS) pour résoudre `pve.local` malgré les changements d’IP.
 - **Sur Android (Le Hack) :** Impossible d’utiliser mDNS sans être root. Un script **Termux** a donc été écrit. (Voir [Annexe 2 : Termux SSH Homelab Toolkit](https://kpihx-labs.github.io/presentation/#/tutos_live/annexes/2-termux-ssh-toolkit.md))
 
 ## 🔧 Stabiliser l’instable : Le Network Watchdog
@@ -59,10 +59,10 @@ Avant même de s'attaquer à Tailscale ou Cloudflare, il fallait industrialiser 
 
 - **Organisation :** Création d'une organisation GitHub publique et d'un groupe GitLab privé.
 - **Sécurité :** Configuration de clés SSH distinctes et génération d'un token GitLab.
-- **Runner Local :** Installation d'un **GitLab Runner** directement sur le `docker-host`.
+- **Runner Local :** Installation d'un **GitLab Runner** directement sur le `homelab`.
 - **Structure des Projets :** Définition de variables secrètes globales, structuration avec des templates Docker, `docker-compose.yml`, `.gitignore`, `.dockerignore`, et parfois un `Makefile`.
 - **Pipelines (Jobs) :** Chaque pipeline GitLab comporte au moins deux jobs :
-    1.  Un pour déployer sur le homelab (injection du `.env`, `docker compose up -d --build`).
+    1.  Un pour déployer sur le pve (injection du `.env`, `docker compose up -d --build`).
     2.  Un autre pour synchroniser automatiquement le dépôt privé vers GitHub pour le portfolio.
 
 ## 🌐 L'Abstraction DNS et le Réseau Overlay (Tailscale + AdGuard)
@@ -86,7 +86,7 @@ Pour exposer certains services au public, Tailscale Funnel a d'abord été envis
 
 **Le Déploiement Cloudflare :**
 - Achat du domaine **`kpihx-labs.com`**.
-- Déploiement d'un conteneur **Cloudflare Tunnel** dans le `docker-host` (forçage du protocole `http2` pour traverser le proxy de l'X).
+- Déploiement d'un conteneur **Cloudflare Tunnel** dans le `homelab` (forçage du protocole `http2` pour traverser le proxy de l'X).
 - Configuration de **Cloudflare Zero Trust** pour gérer les DNS publics et l'accès.
 - **Rôle des Certificats :** Cloudflare gère les certificats publics, Traefik gère les certificats internes (ou via DNS Challenge), et tout passe proprement par le tunnel.
 
@@ -94,7 +94,7 @@ Pour exposer certains services au public, Tailscale Funnel a d'abord été envis
 - Test de l'accès *on-host* (authentification par email).
 - Mise en place de l'**OAuth Google** pour un service de test : `whoami.kpihx-labs.com`.
 - **Le Flux :** Google renvoie un token contenant l’email ➔ Cloudflare vérifie l’autorisation ➔ Traefik route vers le conteneur `whoami`.
-- Le même service existe en local (`whoami.homelab`) pour tester la cohérence interne/externe.
+- Le même service existe en local (`whoami.pve`) pour tester la cohérence interne/externe.
 - Ce test a validé toute la chaîne : local, proxy de l'X, DNS interne, DNS public, tunnel, certificats, authentification.
 
 ## 🤖 n8n : Le Cerveau d'Orchestration Privé
@@ -104,7 +104,7 @@ Le lab possède désormais une instance **`n8n` de production** qui sert de colo
 n8n.kpihx-labs.com
 -> cockpit privé principal
 
-n8n.homelab
+n8n.pve
 -> fallback privé
 ```
 
@@ -119,7 +119,7 @@ Accessibles via `https://service.kpihx-labs.com` avec protection **Google OAuth*
 - **kpihx-portal** : Page d'accueil centralisée du lab.
 
 ### 🔐 Pilier Privé (Accessibles via Tailscale uniquement)
-Accessibles via `https://service.kpihx-labs.com` (Souverain) ou `.homelab` (Local) :
+Accessibles via `https://service.kpihx-labs.com` (Souverain) ou `.pve` (Local) :
 - **vaultwarden** : Coffre-fort de mots de passe (Certifié SSL Let's Encrypt Production).
 - **polytask** : Gestionnaire de tâches IA.
 - **whoami** : Service de test de headers et routage.

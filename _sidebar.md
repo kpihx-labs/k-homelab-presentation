@@ -1,5 +1,6 @@
 - **Général**
   - [🏠 Accueil](/README.md)
+  - [🎾 Rome Masters 2026](/rome-masters-2026.md)
   - [🔭 Vision](/VISION.md)
   - [🏗️ État de l'Art](/STATE_OF_THE_ART.md)
   - [🕒 Évolution](/EVOLUTION.md)
@@ -10,7 +11,7 @@
 
 - **Tutos Live**
   - [1. Déploiement Proxmox 802.1X](/tutos_live/1-deploiement-proxmox-8021x.md)
-  - [2. Docker-Host & Routage Traefik](/tutos_live/2-mise-en-place-docker-host.md)
+  - [2. Docker-Host & Routage Traefik](/tutos_live/2-mise-en-place-homelab.md)
   - [3. Industrialisation CI/CD DevOps](/tutos_live/3-industrialisation-devops.md)
   - [4. Réseau Overlay Tailscale & DNS](/tutos_live/4-reseau-overlay-tailscale.md)
   - [5. Exposition Cloudflare Zero Trust](/tutos_live/5-exposition-publique-cloudflare.md)

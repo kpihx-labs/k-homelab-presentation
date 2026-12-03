@@ -14,11 +14,11 @@
 ## 🛡️ PHASE 1 : SÉCURISATION DE L'ACCÈS (SUR L'HÔTE PROXMOX)
 
 ### 🤔 Pourquoi faire cela ?
-L'usage direct du compte `root` est dangereux. Nous créons un compte administrateur dédié (`ivann`) et bloquons l'accès root à distance.
+L'usage direct du compte `root` est dangereux. Nous créons un compte administrateur dédié (`kpihx`) et bloquons l'accès root à distance.
 
 **1. Création de l'utilisateur et privilèges (en root) :**
 ```bash
-adduser ivann
+adduser kpihx
 # Entrez un mot de passe fort à la demande.
 ```
 
@@ -29,17 +29,17 @@ apt update && apt install sudo -y
 
 **3. Élévation de privilèges :**
 ```bash
-usermod -aG sudo ivann
+usermod -aG sudo kpihx
 ```
 
 **4. Transfert de la clé SSH existante :**
 Pour ne pas perdre l'accès, on copie la clé autorisée de root vers le nouvel utilisateur.
 ```bash
-mkdir -p /home/ivann/.ssh
-cp /root/.ssh/authorized_keys /home/ivann/.ssh/
-chown -R ivann:ivann /home/ivann/.ssh
-chmod 700 /home/ivann/.ssh
-chmod 600 /home/ivann/.ssh/authorized_keys
+mkdir -p /home/kpihx/.ssh
+cp /root/.ssh/authorized_keys /home/kpihx/.ssh/
+chown -R kpihx:kpihx /home/kpihx/.ssh
+chmod 700 /home/kpihx/.ssh
+chmod 600 /home/kpihx/.ssh/authorized_keys
 ```
 
 **5. Durcissement SSH :**
@@ -58,7 +58,7 @@ systemctl restart ssh
 
 ## 🛡️ PHASE 1-BIS : CONFIGURATION LOCALE (SUR VOTRE PC)
 
-Il faut désormais configurer votre PC pour utiliser l'utilisateur `ivann` pour le bastion (l'hôte), tout en gardant `root` pour les conteneurs LXC (standard LXC).
+Il faut désormais configurer votre PC pour utiliser l'utilisateur `kpihx` pour le bastion (l'hôte), tout en gardant `root` pour les conteneurs LXC (standard LXC).
 
 **Fichier :** `~/.ssh/config`
 *   **Template complet :** [https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/ssh_config](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/ssh_config)
@@ -100,7 +100,7 @@ ssh-add ~/.ssh/id_ed25519_gitlab
 
 ---
 
-## ⚙️ PHASE 4 : INSTALLATION DU GITLAB RUNNER (SUR DOCKER HOST)
+## ⚙️ PHASE 4 : INSTALLATION DU GITLAB RUNNER (SUR HOMELAB)
 
 Le Runner est l'agent qui exécute vos pipelines de déploiement directement sur votre serveur.
 
@@ -123,8 +123,8 @@ gitlab-runner register \
   --url "https://gitlab.com" \
   --token "VOTRE-GLRT-TOKEN" \
   --executor "shell" \
-  --description "Homelab Docker Host" \
-  --tag-list "homelab"
+  --description "Homelab Cloud" \
+  --tag-list "pve"
 ```
 
 ---
@@ -151,7 +151,7 @@ Créez le fichier `.gitlab-ci.yml` à la racine de votre projet sur votre PC.
 1.  **Rapatriement via SCP :** (Le tunnel `ssh/config` gère le rebond automatiquement)
 ```bash
 mkdir -p ~/Projets/polytask && cd ~/Projets/polytask
-scp -r docker-host:/root/polytask/* .
+scp -r homelab:/root/polytask/* .
 ```
 
 2.  **Initialisation Git & Nettoyage :**
@@ -169,5 +169,79 @@ git add .
 git commit -m "Migration: Import initial depuis Homelab"
 git push -u origin main
 ```
+
+---
+
+## 🔒 PHASE 7 : L'ÈRE SOUVERAINE (ACCÈS SANS FRICTION & HTTPS)
+
+**Le Problème :** L'accès à Proxmox et Portainer obligeait à utiliser des tunnels SSH ou à accepter des erreurs SSL "rouges". Tailscale aidait, mais les URLs étaient complexes. 
+
+**La Solution :** Un Reverse Proxy (Traefik) avec **DNS Challenge (DNS-01)**. Traefik prouve la propriété du domaine via Cloudflare et obtient un certificat SSL valide sans ouvrir le port 80.
+
+### 1️⃣ Préparation du Serveur (homelab)
+Connectez-vous en `root` sur votre cloud souverain et créez le dossier de configuration dynamique :
+```bash
+mkdir -p /root/traefik/dynamic
+```
+*Pourquoi ?* Ce dossier permet d'ajouter des règles de routage pour des machines **extérieures** à Docker (comme Proxmox) sans redémarrer Traefik.
+
+### 2️⃣ Mise à jour de Traefik (Portainer)
+Dans l'éditeur de votre Stack Traefik, ajoutez le support du "File Provider" :
+
+**Volumes :**
+```yaml
+      - /root/traefik/dynamic:/etc/traefik/dynamic
+```
+
+**Commandes :**
+```yaml
+      - "--providers.file.directory=/etc/traefik/dynamic"
+      - "--providers.file.watch=true"
+```
+*Pourquoi ?* `watch=true` permet à Traefik de détecter instantanément tout nouveau fichier dans le dossier.
+
+### 3️⃣ Configuration du Proxy Proxmox
+Créez le fichier `/root/traefik/dynamic/proxmox-proxy.yml` :
+```yaml
+http:
+  services:
+    proxmox-service:
+      loadBalancer:
+        servers:
+          - url: "https://<IP_PVE_LAN>:8006" # IP LAN du serveur PVE
+        serversTransport: "pveTransport"
+
+  serversTransports:
+    pveTransport:
+      insecureSkipVerify: true # Accepte le certificat interne de PVE
+
+  routers:
+    pve-router:
+      rule: "Host(`proxmox.kpihx-labs.com`)"
+      service: "proxmox-service"
+      entryPoints: [websecure]
+      tls: { certResolver: "myresolver" }
+```
+
+### 4️⃣ Configuration du Proxy Portainer
+Créez le fichier `/root/traefik/dynamic/portainer-proxy.yml` :
+```yaml
+http:
+  services:
+    portainer-service:
+      loadBalancer:
+        servers:
+          - url: "https://portainer:9443" # Nom du conteneur dans le réseau Docker
+        serversTransport: "pveTransport"
+
+  routers:
+    portainer-router:
+      rule: "Host(`portainer.kpihx-labs.com`)"
+      service: "portainer-service"
+      entryPoints: [websecure]
+      tls: { certResolver: "myresolver" }
+```
+
+**Résultat :** Vos outils d'administration sont désormais accessibles en HTTPS propre via `proxmox.kpihx-labs.com` et `portainer.kpihx-labs.com`.
 
 

@@ -6,7 +6,7 @@
 1.  Il existe déjà un PostgreSQL de production sur le serveur. On ne veut pas déployer une base supplémentaire juste pour `n8n`.
 2.  On veut un double accès cohérent avec la philosophie du lab :
     *   **principal privé certifié** : `n8n.kpihx-labs.com`
-    *   **fallback privé** : `n8n.homelab`
+    *   **fallback privé** : `n8n.pve`
 3.  Il faut garder l'éditeur `n8n` privé tout en préparant plus tard des webhooks publics séparés.
 
 ---
@@ -19,7 +19,7 @@ On ne déploie pas `n8n` comme un mini-service isolé. On le déploie comme un *
 n8n.kpihx-labs.com
 -> route privée principale
 
-n8n.homelab
+n8n.pve
 -> route de secours
 
 ```
@@ -74,7 +74,7 @@ Le stack `n8n` doit être très petit :
 *   aucun PostgreSQL embarqué
 *   labels Traefik pour :
     *   `n8n.kpihx-labs.com`
-    *   `n8n.homelab`
+    *   `n8n.pve`
 
 **Template à utiliser :**
 [n8n.docker-compose.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/n8n.docker-compose.yaml)
@@ -86,7 +86,7 @@ Traefik
   |
   +--> n8n.kpihx-labs.com  (private trusted)
   |
-  +--> n8n.homelab         (private fallback)
+  +--> n8n.pve         (private fallback)
 ```
 
 ---
@@ -119,7 +119,7 @@ Parce qu'elle permet :
 Les validations minimales après déploiement sont :
 
 1.  ouvrir `https://n8n.kpihx-labs.com`
-2.  vérifier que `https://n8n.homelab` répond aussi
+2.  vérifier que `https://n8n.pve` répond aussi
 3.  confirmer que l'owner setup s'affiche
 4.  générer une API key
 5.  vérifier que l'API `https://n8n.kpihx-labs.com/api/v1` répond

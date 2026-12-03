@@ -4,7 +4,7 @@ This directory contains the step-by-step implementation guides for KpihX Labs. T
 
 ### 🏗️ Core Infrastructure
 - [1. Déploiement Proxmox sur Réseau Sécurisé (802.1X Filaire)](https://kpihx-labs.github.io/presentation/#/tutos_live/1-deploiement-proxmox-8021x.md)
-- [2. Mise sur pied du Docker-Host et Routage Intelligent](https://kpihx-labs.github.io/presentation/#/tutos_live/2-mise-en-place-docker-host.md)
+- [2. Mise sur pied du Docker-Host et Routage Intelligent](https://kpihx-labs.github.io/presentation/#/tutos_live/2-mise-en-place-homelab.md)
 - [3. Industrialisation, Sécurité et DevOps](https://kpihx-labs.github.io/presentation/#/tutos_live/3-industrialisation-devops.md)
 - [4. Réseau Overlay et DNS Privé (Tailscale & AdGuard)](https://kpihx-labs.github.io/presentation/#/tutos_live/4-reseau-overlay-tailscale.md)
 - [5. Exposition Publique et Zero Trust (Cloudflare)](https://kpihx-labs.github.io/presentation/#/tutos_live/5-exposition-publique-cloudflare.md)

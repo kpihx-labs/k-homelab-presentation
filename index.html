@@ -53,6 +53,205 @@
       color: var(--textColor) !important;
       border-radius: 3px !important;
     }
+
+    /* --- CONTENT SPACING --- */
+    .markdown-section {
+      max-width: 1180px !important;
+      padding: 40px 52px 88px !important;
+      line-height: 1.72 !important;
+    }
+
+    .markdown-section > *:first-child {
+      margin-top: 0 !important;
+    }
+
+    .markdown-section h1,
+    .markdown-section h2,
+    .markdown-section h3 {
+      margin-top: 1.8em !important;
+      margin-bottom: 0.75em !important;
+    }
+
+    .markdown-section p,
+    .markdown-section li {
+      line-height: 1.72 !important;
+    }
+
+    /* --- ROME DASHBOARD --- */
+    .markdown-section .rome-dashboard {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .markdown-section .rome-hero,
+    .markdown-section .rome-card {
+      background: var(--sidebar-background) !important;
+      border: 1px solid var(--borderColor) !important;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .markdown-section .rome-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 28px;
+    }
+
+    .markdown-section .rome-eyebrow {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--themeColor);
+    }
+
+    .markdown-section .rome-hero h2 {
+      margin: 0 0 12px !important;
+    }
+
+    .markdown-section .rome-hero-copy {
+      margin: 0;
+      max-width: 760px;
+    }
+
+    .markdown-section .rome-hero-meta,
+    .markdown-section .rome-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .markdown-section .rome-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .markdown-section .rome-card {
+      padding: 24px;
+    }
+
+    .markdown-section .rome-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .markdown-section .rome-card-header h3,
+    .markdown-section .rome-card h4 {
+      margin: 0 !important;
+    }
+
+    .markdown-section .rome-chip {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border: 1px solid var(--borderColor);
+      background: var(--codeBackgroundColor);
+      color: var(--textColor);
+    }
+
+    .markdown-section .rome-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .markdown-section .rome-list li + li {
+      margin-top: 12px;
+    }
+
+    .markdown-section .rome-match {
+      padding-top: 18px;
+      border-top: 1px solid var(--borderColor);
+    }
+
+    .markdown-section .rome-card .rome-match:first-of-type {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .markdown-section .rome-match + .rome-match {
+      margin-top: 18px;
+    }
+
+    .markdown-section .rome-match-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .markdown-section .rome-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .markdown-section .rome-pill--official {
+      background: rgba(76, 175, 80, 0.16);
+      color: #77d977;
+      border: 1px solid rgba(76, 175, 80, 0.28);
+    }
+
+    .markdown-section .rome-pill--potential {
+      background: rgba(255, 193, 7, 0.14);
+      color: #ffd76a;
+      border: 1px solid rgba(255, 193, 7, 0.26);
+    }
+
+    .markdown-section .rome-pill--forecast {
+      background: rgba(0, 122, 204, 0.16);
+      color: #7cc7ff;
+      border: 1px solid rgba(0, 122, 204, 0.28);
+    }
+
+    .markdown-section .rome-time {
+      font-size: 0.82rem;
+      color: var(--sidebarSubColor);
+    }
+
+    .markdown-section .rome-score {
+      margin: 10px 0 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--textColor);
+    }
+
+    .markdown-section .rome-note {
+      margin: 0;
+      color: var(--textColor);
+    }
+
+    .markdown-section .rome-match--forecast .rome-score {
+      color: var(--themeColor);
+    }
+
+    @media (max-width: 960px) {
+      .markdown-section {
+        padding: 28px 22px 72px !important;
+      }
+
+      .markdown-section .rome-hero {
+        flex-direction: column;
+      }
+    }
   </style>
 </head>
 <body>

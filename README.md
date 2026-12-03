@@ -17,13 +17,13 @@ KpihX Labs is the transition from the **"Island of Local"** to the **"Peninsula 
 - **Network Challenge:** Successfully bypassed the École Polytechnique (l'X) 802.1X security using `wpa_supplicant` hacks and OpenSSL security level adjustments.
 
 ### 2. Networking & Zero Trust
-- **Internal (Private):** **Tailscale Overlay Mesh** combined with **AdGuard Home** for a Split DNS setup. Accessing `*.homelab` domains is seamless from any device.
+- **Internal (Private):** **Tailscale Overlay Mesh** combined with **AdGuard Home** for a Split DNS setup. Accessing `*.pve` domains is seamless from any device.
 - **External (Public):** **Cloudflare Tunnel (HTTP2)** exposing services to `kpihx-labs.com` without opening local ports, protected by **Google OAuth**.
 - **Edge Routing:** **Traefik** handles all HTTP/HTTPS traffic with automated redirection and certificate management.
 
 ### 3. Industrialization (DevOps)
 Development follows a strict **PC ➔ GitLab ➔ Homelab** workflow:
-- **GitLab CI/CD:** Local Runner on Docker-Host executes deployments.
+- **GitLab CI/CD:** Local Runner on homelab executes deployments.
 - **GitHub Mirroring:** Every private GitLab project is automatically synced to the [kpihx-labs GitHub Org](https://github.com/kpihx-labs).
 
 ## 🌐 Live Showcase
@@ -36,4 +36,4 @@ To function, the GitLab pipelines require the following variables defined in the
 - `CHAT_ID`: Telegram chat ID for alerts.
 - `DB_PASS`: Master password for the PostgreSQL stack.
 - `GITHUB_TOKEN`: Classic token with `repo` and `admin:org` scopes for mirroring.
-- `SSH_USER`: The administrative user (e.g., `ivann`) for bastion access.
+- `SSH_USER`: The administrative user (e.g., `kpihx`) for bastion access.

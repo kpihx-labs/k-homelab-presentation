@@ -1,6 +1,6 @@
 # AdGuard Home DNS Resolver
 # File: adguard.yaml
-# Description: Local DNS server for .homelab domain resolution and ad blocking.
+# Description: Local DNS server for .pve domain resolution and ad blocking.
 
 services:
   adguard:
@@ -23,8 +23,8 @@ services:
 
     environment:
       # Proxy for downloading blocklists if behind a restrictive firewall (e.g., Eduroam)
-      - http_proxy=http://129.104.201.11:8080
-      - https_proxy=http://129.104.201.11:8080
+      - http_proxy=http://<IP_PROXY_ECOLE>:8080
+      - https_proxy=http://<IP_PROXY_ECOLE>:8080
       - no_proxy=localhost,127.0.0.1,10.10.10.0/24
     
     # --- PERSISTENCE ---
@@ -38,7 +38,7 @@ services:
       - "traefik.enable=true"
       
       # 1. Admin URL Definition
-      - "traefik.http.routers.adguard.rule=Host(`dns.homelab`)"
+      - "traefik.http.routers.adguard.rule=Host(`dns.pve`)"
       
       # 2. Strict HTTPS Security
       - "traefik.http.routers.adguard.entrypoints=websecure"

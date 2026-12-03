@@ -1,14 +1,14 @@
 # GitLab CI Deploy Only (Minimal)
 # File: gitlab-ci-deploy.yaml
-# Description: Minimal pipeline to deploy Docker Compose stacks on your homelab runner.
+# Description: Minimal pipeline to deploy Docker Compose stacks on your pve runner.
 
 stages:
   - deploy
 
-deploy_homelab:
+deploy_pve:
   stage: deploy
   tags:
-    - homelab # Targets your local GitLab Runner
+    - pve # Targets your local GitLab Runner
   only:
     - main
   script:

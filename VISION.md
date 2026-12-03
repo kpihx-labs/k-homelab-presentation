@@ -1,6 +1,6 @@
 # 🔭 Vision : L'ADN de KpihX Labs
 
-## 🌊 De l’île du local à la presqu’île du cloud : naissance du homelab
+## 🌊 De l’île du local à la presqu’île du cloud : naissance du pve
 
 J’ai toujours été très à l’aise en local. J’ai testé presque tous les Windows, une bonne partie des distributions Linux, je me suis senti chez moi aussi bien en GUI qu’en ligne de commande. Je comprenais le système, je savais comment il respirait, comment il réagissait. Mais malgré cette aisance, je sentais qu’il me manquait quelque chose. Une partie entière du monde informatique m’échappait : le réseau, le cloud, le déploiement. Tout cela me semblait mystérieux, opaque, presque magique.
 
@@ -12,11 +12,11 @@ C’est comme ça que tout a commencé.
 
 ---
 
-## 🏗️ Premiers fondements : un homelab sur un terrain instable
+## 🏗️ Premiers fondements : un pve sur un terrain instable
 
-Le serveur tournait sur Proxmox, mais il vivait sur eduroam, un réseau universitaire imprévisible. L’IP changeait sans prévenir, les restrictions réseau étaient nombreuses, et la moindre variation du DHCP pouvait casser l’accès. J’ai donc commencé par sécuriser l’accès SSH : port 2222 pour réduire le bruit des bots, authentification par clé uniquement, désactivation du login root, création de l’utilisateur ivann avec sudo, et ajout des clés publiques de mes appareils dans les authorized_keys.
+Le serveur tournait sur Proxmox, mais il vivait sur eduroam, un réseau universitaire imprévisible. L’IP changeait sans prévenir, les restrictions réseau étaient nombreuses, et la moindre variation du DHCP pouvait casser l’accès. J’ai donc commencé par sécuriser l’accès SSH : port 2222 pour réduire le bruit des bots, authentification par clé uniquement, désactivation du login root, création de l’utilisateur kpihx avec sudo, et ajout des clés publiques de mes appareils dans les authorized_keys.
 
-Pour simplifier l’accès, j’ai construit un `.ssh/config` propre : un Host `homelab` pour atteindre Proxmox directement, et un Host `docker-host` qui passe automatiquement par Proxmox via `ProxyJump`. Sur PC, Avahi m’a permis d’utiliser `homelab.local` malgré les changements d’IP. Sur Android, impossible d’utiliser mDNS sans root, alors j’ai écrit un script Termux qui scanne les IP autour de l’ancienne, détecte la nouvelle grâce à la hostkey SSH, et met automatiquement à jour mon `.ssh/config`.
+Pour simplifier l’accès, j’ai construit un `.ssh/config` propre : un Host `pve` pour atteindre Proxmox directement, et un Host `homelab` qui passe automatiquement par Proxmox via `ProxyJump`. Sur PC, Avahi m’a permis d’utiliser `pve.local` malgré les changements d’IP. Sur Android, impossible d’utiliser mDNS sans root, alors j’ai écrit un script Termux qui scanne les IP autour de l’ancienne, détecte la nouvelle grâce à la hostkey SSH, et met automatiquement à jour mon `.ssh/config`.
 
 ---
 
@@ -46,7 +46,7 @@ Pour surveiller l’état du serveur, j’ai développé Sentinel, une sorte de 
 
 Avant même de m’attaquer à Tailscale ou Cloudflare, j’ai voulu industrialiser mes déploiements. Coder directement sur le serveur via VSCode SSH surchargeait inutilement la machine.
 
-J’ai donc créé une organisation GitHub et un groupe GitLab, configuré des clés SSH distinctes, généré un token GitLab, et installé un GitLab Runner local sur Docker-host. J’ai défini des variables secrètes globales, structuré mes projets avec des templates Docker, docker-compose, gitignore, dockerignore, et parfois un Makefile. Chaque pipeline GitLab comporte au moins deux jobs : un pour déployer sur mon homelab, et un autre pour synchroniser automatiquement le dépôt vers GitHub.
+J’ai donc créé une organisation GitHub et un groupe GitLab, configuré des clés SSH distinctes, généré un token GitLab, et installé un GitLab Runner local sur homelab. J’ai défini des variables secrètes globales, structuré mes projets avec des templates Docker, docker-compose, gitignore, dockerignore, et parfois un Makefile. Chaque pipeline GitLab comporte au moins deux jobs : un pour déployer sur mon pve, et un autre pour synchroniser automatiquement le dépôt vers GitHub.
 
 ---
 
@@ -54,17 +54,17 @@ J’ai donc créé une organisation GitHub et un groupe GitLab, configuré des c
 
 Avant Tailscale, j’utilisais des tunnels SSH (LocalForward) pour accéder à Proxmox, Portainer, Traefik, Adminer… C’était fonctionnel mais lourd.
 
-J’ai donc installé Tailscale dans Docker-host, dans le même réseau que Traefik. J’ai configuré un DNS local via AdGuard, avec une wildcard `*.homelab` pointant vers l’IP Tailscale du serveur. J’ai mis en place du split DNS dans Tailscale pour que tout ce qui concerne homelab passe par mon DNS interne. Pour éviter les boucles VPN, j’ai déclaré le sous-réseau 10.10.10.0/24 à Tailscale. Enfin, j’ai configuré Tailscale pour rediriger les ports 80 et 443 vers Traefik.
+J’ai donc installé Tailscale dans Docker-host, dans le même réseau que Traefik. J’ai configuré un DNS local via AdGuard, avec une wildcard `*.pve` pointant vers l’IP Tailscale du serveur. J’ai mis en place du split DNS dans Tailscale pour que tout ce qui concerne pve passe par mon DNS interne. Pour éviter les boucles VPN, j’ai déclaré le sous-réseau 10.10.10.0/24 à Tailscale. Enfin, j’ai configuré Tailscale pour rediriger les ports 80 et 443 vers Traefik.
 
-À partir de là, accéder à mes services internes devenait trivial : `sentinel.homelab`, `portainer.homelab`, `traefik.homelab`… sans port, sans tunnel, depuis n’importe quel réseau.
+À partir de là, accéder à mes services internes devenait trivial : `sentinel.pve`, `portainer.pve`, `traefik.pve`… sans port, sans tunnel, depuis n’importe quel réseau.
 
 ---
 
 ## ☁️ Exposition publique : Cloudflare Tunnel et domaine kpihx-labs.com
 
-Pour exposer certains services au public, j’ai d’abord envisagé Tailscale Funnel, mais c’était trop lourd : un port par service, modifications du docker-compose, URLs non intuitives. J’ai donc opté pour Cloudflare. J’ai acheté le domaine `kpihx-labs.com`, déployé un conteneur Cloudflare Tunnel dans Docker-host, et configuré Zero Trust pour gérer les DNS publics.
+Pour exposer certains services au public, j’ai d’abord envisagé Tailscale Funnel, mais c’était trop lourd : un port par service, modifications du docker-compose, URLs non intuitives. J’ai donc opté pour Cloudflare. J’ai acheté le domaine `kpihx-labs.com`, déployé un conteneur Cloudflare Tunnel dans homelab, et configuré Zero Trust pour gérer les DNS publics.
 
-Cloudflare gère les certificats publics, Traefik gère les certificats internes, et tout passe proprement par le tunnel. J’ai testé l’accès on-host (authentification par email), puis j’ai mis en place OAuth Google pour un service de test : `whoami.kpihx-labs.com`. Google me renvoie un token contenant l’email, Cloudflare vérifie l’autorisation, et Traefik route vers le conteneur whoami. Le même service existe en local (`whoami.homelab`) pour tester la cohérence interne/externe.
+Cloudflare gère les certificats publics, Traefik gère les certificats internes, et tout passe proprement par le tunnel. J’ai testé l’accès on-host (authentification par email), puis j’ai mis en place OAuth Google pour un service de test : `whoami.kpihx-labs.com`. Google me renvoie un token contenant l’email, Cloudflare vérifie l’autorisation, et Traefik route vers le conteneur whoami. Le même service existe en local (`whoami.pve`) pour tester la cohérence interne/externe.
 
 Ce test OAuth a été la validation finale : toute la chaîne — local, proxy, DNS interne, DNS public, tunnel, certificats, authentification — fonctionnait parfaitement.
 
@@ -72,7 +72,7 @@ Ce test OAuth a été la validation finale : toute la chaîne — local, proxy, 
 
 ## 🌱 Quand la technique ne suffisait plus : naissance de la dimension humaine
 
-À mesure que mon homelab prenait forme, quelque chose d’autre a commencé à émerger en moi. Au départ, tout était guidé par la curiosité brute, le besoin presque vital de comprendre ce qui m’avait toujours échappé : le réseau, le cloud, le déploiement. Mais plus j’avançais, plus je réalisais que ce voyage n’était pas seulement un défi intellectuel. Il y avait une autre force, plus profonde, qui se réveillait.
+À mesure que mon pve prenait forme, quelque chose d’autre a commencé à émerger en moi. Au départ, tout était guidé par la curiosité brute, le besoin presque vital de comprendre ce qui m’avait toujours échappé : le réseau, le cloud, le déploiement. Mais plus j’avançais, plus je réalisais que ce voyage n’était pas seulement un défi intellectuel. Il y avait une autre force, plus profonde, qui se réveillait.
 
 Je ressentais le besoin de partager.
 
@@ -86,17 +86,17 @@ La première vision qui s’est imposée, naturellement, c’était la **Vision 
 
 Puis, en prolongeant cette logique, la **Vision 1** s’est dessinée : si j’ai réussi à industrialiser mes déploiements, pourquoi ne pas offrir à d’autres un moyen simple, propre, transparent de déployer leurs propres services ? (Voir [Tuto 3 : Industrialisation, Sécurité et DevOps](https://kpihx-labs.github.io/presentation/#/tutos_live/3-industrialisation-devops.md)). Un PaaS artisanal mais robuste, où l’utilisateur n’a pas besoin de comprendre Docker, Traefik ou GitLab CI pour déployer quelque chose. Une plateforme où la complexité est assumée, mais encapsulée.
 
-Et naturellement, la **Vision 2** a suivi : un Cloud OS, un espace de travail complet dans le cloud — drive, codespace, cloudspace — où quelqu’un peut coder, stocker, exécuter, expérimenter, sans dépendre de services opaques ou fragiles. (Voir [Tuto 2 : Mise sur pied du Docker-Host et Routage Intelligent](https://kpihx-labs.github.io/presentation/#/tutos_live/2-mise-en-place-docker-host.md) et [Tuto 4 : Réseau Overlay et DNS Privé (Tailscale & AdGuard)](https://kpihx-labs.github.io/presentation/#/tutos_live/4-reseau-overlay-tailscale.md)). Un environnement cohérent, contrôlé, extensible, mais toujours transparent.
+Et naturellement, la **Vision 2** a suivi : un Cloud OS, un espace de travail complet dans le cloud — drive, codespace, cloudspace — où quelqu’un peut coder, stocker, exécuter, expérimenter, sans dépendre de services opaques ou fragiles. (Voir [Tuto 2 : Mise sur pied du Homelab et Routage Intelligent](https://kpihx-labs.github.io/presentation/#/tutos_live/2-mise-en-place-homelab.md) et [Tuto 4 : Réseau Overlay et DNS Privé (Tailscale & AdGuard)](https://kpihx-labs.github.io/presentation/#/tutos_live/4-reseau-overlay-tailscale.md)). Un environnement cohérent, contrôlé, extensible, mais toujours transparent.
 
 Ces trois visions formaient déjà un tout : transmettre, simplifier, outiller.
 
 ## 🤖 Le réveil de la simplification : l’IA comme prolongement naturel
 
-Mais il y avait encore quelque chose qui bouillonnait en moi. Depuis toujours, j’ai cette obsession de simplifier sans sacrifier la robustesse, de rendre les choses accessibles sans les rendre opaques. Et plus j’avançais dans mon homelab, plus je sentais que cette obsession trouvait un écho dans un domaine particulier : l’intelligence artificielle.
+Mais il y avait encore quelque chose qui bouillonnait en moi. Depuis toujours, j’ai cette obsession de simplifier sans sacrifier la robustesse, de rendre les choses accessibles sans les rendre opaques. Et plus j’avançais dans mon pve, plus je sentais que cette obsession trouvait un écho dans un domaine particulier : l’intelligence artificielle.
 
 L’IA, dans ma vision, n’est pas un gadget. C’est un moyen de rendre la complexité lisible, navigable, humaine.
 
-C’est là que l’idée du copilot pour mon homelab est née. Un assistant proactif, fusionné avec mon infrastructure, capable de :
+C’est là que l’idée du copilot pour mon pve est née. Un assistant proactif, fusionné avec mon infrastructure, capable de :
 - comprendre l’architecture,
 - lire les logs,
 - détecter les anomalies,
@@ -108,7 +108,7 @@ C’est là que l’idée du copilot pour mon homelab est née. Un assistant pro
 
 Un assistant qui ne remplace pas l’humain, mais qui augmente l’humain. Un assistant qui me libère de la charge mentale des chemins de logs, des commandes, des vérifications. Un assistant qui me parle en langage naturel, comme un collègue.
 
-Et naturellement, si ce copilot existe pour mon homelab, il doit aussi exister dans la vitrine kpihx‑labs, sous la forme d’un assistant transversal, capable d’aider l’utilisateur à naviguer, comprendre, agir, sans jamais cacher la logique.
+Et naturellement, si ce copilot existe pour mon pve, il doit aussi exister dans la vitrine kpihx‑labs, sous la forme d’un assistant transversal, capable d’aider l’utilisateur à naviguer, comprendre, agir, sans jamais cacher la logique.
 
 C’est dans cette dynamique que la **Vision 3** de kpihx‑labs s’est imposée : un Lab IA, un espace où l’on peut manipuler des modèles, configurer des paramètres, créer des branches de conversation, utiliser une API, expérimenter comme dans Google AI Studio mais en auto‑hébergé, transparent, contrôlé.
 
@@ -124,7 +124,7 @@ Et au-delà de l’équipe, il y a le reste du monde : ceux qui ne feront pas pa
 
 ## 🌐 La vision méta : trois forces qui guident tout
 
-En prenant du recul, j’ai réalisé que tout ce projet — homelab, copilot, kpihx‑labs — repose sur trois forces fondamentales :
+En prenant du recul, j’ai réalisé que tout ce projet — pve, copilot, kpihx‑labs — repose sur trois forces fondamentales :
 
 1.  **La vision méta “stimuli” : la curiosité.** C’est la force originelle, celle qui m’a poussé à quitter l’île du local pour plonger dans l’océan du réseau.
 2.  **La vision méta “simplification/transparence” : l’IA.** L’IA comme moyen de rendre la complexité lisible, de guider, d’expliquer, de proposer.

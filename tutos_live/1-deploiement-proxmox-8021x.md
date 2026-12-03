@@ -192,27 +192,48 @@ Une fois le serveur redémarré avec la nouvelle configuration, tapez `ip a` pou
 
 ---
 
-## 🌐 PHASE 6 : ACCÈS INTERNET ET PROXY SYSTÈME
+## 🔒 PHASE 6 : OPTIMISATION — IDENTITÉ STATIQUE DU CLUSTER
+
+**🤔 Pourquoi faire cela ?**
+Par défaut, Proxmox lie son identité à l'IP de `vmbr0`. Sur un réseau DHCP (comme l'X), si votre IP change, le cluster Proxmox "perd la tête" car il ne trouve plus son nom associé à son IP dans `/etc/hosts`. Cela provoque des erreurs critiques de type `ipcc_send_rec failed`.
+
+**✅ La Solution : Ancrer l'identité sur le bridge interne stable.**
+1.  **Identifiez votre IP LAN** : Normalement `10.10.10.1` sur `vmbr1`.
+2.  **Mise à jour de `/etc/hosts`** :
+    ```bash
+    # Remplacer l'IP dynamique par l'IP fixe interne
+    sudo sed -i 's/129.104.x.x/10.10.10.1/g' /etc/hosts
+    ```
+3.  **Relance du cluster** :
+    ```bash
+    sudo systemctl restart pve-cluster
+    # Si besoin, forcer le quorum
+    sudo pvecm expected 1
+    ```
+
+---
+
+## 🌐 PHASE 7 : ACCÈS INTERNET ET PROXY SYSTÈME
 
 Même avec une IP valide, le réseau de l'X est verrouillé. Il bloque l'accès direct et transparent au Web (HTTP/HTTPS). Pour installer des paquets ou télécharger des scripts, il est impératif de déclarer le proxy de l'école (le fameux "kuzh").
 
 **Configuration Temporaire (pour la session shell en cours, afin de faire des tests ou des curl) :**
 ```bash
-export http_proxy=http://129.104.201.11:8080
-export https_proxy=http://129.104.201.11:8080
+export http_proxy=http://<IP_PROXY_ECOLE>:8080
+export https_proxy=http://<IP_PROXY_ECOLE>:8080
 ```
 
 **Configuration Définitive pour APT (Pour les Mises à jour du système) :**
 Si vous ne faites pas cela, vos `apt update` tourneront dans le vide.
 1. Créez un fichier spécifique pour qu'APT utilise toujours ce proxy de manière transparente :
 ```bash
-echo 'Acquire::http::Proxy "http://129.104.201.11:8080";' > /etc/apt/apt.conf.d/05proxy
-echo 'Acquire::https::Proxy "http://129.104.201.11:8080";' >> /etc/apt/apt.conf.d/05proxy
+echo 'Acquire::http::Proxy "http://<IP_PROXY_ECOLE>:8080";' > /etc/apt/apt.conf.d/05proxy
+echo 'Acquire::https::Proxy "http://<IP_PROXY_ECOLE>:8080";' >> /etc/apt/apt.conf.d/05proxy
 ```
 
 *(Bon à savoir : La résolution des noms de domaine (DNS) est gérée par le fichier `/etc/resolv.conf`, qui doit pointer vers les serveurs de l'école ou `127.0.0.53` avec systemd-resolved).*
 
-**✅ Le Test Ultime :**
+**✅ Le Test Ultime (PHASE 8) :**
 Exécutez `apt update`. Si la liste des dépôts défile sans erreur "Timeout", félicitations ! Votre serveur est officiellement sorti de sa quarantaine et est prêt pour la production. Prochaine étape : ouvrir des ports et créer la première usine Docker.
 
 

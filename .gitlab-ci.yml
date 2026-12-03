@@ -7,7 +7,7 @@ stages:
 github_pages:
   stage: deploy_pages
   tags:
-    - homelab
+    - pve
   variables:
     GITHUB_ORG: "kpihx-labs"
     REPO_NAME: "presentation"

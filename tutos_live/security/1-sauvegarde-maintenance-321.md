@@ -71,7 +71,7 @@ Le PC Ubuntu sert de **hub de sauvegarde** :
 - **Local :** [`sh/proxmox/backup_docker_host/backup_docker_host_local.sh`](https://gitlab.com/kpihx-labs/scripts/-/blob/main/proxmox/backup_docker_host/backup_docker_host_local.sh)
 - **Déployé à :** Uniquement sur le PC local (pas sur le serveur)
 - **Usage :** `./backup_docker_host_local.sh`
-- **Pré-requis :** HDD monté à `/media/kpihx/KpihX-Backup`, alias SSH `homelab` configuré.
+- **Pré-requis :** HDD monté à `/media/kpihx/KpihX-Backup`, alias SSH `pve` configuré.
 
 **Rétention :**
 | Destination | Chemin | Keep |
@@ -138,7 +138,7 @@ Le hook :
 ### 7a. Backup Automatisé (Serveur)
 **📜 Script :**
 - **Local :** [`sh/docker_host/backup_vault/backup_vault_server.sh`](https://gitlab.com/kpihx-labs/scripts/-/blob/main/docker_host/backup_vault/backup_vault_server.sh)
-- **Déployé à :** `/root/docker_host/backup_vault/backup_vault_server.sh` sur `docker-host`
+- **Déployé à :** `/root/docker_host/backup_vault/backup_vault_server.sh` sur `homelab`
 - **Log :** `/var/log/vault-backup.log`
 - **Cron :** `0 2 * * 0 /root/docker_host/backup_vault/backup_vault_server.sh >> /var/log/vault-backup.log 2>&1`
 
@@ -151,7 +151,7 @@ Le hook :
 ### 7c. Restauration (Disaster Recovery)
 **📜 Script :**
 - **Local :** [`sh/docker_host/backup_vault/restore_vault.sh`](https://gitlab.com/kpihx-labs/scripts/-/blob/main/docker_host/backup_vault/restore_vault.sh)
-- **Déployé à :** `/root/docker_host/backup_vault/restore_vault.sh` sur `docker-host`
+- **Déployé à :** `/root/docker_host/backup_vault/restore_vault.sh` sur `homelab`
 - **Usage :** `/root/docker_host/backup_vault/restore_vault.sh` (liste les backups Cloud, demande le Master Password Bitwarden)
 
 **Rétention Vault :**
@@ -166,7 +166,7 @@ Le hook :
 
 | Quand | Qui | Quoi | Log |
 | :--- | :--- | :--- | :--- |
-| **Dim 02:00** | Cron `docker-host` | Dump SQLite + GPG AES-256 + Upload Cloud | `/var/log/vault-backup.log` |
+| **Dim 02:00** | Cron `homelab` | Dump SQLite + GPG AES-256 + Upload Cloud | `/var/log/vault-backup.log` |
 | **Sam 03:00** | Proxmox WebUI | Snapshot LXC 100 local | `/var/log/vzdump-*.log` |
 | **Sam ~03:10** | Hook `vzdump-hook.sh` | Sync Cloud du snapshot | `/var/log/vzdump-rclone.log` |
 | **Sam 04:00** | Cron `kpihx-labs` | APT + Docker Prune + Reboot | `/var/log/maintenance.log` |

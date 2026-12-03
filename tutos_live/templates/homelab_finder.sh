@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# homelab_finder.sh — Scan IP, match fingerprint, update SSH config, notify Telegram
+# pve_finder.sh — Scan IP, match fingerprint, update SSH config, notify Telegram
 # Description: This script compensates for the lack of mDNS/Avahi support on Android.
 # It scans a range of IPs around the last known address and matches the SSH fingerprint.
 
@@ -10,14 +10,14 @@
 TELEGRAM_BOT_TOKEN="YOUR_BOT_TOKEN"
 CHAT_ID="YOUR_CHAT_ID"
 
-LOGFILE="$HOME/homelab/homelab_finder.log"
+LOGFILE="$HOME/pve/pve_finder.log"
 SSH_CONFIG_FILE="$HOME/.ssh/config"
 SSH_PORT=2222
 
 # Replace with your actual server fingerprint (get it via: ssh-keyscan -t ed25519 -p 2222 IP | ssh-keygen -lf -)
 SSH_EXPECTED_FINGERPRINT="SHA256:rTRwyaqaUtvOW0oEdv8HPYbZ1fS8Ckl2ui+FRZK23og"
-HOST_ALIASES=("homelab" "homelab-ui")
-REFERENCE_ALIAS="homelab"
+HOST_ALIASES=("pve" "pve-ui")
+REFERENCE_ALIAS="pve"
 SCAN_DELTA=5
 
 #######################################
@@ -110,7 +110,7 @@ update_ssh_config() {
 Host $alias
     HostName $new_ip
     Port $SSH_PORT
-    User ivann
+    User kpihx
     IdentityFile ~/.ssh/id_ed25519
 EOF
     return
@@ -131,19 +131,19 @@ EOF
 #               MAIN                  #
 #######################################
 main() {
-  log "INFO" "=== Démarrage de homelab_finder ==="
+  log "INFO" "=== Démarrage de pve_finder ==="
 
   old_ip=$(get_old_ip "$REFERENCE_ALIAS")
   if [[ $? -ne 0 ]]; then
     log "ERROR" "Impossible de récupérer l’ancienne IP"
-    send_telegram "⚠️" "homelab_finder" "Impossible de récupérer l’ancienne IP via $REFERENCE_ALIAS"
+    send_telegram "⚠️" "pve_finder" "Impossible de récupérer l’ancienne IP via $REFERENCE_ALIAS"
     return
   fi
 
   log "INFO" "Ancienne IP détectée : $old_ip"
   extract_ip_components "$old_ip" || {
     log "ERROR" "IP invalide : $old_ip"
-    send_telegram "⚠️" "homelab_finder" "IP invalide : $old_ip"
+    send_telegram "⚠️" "pve_finder" "IP invalide : $old_ip"
     return
   }
 
@@ -166,7 +166,7 @@ main() {
 
   if [[ -z "$found_ip" ]]; then
     log "ERROR" "Aucune IP trouvée"
-    send_telegram "❌" "homelab_finder" "Aucune IP trouvée dans la plage autour de $old_ip"
+    send_telegram "❌" "pve_finder" "Aucune IP trouvée dans la plage autour de $old_ip"
     return
   fi
 
@@ -176,7 +176,7 @@ main() {
     send_telegram "🔧" "$alias" "✅ $alias trouvé à $found_ip"
   done
 
-  log "INFO" "=== Fin de homelab_finder ==="
+  log "INFO" "=== Fin de pve_finder ==="
 }
 
 main

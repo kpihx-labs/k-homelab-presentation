@@ -1,10 +1,10 @@
 # 🚀 Tuto Live 4 : Réseau Overlay et DNS Privé (Tailscale & AdGuard)
 
-**Contexte :** Vous avez des services qui tournent (Sentinel, Adminer), mais pour y accéder, vous devez soit faire des tunnels SSH compliqués, soit être physiquement à l'X. Nous voulons un accès "Transparent" : taper `sentinel.homelab` dans le navigateur de votre téléphone, n'importe où dans le monde, et que ça fonctionne.
+**Contexte :** Vous avez des services qui tournent (Sentinel, Adminer), mais pour y accéder, vous devez soit faire des tunnels SSH compliqués, soit être physiquement à l'X. Nous voulons un accès "Transparent" : taper `sentinel.pve` dans le navigateur de votre téléphone, n'importe où dans le monde, et que ça fonctionne.
 
 **Objectifs :**
 1. Installer **Tailscale** sur l'hôte physique (PVE) pour le routage et la stabilité.
-2. Créer un annuaire DNS privé (**AdGuard Home**) dans Docker pour gérer les domaines `.homelab`.
+2. Créer un annuaire DNS privé (**AdGuard Home**) dans Docker pour gérer les domaines `.pve`.
 3. Monter un tunnel VPN sécurisé (**Tailscale Container**) pour isoler les services.
 4. Configurer le **Split DNS** pour ne pas ralentir votre connexion internet classique.
 
@@ -32,17 +32,17 @@ sudo tailscale up --advertise-routes=10.10.10.0/24
 ## 📖 PHASE 1 : L'ABSTRACTION DNS MAGIQUE (ADGUARD HOME)
 
 ### 🤔 Pourquoi faire cela ?
-Le domaine `.homelab` n'existe pas sur internet. Il nous faut un annuaire local. Mais le véritable coup de génie réside dans l'**abstraction du réseau**. 
-Dans le conteneur Docker, le résolveur principal est **Tailscale** (présent au niveau de Proxmox). Dans Tailscale, il y a un **Split DNS** qui attrape tout ce qui finit en `.homelab` et l'envoie vers notre serveur interne. Pour tout le reste (ex: google.com), il le renvoie vers les DNS de l'X (`129.104.30.41`).
+Le domaine `.pve` n'existe pas sur internet. Il nous faut un annuaire local. Mais le véritable coup de génie réside dans l'**abstraction du réseau**. 
+Dans le conteneur Docker, le résolveur principal est **Tailscale** (présent au niveau de Proxmox). Dans Tailscale, il y a un **Split DNS** qui attrape tout ce qui finit en `.pve` et l'envoie vers notre serveur interne. Pour tout le reste (ex: google.com), il le renvoie vers les DNS de l'X (`129.104.30.41`).
 
-Pour ce qui revient au serveur (`.homelab`), c'est le conteneur **AdGuard** (notre DNS local) qui prend le relais. Il gère aussi l'**Upstream DNS**. Résultat : Le jour où le serveur quitte l'X pour une box internet standard, la seule chose à modifier, ce sont les IP des serveurs Upstream DNS dans AdGuard et le Nameserver Global de Tailscale. Le conteneur Docker, lui, n'a jamais su qu'il était à l'X.
+Pour ce qui revient au serveur (`.pve`), c'est le conteneur **AdGuard** (notre DNS local) qui prend le relais. Il gère aussi l'**Upstream DNS**. Résultat : Le jour où le serveur quitte l'X pour une box internet standard, la seule chose à modifier, ce sont les IP des serveurs Upstream DNS dans AdGuard et le Nameserver Global de Tailscale. Le conteneur Docker, lui, n'a jamais su qu'il était à l'X.
 
 **✅ La Solution :**
 
 1. **Préparation des dossiers (Sur le serveur)**
-Connectez-vous en SSH à votre conteneur `docker-host` :
+Connectez-vous en SSH à votre conteneur `homelab` :
 ```bash
-ssh docker-host
+ssh homelab
 mkdir -p /root/dns/work
 mkdir -p /root/dns/conf
 cd /root/dns
@@ -54,7 +54,7 @@ cd /root/dns
 Pour configurer AdGuard la première fois, on ne peut pas utiliser de nom de domaine. On doit y accéder via un tunnel.
 *Sur votre PC :*
 ```bash
-ssh -L 3000:10.10.10.10:3000 homelab
+ssh -L 3000:10.10.10.10:3000 pve
 ```
 *Dans votre navigateur :*
 Ouvrez `http://localhost:3000`.
@@ -69,9 +69,9 @@ AdGuard doit savoir à qui demander quand il ne connaît pas la réponse (ex: go
     `129.104.32.41`
 
 5. **La Règle Magique : DNS Rewrite**
-C'est ici qu'on crée le domaine `.homelab`.
+C'est ici qu'on crée le domaine `.pve`.
 *   Dans AdGuard > **Filtres** > **Réécritures DNS**.
-*   Ajoutez une règle : `*.homelab` ➔ **IP Tailscale de votre serveur**.
+*   Ajoutez une règle : `*.pve` ➔ **IP Tailscale de votre serveur**.
 
 ---
 
@@ -105,23 +105,23 @@ tailscale serve --bg --tcp 443 tcp://traefik:443
 ## 🛰️ PHASE 4 : LE SPLIT DNS (LA TOUCHE FINALE SUR TAILSCALE)
 
 **🤔 Pourquoi faire cela ?**
-On ne veut pas que TOUT votre trafic (YouTube, Instagram) passe par votre petit serveur à l'école. On veut juste que les requêtes `.homelab` y aillent, et déléguer le reste aux DNS de l'X (l'abstraction finale).
+On ne veut pas que TOUT votre trafic (YouTube, Instagram) passe par votre petit serveur à l'école. On veut juste que les requêtes `.pve` y aillent, et déléguer le reste aux DNS de l'X (l'abstraction finale).
 
 **✅ La Solution (Console Tailscale Web) :**
 1. Allez dans l'onglet **DNS**.
 2. **Global Nameservers :** Ajoutez l'IP interne d'AdGuard (`10.10.10.10`).
-3. **Restrict to domain (Split DNS) :** Cochez cette case et écrivez `homelab`.
+3. **Restrict to domain (Split DNS) :** Cochez cette case et écrivez `pve`.
 4. **Namespace par défaut :** Laissez les autres requêtes pointer vers les DNS natifs de l'école.
-5. **Résultat :** Votre téléphone demandera à AdGuard uniquement pour les sites en `.homelab`. Le reste passera par votre 4G/Wifi normalement.
+5. **Résultat :** Votre téléphone demandera à AdGuard uniquement pour les sites en `.pve`. Le reste passera par votre 4G/Wifi normalement.
 
-**Verdict :** Ouvrez votre navigateur sur votre iPhone, tapez `https://sentinel.homelab`. Si ça s'affiche, vous avez réussi le chef-d'œuvre de l'abstraction réseau et du Split DNS ! 🌐✨
+**Verdict :** Ouvrez votre navigateur sur votre iPhone, tapez `https://sentinel.pve`. Si ça s'affiche, vous avez réussi le chef-d'œuvre de l'abstraction réseau et du Split DNS ! 🌐✨
 
 ---
 
 ## 📱 PHASE 5 : CONFIGURATION DES CLIENTS
 
 **1. Sur votre Téléphone (Android/iOS)**
-Installez l'app Tailscale, activez le VPN. Accédez à `https://sentinel.homelab`.
+Installez l'app Tailscale, activez le VPN. Accédez à `https://sentinel.pve`.
 
 **2. Sur votre PC Linux**
 ```bash
@@ -131,8 +131,8 @@ sudo tailscale up --accept-routes --accept-dns
 ---
 
 ### 🔄 RÉSUMÉ DE LA MÉCANIQUE
-1.  **Vous :** `https://sentinel.homelab`
-2.  **Votre PC/Tel :** Demande au DNS Tailscale pour `.homelab`.
+1.  **Vous :** `https://sentinel.pve`
+2.  **Votre PC/Tel :** Demande au DNS Tailscale pour `.pve`.
 3.  **Tailscale :** Oriente vers `10.10.10.10` via le tunnel.
 4.  **AdGuard (10.10.10.10) :** Répond avec l'IP Tailscale `100.x.y.z`.
 5.  **Conteneur Tailscale (`100.x.y.z`) :** Reçoit le HTTPS et l'envoie à `traefik:443`.
@@ -144,7 +144,7 @@ C'est propre, logique, et ça marche partout.
 
 ## ⚠️ POST-MORTEM : L'Échec du "Double Tailscale" (Pourquoi nous avons changé de méthode)
 
-Dans notre approche initiale, nous avions déployé un conteneur Docker Tailscale (Voir l'archive : [tailscale.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/tailscale.yaml)) à l'intérieur du `docker-host` pour utiliser son MagicDNS, tout en gardant une installation Tailscale sur le PVE hôte.
+Dans notre approche initiale, nous avions déployé un conteneur Docker Tailscale (Voir l'archive : [tailscale.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/tailscale.yaml)) à l'intérieur du `homelab` pour utiliser son MagicDNS, tout en gardant une installation Tailscale sur le PVE hôte.
 
 ### 💥 Le problème rencontré : Le Cercle Vicieux du DNS
 Cette architecture a causé un effondrement fatal du DNS (`servefail`) sur le PVE après un redémarrage de Traefik :

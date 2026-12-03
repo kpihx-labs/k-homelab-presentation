@@ -4,7 +4,7 @@
 
 services:
   vaultwarden:
-    image: vaultwarden/server:latest
+    image: vaultwarden/server:1.36.0
     container_name: vaultwarden
     restart: unless-stopped
     environment:
@@ -18,7 +18,7 @@ services:
       - "traefik.enable=true"
       
       # --- ACCÈS LOCAL (Non certifié par autorité publique) ---
-      # - "traefik.http.routers.vault-local.rule=Host(`vault.homelab`)"
+      # - "traefik.http.routers.vault-local.rule=Host(`vault.pve`)"
       # - "traefik.http.routers.vault-local.entrypoints=web,websecure"
       # - "traefik.http.routers.vault-local.tls=true" 
       # - "traefik.http.services.vault-local.loadbalancer.server.port=80"

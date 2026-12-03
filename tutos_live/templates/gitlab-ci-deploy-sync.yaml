@@ -1,15 +1,15 @@
 # GitLab CI Full Pipeline (Deploy + GitHub Sync)
 # File: gitlab-ci-deploy-sync.yaml
-# Description: Automated deployment to the homelab Runner, followed by synchronization to a public GitHub mirror.
+# Description: Automated deployment to the pve Runner, followed by synchronization to a public GitHub mirror.
 
 stages:
   - deploy
   - sync
 
-deploy_homelab:
+deploy_pve:
   stage: deploy
   tags:
-    - homelab # Targets your specific homelab Runner
+    - pve # Targets your specific pve Runner
   only:
     - main
   script:
@@ -20,7 +20,7 @@ deploy_homelab:
     - echo "CHAT_ID=$CHAT_ID" >> .env
     
     # Optional: Inject proxy variables for restricted networks (like X)
-    # - echo "http_proxy=http://129.104.201.11:8080" >> .env
+    # - echo "http_proxy=http://<IP_PROXY_ECOLE>:8080" >> .env
     
     # 2. Deploy the stack
     - docker compose up -d --build --remove-orphans

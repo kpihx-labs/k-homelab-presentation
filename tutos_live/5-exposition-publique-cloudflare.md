@@ -125,14 +125,14 @@ Il faut dire à Traefik (sur ton serveur) d'accepter ce nouveau nom de domaine p
       - "traefik.enable=true"
       
       # --- ROUTAGE HYBRIDE ---
-      # On accepte soit le nom local (homelab), soit le nom public (kpihx-labs.com)
-      - "traefik.http.routers.sentinel.rule=Host(`sentinel.homelab`) || Host(`sentinel.kpihx-labs.com`)"
+      # On accepte soit le nom local (pve), soit le nom public (kpihx-labs.com)
+      - "traefik.http.routers.sentinel.rule=Host(`sentinel.pve`) || Host(`sentinel.kpihx-labs.com`)"
       
       - "traefik.http.routers.sentinel.entrypoints=websecure"
       - "traefik.http.routers.sentinel.tls=true"
       
       # --- SÉCURITÉ OPTIMISÉE ---
-      # Pour l'interne (.homelab), on garde le mot de passe Traefik (car pas de Cloudflare Access)
+      # Pour l'interne (.pve), on garde le mot de passe Traefik (car pas de Cloudflare Access)
       # Pour l'externe (.com), Cloudflare Access protège déjà.
       # MAIS Traefik ne sait pas distinguer la source facilement dans la même règle.
       # Solution simple : On garde le mot de passe partout (Double Sécu)

@@ -4,7 +4,7 @@
 - **Sauvegardes Déterministes (Vault) :** Implémentation de la dérivation de clé GPG à la volée via le Master Password Bitwarden (Zero-Persistence).
 - **Restauration Cloud Opérationnelle :** Mise en service de `restore_docker_host.sh` et `restore_vault.sh` pour une reprise d'activité (PRA) en une commande.
 - **Standard de Documentation Agent :** Adoption du mandat "Dual Link" (Local/GitLab) pour toutes les références de scripts dans les tutoriels.
-- **Déploiement de `n8n` en Cerveau Privé :** Mise en ligne de `n8n` avec un double accès privé (`n8n.kpihx-labs.com` en principal, `n8n.homelab` en fallback) et réutilisation du PostgreSQL existant via une base dédiée.
+- **Déploiement de `n8n` en Cerveau Privé :** Mise en ligne de `n8n` avec un double accès privé (`n8n.kpihx-labs.com` en principal, `n8n.pve` en fallback) et réutilisation du PostgreSQL existant via une base dédiée.
 - **Évolution de la Procédure Cloudflare :** La documentation a été mise à jour pour refléter la nouvelle UI **Published application routes** à la place de l'ancien wording **Public Hostname**.
 
 ## [Février 2026] : L'Ère de l'Auto-Validation et de l'Expérience Web
@@ -25,7 +25,7 @@
 - Déploiement de **PolyTask Pro** (Voir [Template PolyTask](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/polytask.yaml)) et **WA-Bot** (Voir [Template WA-Bot](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/wa_bot.yaml)).
 - Initialisation de **Vaultwarden** pour la souveraineté des secrets. (Voir [Template Vaultwarden](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/vaultwarden.yaml))
 - Structuration de la "Boîte Noire" documentaire dans `presentation/` avec un mandat strict de **100% transparence et exhaustivité**.
-- Mise sur pied du conteneur "Usine" (**Docker-Host**) et déploiement de **Traefik**. (Voir [Tuto 2 : Mise sur pied du Docker-Host et Routage Intelligent](https://kpihx-labs.github.io/presentation/#/tutos_live/2-mise-en-place-docker-host.md))
+- Mise sur pied du conteneur "Usine" (**Docker-Host**) et déploiement de **Traefik**. (Voir [Tuto 2 : Mise sur pied du Docker-Host et Routage Intelligent](https://kpihx-labs.github.io/presentation/#/tutos_live/2-mise-en-place-homelab.md))
 - Rédaction de tutoriels "Live" axés "Problème ➔ Solution" dans le sous-dossier [tutos_live/](https://kpihx-labs.github.io/presentation/#/tutos_live/README.md).
 - Externalisation et standardisation de toutes les configurations (Docker Compose, Scripts, SSH) dans `tutos_live/templates/` avec documentation approfondie en anglais.
 
@@ -36,7 +36,7 @@
 
 ## [Décembre 2025] : Le Réseau Invisible
 - Installation de **Tailscale** et **AdGuard Home**. (Voir [Tuto 4 : Réseau Overlay et DNS Privé (Tailscale & AdGuard)](https://kpihx-labs.github.io/presentation/#/tutos_live/4-reseau-overlay-tailscale.md))
-- Création du Split DNS pour le domaine `*.homelab`. (Voir [Tuto 4](https://kpihx-labs.github.io/presentation/#/tutos_live/4-reseau-overlay-tailscale.md))
+- Création du Split DNS pour le domaine `*.pve`. (Voir [Tuto 4](https://kpihx-labs.github.io/presentation/#/tutos_live/4-reseau-overlay-tailscale.md))
 - Script Android/Termux pour le scan d'IP dynamique et mise à jour `.ssh/config`. (Voir [Annexe 2 : Termux SSH Homelab Toolkit](https://kpihx-labs.github.io/presentation/#/tutos_live/annexes/2-termux-ssh-toolkit.md))
 
 ## [Décembre 2025] : Stabilisation & Hardware

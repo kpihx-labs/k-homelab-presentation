@@ -44,6 +44,46 @@ ifreload -a
 
 ---
 
+## 🛡️ PHASE 1.5 : SÉCURISATION NATIVE (PROXMOX FIREWALL)
+
+**🤔 Pourquoi faire cela ?**
+Le DNAT redirige le trafic, mais il ne protège pas les ports "cachés". Utiliser le firewall natif de Proxmox permet de verrouiller l'interface publique (`vmbr0`) tout en laissant le réseau interne (`vmbr1`) fluide pour vos VMs.
+
+**✅ La Solution : Création du bouclier (sur l'Hôte PVE)**
+1.  **Configurez les règles de l'hôte** :
+    Éditez `/etc/pve/nodes/<NOM_DU_NOEUD>/host.fw` :
+    ```ini
+    [OPTIONS]
+    enable: 1
+    log_level_in: info
+
+    [RULES]
+    IN ACCEPT -i lo # Indispensable
+    IN ACCEPT -p icmp -log info # Pour le ping
+    IN ACCEPT -p tcp -dport 2222 -log info # Votre SSH
+    IN ACCEPT -p tcp -dport 8006 -log info # Interface Web Proxmox
+    IN ACCEPT -p tcp -dport 80 -log info   # HTTP
+    IN ACCEPT -p tcp -dport 443 -log info  # HTTPS
+    IN ACCEPT -p udp -dport 41641 -log info # Tailscale
+    ```
+
+2.  **Activez le firewall** :
+    ```bash
+    # Activer globalement dans /etc/pve/firewall/cluster.fw
+    echo "[OPTIONS]" | sudo tee /etc/pve/firewall/cluster.fw
+    echo "enable: 1" | sudo tee -a /etc/pve/firewall/cluster.fw
+    
+    # Démarrer le service
+    sudo pve-firewall start
+    ```
+
+3.  **Vérifiez le status** :
+    ```bash
+    sudo pve-firewall status
+    ```
+
+---
+
 ## 🏗️ PHASE 2 : CRÉATION DE L'USINE (DOCKER HOST)
 
 ### 🤔 Pourquoi faire cela ?
@@ -65,8 +105,8 @@ Dans l'onglet **Options > Features**, cochez impérativement :
 
 **a. Proxy pour le Shell (Immédiat)**
 ```bash
-export http_proxy=http://129.104.201.11:8080
-export https_proxy=http://129.104.201.11:8080
+export http_proxy=http://<IP_PROXY_ECOLE>:8080
+export https_proxy=http://<IP_PROXY_ECOLE>:8080
 ```
 
 **b. Script d'installation**
@@ -80,8 +120,8 @@ Si vous oubliez cette étape, `docker pull` échouera systématiquement.
 ```bash
 mkdir -p /etc/systemd/system/docker.service.d
 echo '[Service]
-Environment="HTTP_PROXY=http://129.104.201.11:8080"
-Environment="HTTPS_PROXY=http://129.104.201.11:8080"
+Environment="HTTP_PROXY=http://<IP_PROXY_ECOLE>:8080"
+Environment="HTTPS_PROXY=http://<IP_PROXY_ECOLE>:8080"
 Environment="NO_PROXY=localhost,127.0.0.1,10.10.10.10"' > /etc/systemd/system/docker.service.d/http-proxy.conf
 
 systemctl daemon-reload
@@ -101,7 +141,7 @@ docker run -d -p 9443:9443 --name portainer --restart=always \
 ## 🛰️ PHASE 3 : RÉSOLUTION MDNS (AVAHI) & TUNNELS SSH
 
 ### A. Configuration de mDNS avec Avahi
-Pour éviter de traquer l'IP du serveur (souvent dynamique), on utilise **Avahi**. Il permet d'accéder au serveur via `homelab.local`.
+Pour éviter de traquer l'IP du serveur (souvent dynamique), on utilise **Avahi**. Il permet d'accéder au serveur via `pve.local`.
 
 **1. Installation sur Proxmox :**
 ```bash
@@ -111,13 +151,13 @@ apt update && apt install avahi-daemon avahi-utils -y
 Modifiez le fichier `/etc/avahi/avahi-daemon.conf` :
 ```ini
 [server]
-host-name=homelab
+host-name=pve
 ```
 **3. Application & Test :**
 ```bash
 systemctl restart avahi-daemon
 # Depuis votre PC portable :
-ping -4 homelab.local
+ping -4 pve.local
 ```
 
 ### B. Comprendre les Tunnels SSH (`LocalForward`)
@@ -136,14 +176,24 @@ C'est le "tableau de bord" de votre PC administrateur.
 ## 🚦 PHASE 4 : LE ROUTEUR INTELLIGENT (TRAEFIK)
 
 ### 🤔 Pourquoi faire cela ?
-Traefik reçoit tout le trafic Web (port 80/443), gère le HTTPS automatiquement (certificats) et redirige vers le bon conteneur selon le nom de domaine demandé (ex: `whoami.homelab`).
+Traefik reçoit tout le trafic Web (port 80/443), gère le HTTPS automatiquement (certificats) et redirige vers le bon conteneur selon le nom de domaine demandé (ex: `whoami.pve`).
 
 **✅ Sécurisation de l'accès :**
-Pour sécuriser l'accès à Traefik, générez un hash de mot de passe :
+Pour sécuriser l'accès à Traefik, générez un hash de mot de passe.
+
+**Option recommandée (SÉCURISÉE) :**
+Demande le mot de passe de manière interactive (évite de laisser le mot de passe en clair dans l'historique shell) :
 ```bash
-htpasswd -nb user "password"
-# résultat: user:xxxxxxx
+htpasswd -nB user
+# Saisissez le mot de passe deux fois
 ```
+
+**Option rapide (MOINS SÉCURISÉE) :**
+Si vous utilisez la version en ligne de commande, ajoutez un **espace** avant la commande pour qu'elle soit ignorée par l'historique (nécessite `HIST_IGNORE_SPACE` ou `setopt HIST_IGNORE_SPACE` dans votre `.zshrc`/`.bashrc`) :
+```bash
+ htpasswd -nb user "password"
+```
+
 *Note : Avant d'insérer le résultat dans le yaml, remplacez tous les `$` par `$$`.*
 
 **✅ Déploiement via Portainer (Stack "traefik") :**
@@ -165,7 +215,7 @@ services:
       - proxy
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.whoami.rule=Host(`whoami.homelab`)"
+      - "traefik.http.routers.whoami.rule=Host(`whoami.pve`)"
       - "traefik.http.routers.whoami.entrypoints=websecure"
       - "traefik.http.routers.whoami.tls=true"
       - "traefik.http.routers.whoami.middlewares=auth" # Optionnel
@@ -185,13 +235,13 @@ Comme nous n'utilisons pas de vrai nom de domaine réservé, nous devons modifie
 
 **Ajoutez ces lignes :**
 ```text
-127.0.0.1   traefik.homelab
-127.0.0.1   whoami.homelab
+127.0.0.1   traefik.pve
+127.0.0.1   whoami.pve
 ```
 
 ### 🚀 Utilisation finale :
-1.  **Lancez le tunnel :** `ssh -N homelab-ui`
-2.  **Ouvrez votre navigateur :** Accédez à `https://traefik.homelab:8443`
+1.  **Lancez le tunnel :** `ssh -N pve-ui`
+2.  **Ouvrez votre navigateur :** Accédez à `https://traefik.pve:8443`
     *(Note : Le port 8443 correspond au LocalForward défini dans votre config SSH).*
 
 

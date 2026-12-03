@@ -1,0 +1,98 @@
+# --- Git ---
+
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github
+    IdentitiesOnly yes
+
+Host gitlab.com
+    HostName gitlab.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_gitlab
+    IdentitiesOnly yes
+
+
+# --- KpihX-Labs --- 
+
+Host pve
+    # HostName 129.104.234.244
+    HostName pve.local
+    User kpihx
+    Port 2222
+    # to keep connection active
+    ServerAliveInterval 60
+    ServerAliveCountMax 5
+
+Host kpihx-pve # config tailscale
+	HostName kpihx-pve
+    # HostName kpihx-labs.tail2527bd.ts.net # FQDN — résolu uniquement via Tailscale DNS, jamais via X DNS
+    User kpihx
+    Port 2222
+    # IdentityFile ~/.ssh/id_ed25519_pve
+    
+    # to keep connection active
+    ServerAliveInterval 60
+    ServerAliveCountMax 5
+
+Host pve-ui
+    HostName pve.local
+    User kpihx
+    Port 2222
+    # Tunnel pour Proxmox (8006)
+    LocalForward 8006 localhost:8006
+    # Tunnel pour Portainer sur le Docker-host (9443)
+    LocalForward 9443 10.10.10.10:9443
+    # Tunnel pour Traefik
+    # LocalForward 8443 10.10.10.10:443
+    # Tunnel pour les app https/http
+    # LocalForward 8080 10.10.10.10:80
+    # AdGuard access (Local DNS)
+    # LocalForward 3000 10.10.10.10:3000
+    # ForwardAgent yes
+    
+    # to keep connection active
+    ServerAliveInterval 60
+    ServerAliveCountMax 5
+
+Host kpihx-pve-ui
+	HostName kpihx-pve
+    # HostName kpihx-labs.tail2527bd.ts.net
+    User kpihx
+    Port 2222
+    # IdentityFile ~/.ssh/id_ed25519_pve
+    # For Proxmox
+    LocalForward 8006 localhost:8006
+    # For Portainer
+    LocalForward 9443 10.10.10.10:9443
+    # For web services handled by Traefik
+    # LocalForward 8443 10.10.10.10:443
+    # LocalForward 8080 10.10.10.10:80
+    # for adguard-dns, but just for the init setting ; to be commented after for security reasons 
+    # LocalForward 3000 10.10.10.10:3000
+    
+    # to keep connection active
+    ServerAliveInterval 60
+    ServerAliveCountMax 5
+
+Host pve # config dans eduroam
+    ProxyJump pve
+    HostName 10.10.10.10
+    User root
+    # IdentityFile ~/.ssh/id_ed25519_pve
+    # will help to use the key on the local pc to solve the challenge homelab will send to pve, without copying the key on pve
+    ForwardAgent yes
+
+Host kpihx-labs # config tailscale
+    ProxyJump kpihx-pve
+    HostName 10.10.10.10
+    User root
+    # IdentityFile ~/.ssh/id_ed25519_pve
+    # will help to use the key on the local pc to solve the challenge homelab will send to pve, without copying the key on pve
+    ForwardAgent yes
+
+Host kpihx-s25
+    HostName kpihx-s25  # Ou IP Tailscale de ton tel (le plus simple !)
+    Port 8022          
+    User u0_a417        # Ton user termux
+    IdentityFile ~/.ssh/id_ed25519_tel

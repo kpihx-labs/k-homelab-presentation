@@ -29,11 +29,12 @@ services:
       - "--entrypoints.websecure.address=:443"
     labels:
       - "traefik.enable=true"
-      # Secure the Dashboard with Basic Auth (Generate hash with: htpasswd -nb user password)
+      # Secure the Dashboard with Basic Auth (Generate hash with: htpasswd -nB user)
+      # Use an extra space before the command if using -nb to avoid history leak (needs HIST_IGNORE_SPACE)
       # Remember to double the dollar signs: $$apr1$$...
       - "traefik.http.middlewares.auth.basicauth.users=admin:$$apr1$$YOUR_HASH_HERE"
       
-      - "traefik.http.routers.api.rule=Host(`traefik.homelab`)"
+      - "traefik.http.routers.api.rule=Host(`traefik.pve`)"
       - "traefik.http.routers.api.service=api@internal"
       - "traefik.http.routers.api.entrypoints=websecure"
       - "traefik.http.routers.api.tls=true" 

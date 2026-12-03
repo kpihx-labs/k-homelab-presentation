@@ -28,7 +28,7 @@ Dans un environnement réseau sécurisé (type École Polytechnique) utilisant u
 
 **Déploiement :**
 ```bash
-rsync -avzL sh/proxmox/ ivann@kpihx-labs:/tmp/proxmox/
+rsync -avzL sh/proxmox/ kpihx@kpihx-labs:/tmp/proxmox/
 ssh -t kpihx-labs "sudo mv /tmp/proxmox /root/proxmox && sudo chmod +x /root/proxmox/network/*.sh"
 ```
 
@@ -71,7 +71,7 @@ Pour que la surveillance soit constante, le script est programmé via cron pour 
     ```
 *   **Vérifier la persistance de l'IP :**
     ```bash
-    cat /var/lib/homelab_watchdog/last_ip
+    cat /var/lib/pve_watchdog/last_ip
     ```
 
 ---

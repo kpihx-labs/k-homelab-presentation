@@ -28,8 +28,8 @@ services:
       - proxy
     labels:
       - "traefik.enable=true"
-      # Accessible via db.homelab (Internal DNS)
-      - "traefik.http.routers.adminer.rule=Host(`db.homelab`)"
+      # Accessible via db.pve (Internal DNS)
+      - "traefik.http.routers.adminer.rule=Host(`db.pve`)"
       - "traefik.http.routers.adminer.entrypoints=web,websecure"
       - "traefik.http.routers.adminer.tls=true"
       # Protected by Traefik Basic Auth middleware

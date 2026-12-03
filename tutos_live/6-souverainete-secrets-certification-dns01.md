@@ -117,7 +117,7 @@ Si l'extension refuse de se connecter en disant que l'URL n'est pas sécurisée 
 
 ## 🏆 LA MASTERCLASS : GÉNÉRALISATION DU "TRUSTED" (HTTPS PARTOUT)
 
-Suite au succès de Vaultwarden, nous avons réalisé une **Masterclass d'architecture** : au lieu de subir des alertes "Unsecured" sur chaque service local (`.homelab`), nous avons profité du certificat Wildcard pour fournir un **accès souverain certifié** à l'ensemble du Homelab privé.
+Suite au succès de Vaultwarden, nous avons réalisé une **Masterclass d'architecture** : au lieu de subir des alertes "Unsecured" sur chaque service local (`.pve`), nous avons profité du certificat Wildcard pour fournir un **accès souverain certifié** à l'ensemble du Homelab privé.
 
 ### 🚀 Services mis à jour en "Double Accès" :
 Pour chaque service, nous avons ajouté un second router Traefik lié au domaine `.kpihx-labs.com` et au résolveur `myresolver`.

@@ -69,11 +69,12 @@ services:
     labels:
       # autoriser Traefik à se voir lui-même (car exposedbydefault=false)
       - "traefik.enable=true"
-      # middleware "auth" creation"
-      - "traefik.http.middlewares.auth.basicauth.users=ivann:$$apr1$$/VofQEY5$$Dkubwg4X1xVLKFINO3r.S1"
+      # middleware "auth" creation" (Generate with: htpasswd -nB user)
+      # If using -nb, add a space before the command to ignore history (HIST_IGNORE_SPACE)
+      - "traefik.http.middlewares.auth.basicauth.users=kpihx:$$apr1$$/VofQEY5$$Dkubwg4X1xVLKFINO3r.S1"
 
       # dashboard local
-      - "traefik.http.routers.api-local.rule=Host(`traefik.homelab`)"
+      - "traefik.http.routers.api-local.rule=Host(`traefik.pve`)"
       - "traefik.http.routers.api-local.service=api@internal"
       - "traefik.http.routers.api-local.entrypoints=websecure" # On précise l'entrée HTTPS
       - "traefik.http.routers.api-local.tls=true" 
