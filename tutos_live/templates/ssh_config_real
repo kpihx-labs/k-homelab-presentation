@@ -91,8 +91,8 @@ Host kpihx-labs # config tailscale
     # will help to use the key on the local pc to solve the challenge homelab will send to pve, without copying the key on pve
     ForwardAgent yes
 
-Host kpihx-s25
-    HostName kpihx-s25  # Ou IP Tailscale de ton tel (le plus simple !)
+Host kpihx-android
+    HostName kpihx-android  # Ou IP Tailscale de ton tel (le plus simple !)
     Port 8022          
     User u0_a417        # Ton user termux
     IdentityFile ~/.ssh/id_ed25519_tel
