@@ -23,7 +23,12 @@ if (piCanvas) initPiField({ canvas: piCanvas, shapesBaseUrl: `${BASE}assets/shap
 
 /* --------------------------------- theme --------------------------------- */
 function applyTheme(theme) {
+  // Suspend transitions for one paint so header/sidebar text never flashes
+  // dark-on-light or light-on-dark before the reactive --k-* tokens settle.
+  root.classList.add('k-theme-switch');
   root.dataset.theme = theme;
+  void root.offsetWidth;
+  requestAnimationFrame(() => root.classList.remove('k-theme-switch'));
   try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
   window.dispatchEvent(new CustomEvent('k-homelab:theme', { detail: { theme } }));
 }
@@ -238,6 +243,12 @@ renderMermaid();
 window.addEventListener('k-homelab:theme', () => renderMermaid());
 
 /* ------------------------------- TOC focus ------------------------------- */
+const tocDetails = document.querySelector('.page-toc');
+const desktopToc = window.matchMedia('(min-width: 1200px)');
+const syncToc = () => { if (tocDetails) tocDetails.open = desktopToc.matches; };
+syncToc();
+desktopToc.addEventListener('change', syncToc);
+
 const tocLinks = Array.from(document.querySelectorAll('.page-toc a[href^="#"]'));
 if (tocLinks.length && 'IntersectionObserver' in window) {
   const byId = new Map(tocLinks.map((a) => [a.getAttribute('href').slice(1), a]));

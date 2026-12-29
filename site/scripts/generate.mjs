@@ -279,11 +279,11 @@ function plainText(html) {
     .trim();
 }
 
-function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix, isHome }) {
+function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix }) {
   const tocHtml = toc.length
-    ? `<nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul>${toc
+    ? `<details class="page-toc" open aria-label="Sur cette page"><summary class="toc-title">Sur cette page</summary><ul>${toc
         .map((h) => `<li class="toc-depth-${h.depth}"><a href="#${escapeHtml(h.id)}">${escapeHtml(h.label)}</a></li>`)
-        .join('')}</ul></nav>`
+        .join('')}</ul></details>`
     : '';
   const pager = [prev, next]
     .filter(Boolean)
@@ -344,7 +344,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix, i
         </div>
       </div>
     </header>
-    <div class="content-grid${isHome ? ' home-grid' : ''}">
+    <div class="content-grid">
       <main id="content"><article class="prose">${body}</article>${pager ? `<nav class="pager">${pager}</nav>` : ''}<footer class="site-footer k-footer"><span>K-Homelab</span><div class="k-footer-links">${socialLinks}</div></footer></main>
       ${tocHtml}
     </div>
@@ -497,7 +497,6 @@ async function main() {
       title, body, toc, navHtml,
       breadcrumb: breadcrumbFor(src.out, knownPages, prefix),
       prev, next, prefix,
-      isHome: src.out === 'index.html',
     }));
     const text = plainText(body);
     searchIndex.push({ title, url: src.out, text: text.length > 12000 ? text.slice(0, 12000) : text });
