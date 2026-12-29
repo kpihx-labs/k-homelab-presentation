@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Tuto Live 1 : Déploiement Proxmox sur Réseau Sécurisé (802.1X Filaire) — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="../assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="../index.html"><img src="../assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../index.html">🏠 Accueil</a>
+<a class="nav-link" href="../GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="../GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="../EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="../PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="../IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="../CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="../tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="../tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="../tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="../tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="../tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="../tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="../tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="../tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="../tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="../tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="../index.html">Accueil</a><span class="crumb-sep">/</span><span>Gen 1 · Tutos Live</span><span class="crumb-sep">/</span><span>1 Deploiement Proxmox 8021x</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="../GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="../GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="tuto-live-1--déploiement-proxmox-sur-réseau-sécurisé-8021x-filaire" class="anchor-alias"></span><span id="🚀-tuto-live-1--déploiement-proxmox-sur-réseau-sécurisé-8021x-filaire" class="anchor-alias"></span><h1 id="-tuto-live-1--déploiement-proxmox-sur-réseau-sécurisé-8021x-filaire">🚀 Tuto Live 1 : Déploiement Proxmox sur Réseau Sécurisé (802.1X Filaire)<a href="#-tuto-live-1--déploiement-proxmox-sur-réseau-sécurisé-8021x-filaire" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<p><strong>Contexte :</strong> Installation "Headless" (sans écran) sur un matériel de récupération (PC à écran brisé) avec un adaptateur USB Ethernet.
+<strong>Objectif :</strong> Contourner la quarantaine du réseau de l'X, gérer l'authentification 802.1X qui n'est pas native sur Proxmox, et fournir internet aux futures VMs via NAT.
+<strong>Matériel requis :</strong> Serveur (Proxmox 8 / Debian 12), Adaptateur USB Ethernet (dont l'adresse MAC a été validée par la DSI), Câble RJ45.</p>
+<hr>
+<span id="phase-0--préparation-et-compréhension-du-problème" class="anchor-alias"></span><span id="🛑-phase-0--préparation-et-compréhension-du-problème" class="anchor-alias"></span><h2 id="-phase-0--préparation-et-compréhension-du-problème">🛑 PHASE 0 : PRÉPARATION ET COMPRÉHENSION DU PROBLÈME<a href="#-phase-0--préparation-et-compréhension-du-problème" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Le réseau de l'X utilise une sécurité très stricte : le standard <strong>802.1X sur les ports filaires</strong>.
+Contrairement à un PC portable classique sous Ubuntu ou Windows (équipé de NetworkManager qui gère cela graphiquement de manière invisible), <strong>Proxmox</strong> (qui est basé sur Debian Server) ne gère pas cela nativement "out of the box".</p>
+<p>Si on branche le câble, on fait face à trois murs infranchissables :</p>
+<ol>
+<li><strong>Sécurité OpenSSL :</strong> Debian 12 est "too secure" par défaut. Il rejette les protocoles anciens utilisés par le vieux serveur Radius de l'école.</li>
+<li><strong>Race Condition (Course contre la montre) :</strong> Le client DHCP de Debian répond trop vite. Il demande une IP <em>avant</em> la fin de l'authentification WPA. Résultat immédiat : on reçoit une IP de quarantaine (réseau restreint) sans accès à internet.</li>
+<li><strong>Adresse unique (Le goulot) :</strong> L'école ne nous donne qu'une seule adresse IP publique par adresse MAC autorisée. Or, nos futures VMs auront toutes besoin d'accéder à internet.</li>
+</ol>
+<hr>
+<span id="phase-1--le-hack-openssl-critique-sur-debian-12--proxmox-8" class="anchor-alias"></span><span id="🔓-phase-1--le-hack-openssl-critique-sur-debian-12--proxmox-8" class="anchor-alias"></span><h2 id="-phase-1--le-hack-openssl-critique-sur-debian-12--proxmox-8">🔓 PHASE 1 : LE "HACK" OPENSSL (CRITIQUE SUR DEBIAN 12 / PROXMOX 8)<a href="#-phase-1--le-hack-openssl-critique-sur-debian-12--proxmox-8" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>🤔 Pourquoi faire cela ?</strong>
+Le serveur d'authentification de l'école (Radius) utilise des protocoles de chiffrement anciens. Par mesure de sécurité, Debian 12 bloque purement et simplement ces connexions obsolètes, ce qui provoque un "EAP FAILURE" immédiat et silencieux lors de la tentative de connexion.</p>
+<p><strong>✅ La Solution :</strong> Abaisser le niveau d'exigence de sécurité du système.</p>
+<ol>
+<li>Ouvrez le fichier de configuration SSL global : <code>/etc/ssl/openssl.cnf</code>.</li>
+<li>Cherchez la valeur <code>SECLEVEL</code>. Par défaut, elle est à <code>2</code>. Il faut la changer en <code>SECLEVEL=0</code> tout en bas du fichier.</li>
+</ol>
+<p>Si la section n'est pas présente à la fin de votre fichier, ajoutez-la manuellement :</p>
+<pre><code class="hljs language-ini"><span class="hljs-section">[system_default_sect]</span>
+<span class="hljs-attr">CipherString</span> = DEFAULT:@SECLEVEL=<span class="hljs-number">0</span>
+</code></pre>
+<hr>
+<span id="phase-2--configuration-de-wpa_supplicant-lauthentification" class="anchor-alias"></span><span id="🔑-phase-2--configuration-de-wpa_supplicant-lauthentification" class="anchor-alias"></span><h2 id="-phase-2--configuration-de-wpa_supplicant-lauthentification">🔑 PHASE 2 : CONFIGURATION DE WPA_SUPPLICANT (L'AUTHENTIFICATION)<a href="#-phase-2--configuration-de-wpa_supplicant-lauthentification" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>🤔 Pourquoi faire cela ?</strong>
+<code>wpa_supplicant</code> est le logiciel qui va "parler" au switch de l'école et présenter nos identifiants de connexion pour qu'il daigne "ouvrir" le port réseau.</p>
+<p><strong>📖 Décryptage des paramètres clés utilisés :</strong></p>
+<ul>
+<li><code>key_mgmt=IEEE8021X</code> : On définit que nous ne sommes pas sur un Wi-Fi classique, mais sur du filaire sécurisé en entreprise.</li>
+<li><code>eap=TTLS</code> : C'est le tunnel sécurisé principal utilisé par l'X.</li>
+<li><code>phase2="auth=PAP"</code> : C'est la méthode d'authentification interne <em>à l'intérieur</em> du tunnel (Password Authentication Protocol).</li>
+<li><code>ca_cert</code> : Le chemin vers les certificats racines du système. C'est indispensable pour valider que le serveur en face est bien celui de l'X et non un attaquant.</li>
+<li><code>altsubject_match</code> : On ajoute une couche de sécurité en vérifiant que le certificat du serveur réseau porte bien le nom DNS "nac-wifi1...".</li>
+<li><code>eapol_flags=0</code> : <strong>CRUCIAL pour le filaire.</strong> Ce flag indique au système qu'on n'attend pas de clés de chiffrement dynamiques de données (comme le WEP ou le WPA en Wi-Fi) une fois l'authentification réussie, puisque le câble assure l'isolation physique.</li>
+</ul>
+<p><strong>✅ La Solution : Création du profil d'authentification</strong>
+Créez le fichier de configuration (remplacez avec vos vrais identifiants) :</p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">cat</span> &#x3C;&#x3C;<span class="hljs-string">EOF > /etc/wpa_supplicant/polytechnique.conf
+ctrl_interface=/var/run/wpa_supplicant
+ap_scan=0
+network={
+    key_mgmt=IEEE8021X
+    eap=TTLS
+    identity="prenom.nom@polytechnique.fr"
+    anonymous_identity="anonymous@polytechnique.fr"
+    password="TonMotDePasseSimple"
+    phase2="auth=PAP"
+    ca_cert="/etc/ssl/certs/ca-certificates.crt"
+    altsubject_match="DNS:nac-wifi1.polytechnique.fr"
+    priority=1
+    eapol_flags=0
+}
+EOF</span>
+</code></pre>
+<p><strong>⚠️ Sécurité absolue :</strong> Ce fichier contient votre mot de passe Polytechnique en clair. Il faut impérativement empêcher les autres utilisateurs du système de le lire :</p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">chmod</span> 600 /etc/wpa_supplicant/polytechnique.conf
+</code></pre>
+<hr>
+<span id="-️-phase-3--le-test-manuel-debugging-avant-automatisation" class="anchor-alias"></span><span id="🛠️-phase-3--le-test-manuel-debugging-avant-automatisation" class="anchor-alias"></span><h2 id="️-phase-3--le-test-manuel-debugging-avant-automatisation">🛠️ PHASE 3 : LE TEST MANUEL (DEBUGGING AVANT AUTOMATISATION)<a href="#️-phase-3--le-test-manuel-debugging-avant-automatisation" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>🤔 Pourquoi faire cela ?</strong>
+C'est la règle d'or d'un serveur headless : si on configure le démarrage automatique (<code>/etc/network/interfaces</code>) tout de suite avec une erreur de syntaxe, le serveur perdra sa connexion au prochain reboot et il faudra y brancher physiquement un écran pour le réparer.
+On teste d'abord manuellement sur l'interface physique (ici <code>nic1</code>, l'adaptateur USB).</p>
+<p><strong>🧹 Nettoyage préventif :</strong>
+Si vous avez déjà bidouillé, vous aurez l'erreur "Address already in use". Il faut faire table rase et redémarrer la carte réseau :</p>
+<pre><code class="hljs language-bash">killall wpa_supplicant
+killall dhclient
+ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span> nic1 down
+ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span> nic1 up
+</code></pre>
+<p><strong>🚀 Lancement du test verbeux :</strong>
+On va forcer le lancement en affichant toutes les étapes de négociation cryptographique pour voir où ça casse.</p>
+<ul>
+<li><code>-i nic1</code> : Spécifie l'interface physique.</li>
+<li><code>-D wired</code> : <strong>Vital.</strong> Force l'utilisation du driver filaire (sinon l'outil croit que c'est une carte Wi-Fi).</li>
+<li><code>-dd</code> : Mode debug "très bavard".</li>
+</ul>
+<pre><code class="hljs language-bash">wpa_supplicant -i nic1 -c /etc/wpa_supplicant/polytechnique.conf -D wired -<span class="hljs-built_in">dd</span>
+</code></pre>
+<span id="cas-de-débogage-debug-lors-du-test-" class="anchor-alias"></span><span id="🩺-cas-de-débogage-debug-lors-du-test-" class="anchor-alias"></span><h3 id="-cas-de-débogage-debug-lors-du-test-">🩺 CAS DE DÉBOGAGE (DEBUG) LORS DU TEST :<a href="#-cas-de-débogage-debug-lors-du-test-" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ul>
+<li><strong>Cas A : <code>CTRL-EVENT-EAP-SUCCESS</code></strong> ➔ C'est <strong>GAGNÉ</strong>. L'authentification a fonctionné. Faites <code>Ctrl+C</code> pour couper et passez à la phase 4.</li>
+<li><strong>Cas B : <code>CTRL-EVENT-EAP-FAILURE</code></strong> ➔ Le réseau vous rejette.
+<ul>
+<li>Vérifier le Login/Mot de passe.</li>
+<li>Vérifier que le hack OpenSSL (<code>SECLEVEL=0</code>) est bien en place et pris en compte.</li>
+<li>Vérifier que la ligne <code>eapol_flags=0</code> n'a pas été oubliée.</li>
+</ul>
+</li>
+<li><strong>Cas C : <code>bind(PF_UNIX) failed: Address already in use</code></strong> ➔ Un autre processus <code>wpa_supplicant</code> tourne en tâche de fond. Faites <code>killall wpa_supplicant</code> et recommencez.</li>
+<li><strong>Cas D : <code>USB disconnect</code> ou l'interface disparaît du log</strong> ➔ C'est un problème matériel ! L'adaptateur USB bouge, n'est pas assez alimenté, ou chauffe. Changer de port USB physique sur le PC.</li>
+</ul>
+<hr>
+<span id="-️-phase-4--configuration-réseau-définitive-interfaces" class="anchor-alias"></span><span id="🏗️-phase-4--configuration-réseau-définitive-interfaces" class="anchor-alias"></span><h2 id="️-phase-4--configuration-réseau-définitive-interfaces">🏗️ PHASE 4 : CONFIGURATION RÉSEAU DÉFINITIVE (INTERFACES)<a href="#️-phase-4--configuration-réseau-définitive-interfaces" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>Objectif :</strong> Automatiser la connexion au démarrage (pour qu'il résiste aux coupures de courant) et créer un routeur NAT interne pour masquer nos futures VMs derrière l'unique IP publique autorisée par l'école.</p>
+<p><strong>📖 Décryptage de l'architecture :</strong></p>
+<ul>
+<li><code>auto nic1</code> : On demande au système d'allumer l'USB au boot pour pouvoir lancer l'authentification WPA.</li>
+<li><code>vmbr0</code> (WAN) : C'est le pont public qui va prendre l'IP de l'X.</li>
+<li><code>pre-up sleep 7</code> : <strong>Le correctif du "Race Condition" (INDISPENSABLE).</strong> Le client DHCP est beaucoup plus rapide que la poignée de main cryptographique du WPA. On force délibérément le système à attendre 7 secondes (que l'authentification se termine et que le port s'ouvre sur le switch de l'X) avant de lancer sa requête DHCP. Sans ce délai, le serveur de l'X nous voit non-authentifié à la seconde 1, et nous donne instantanément l'IP de quarantaine (192.168.x.x).</li>
+<li><code>vmbr1</code> (LAN) : C'est notre réseau local privé (<code>10.10.10.x</code>).</li>
+<li><code>iptables MASQUERADE</code> : La règle magique qui fait office de routeur NAT. Elle permet aux VMs (sur <code>10.10.10.x</code>) de sortir sur internet en maquillant leurs paquets pour faire croire qu'ils viennent de l'hôte principal.</li>
+</ul>
+<p><strong>✅ La Solution :</strong>
+Éditez le fichier <code>/etc/network/interfaces</code> :</p>
+<pre><code class="hljs language-text">auto lo
+iface lo inet loopback
+
+# L'interface physique (USB) qui ne gère QUE l'auth 802.1X
+auto nic1
+iface nic1 inet manual
+    wpa-conf /etc/wpa_supplicant/polytechnique.conf
+    wpa-driver wired
+
+# Pont Public (Internet / WAN)
+auto vmbr0
+iface vmbr0 inet dhcp
+    bridge-ports nic1
+    bridge-stp off
+    bridge-fd 0
+    # Petite pause magique pour laisser le temps au WPA de finir avant que le DHCP ne demande une IP
+    pre-up sleep 7
+
+# Pont Privé (Réseau Interne NAT pour les Conteneurs/VMs)
+auto vmbr1
+iface vmbr1 inet static
+    address 10.10.10.1/24
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+    # Activation du routage au niveau du Kernel
+    post-up echo 1 > /proc/sys/net/ipv4/ip_forward
+    # Règle NAT (Masquerading) pour faire sortir le trafic de vmbr1 vers vmbr0
+    post-up iptables -t nat -A POSTROUTING -s '10.10.10.0/24' -o vmbr0 -j MASQUERADE
+    post-down iptables -t nat -D POSTROUTING -s '10.10.10.0/24' -o vmbr0 -j MASQUERADE
+</code></pre>
+<hr>
+<span id="phase-5--dépannage-post-reboot-ip-et-routage" class="anchor-alias"></span><span id="🚨-phase-5--dépannage-post-reboot-ip-et-routage" class="anchor-alias"></span><h2 id="-phase-5--dépannage-post-reboot-ip-et-routage">🚨 PHASE 5 : DÉPANNAGE POST-REBOOT (IP ET ROUTAGE)<a href="#-phase-5--dépannage-post-reboot-ip-et-routage" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Une fois le serveur redémarré avec la nouvelle configuration, tapez <code>ip a</code> pour vérifier l'état.</p>
+<span id="cas-de-débogage-1--la-schizophrénie-double-ip" class="anchor-alias"></span><span id="🩺-cas-de-débogage-1--la-schizophrénie-double-ip" class="anchor-alias"></span><h3 id="-cas-de-débogage-1--la-schizophrénie-double-ip">🩺 CAS DE DÉBOGAGE 1 : La Schizophrénie (Double IP)<a href="#-cas-de-débogage-1--la-schizophrénie-double-ip" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ul>
+<li><strong>Symptôme :</strong> <code>vmbr0</code> possède <strong>DEUX</strong> adresses IP simultanément (par exemple, la mauvaise <code>192.168.x.x</code> ET la bonne <code>129.104.x.x</code>).</li>
+<li><strong>Cause :</strong> Le fameux <code>sleep 7</code> n'a pas suffi (le Radius était lent ce jour-là). Le DHCP a obtenu l'IP quarantaine <em>avant</em> la fin du WPA, et a refait une requête obtenant l'IP publique <em>après</em>.</li>
+<li><strong>Conséquence :</strong> Le routage est cassé, le serveur ne sait plus par où sortir (le ping vers <code>8.8.8.8</code> échoue).</li>
+<li><strong>Solution à chaud :</strong>
+<ol>
+<li>Supprimer manuellement l'IP parasite de quarantaine :
+<pre><code class="hljs language-bash">ip addr del 192.168.101.247/21 dev vmbr0
+</code></pre>
+</li>
+<li>Vérifier que la route par défaut (<code>ip route</code>) pointe bien vers le gateway public (<code>129.104...</code>).</li>
+<li>Si la connectivité ne revient pas, forcer le renouvellement propre du DHCP :
+<pre><code class="hljs language-bash">dhclient -v -r vmbr0 &#x26;&#x26; dhclient -v vmbr0
+</code></pre>
+</li>
+</ol>
+</li>
+</ul>
+<span id="cas-de-débogage-2--le-désert-pas-dip-du-tout" class="anchor-alias"></span><span id="🩺-cas-de-débogage-2--le-désert-pas-dip-du-tout" class="anchor-alias"></span><h3 id="-cas-de-débogage-2--le-désert-pas-dip-du-tout">🩺 CAS DE DÉBOGAGE 2 : Le Désert (Pas d'IP du tout)<a href="#-cas-de-débogage-2--le-désert-pas-dip-du-tout" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ul>
+<li><strong>Symptôme :</strong> L'interface <code>vmbr0</code> n'a aucune ligne <code>inet</code> dans le résultat de <code>ip a</code>.</li>
+<li><strong>Solution :</strong>
+<ol>
+<li>Vérifiez l'état du daemon d'authentification en tâche de fond :
+<pre><code class="hljs language-bash">wpa_cli -i nic1 status
+</code></pre>
+</li>
+<li>Si la ligne <code>wpa_state=COMPLETED</code> est présente, c'est juste le DHCP qui a planté. Lancez la requête manuellement :
+<pre><code class="hljs language-bash">dhclient -v vmbr0
+</code></pre>
+</li>
+</ol>
+</li>
+</ul>
+<hr>
+<span id="phase-6--optimisation--identité-statique-du-cluster" class="anchor-alias"></span><span id="🔒-phase-6--optimisation--identité-statique-du-cluster" class="anchor-alias"></span><h2 id="-phase-6--optimisation--identité-statique-du-cluster">🔒 PHASE 6 : OPTIMISATION — IDENTITÉ STATIQUE DU CLUSTER<a href="#-phase-6--optimisation--identité-statique-du-cluster" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>🤔 Pourquoi faire cela ?</strong>
+Par défaut, Proxmox lie son identité à l'IP de <code>vmbr0</code>. Sur un réseau DHCP (comme l'X), si votre IP change, le cluster Proxmox "perd la tête" car il ne trouve plus son nom associé à son IP dans <code>/etc/hosts</code>. Cela provoque des erreurs critiques de type <code>ipcc_send_rec failed</code>.</p>
+<p><strong>✅ La Solution : Ancrer l'identité sur le bridge interne stable.</strong></p>
+<ol>
+<li><strong>Identifiez votre IP LAN</strong> : Normalement <code>10.10.10.1</code> sur <code>vmbr1</code>.</li>
+<li><strong>Mise à jour de <code>/etc/hosts</code></strong> :
+<pre><code class="hljs language-bash"><span class="hljs-comment"># Remplacer l'IP dynamique par l'IP fixe interne</span>
+<span class="hljs-built_in">sudo</span> sed -i <span class="hljs-string">'s/129.104.x.x/10.10.10.1/g'</span> /etc/hosts
+</code></pre>
+</li>
+<li><strong>Relance du cluster</strong> :
+<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> systemctl restart pve-cluster
+<span class="hljs-comment"># Si besoin, forcer le quorum</span>
+<span class="hljs-built_in">sudo</span> pvecm expected 1
+</code></pre>
+</li>
+</ol>
+<hr>
+<span id="phase-7--accès-internet-et-proxy-système" class="anchor-alias"></span><span id="🌐-phase-7--accès-internet-et-proxy-système" class="anchor-alias"></span><h2 id="-phase-7--accès-internet-et-proxy-système">🌐 PHASE 7 : ACCÈS INTERNET ET PROXY SYSTÈME<a href="#-phase-7--accès-internet-et-proxy-système" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Même avec une IP valide, le réseau de l'X est verrouillé. Il bloque l'accès direct et transparent au Web (HTTP/HTTPS). Pour installer des paquets ou télécharger des scripts, il est impératif de déclarer le proxy de l'école (le fameux "kuzh").</p>
+<p><strong>Configuration Temporaire (pour la session shell en cours, afin de faire des tests ou des curl) :</strong></p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> http_proxy=http://&#x3C;IP_PROXY_ECOLE>:8080
+<span class="hljs-built_in">export</span> https_proxy=http://&#x3C;IP_PROXY_ECOLE>:8080
+</code></pre>
+<p><strong>Configuration Définitive pour APT (Pour les Mises à jour du système) :</strong>
+Si vous ne faites pas cela, vos <code>apt update</code> tourneront dans le vide.</p>
+<ol>
+<li>Créez un fichier spécifique pour qu'APT utilise toujours ce proxy de manière transparente :</li>
+</ol>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">'Acquire::http::Proxy "http://&#x3C;IP_PROXY_ECOLE>:8080";'</span> > /etc/apt/apt.conf.d/05proxy
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'Acquire::https::Proxy "http://&#x3C;IP_PROXY_ECOLE>:8080";'</span> >> /etc/apt/apt.conf.d/05proxy
+</code></pre>
+<p><em>(Bon à savoir : La résolution des noms de domaine (DNS) est gérée par le fichier <code>/etc/resolv.conf</code>, qui doit pointer vers les serveurs de l'école ou <code>127.0.0.53</code> avec systemd-resolved).</em></p>
+<p><strong>✅ Le Test Ultime (PHASE 8) :</strong>
+Exécutez <code>apt update</code>. Si la liste des dépôts défile sans erreur "Timeout", félicitations ! Votre serveur est officiellement sorti de sa quarantaine et est prêt pour la production. Prochaine étape : ouvrir des ports et créer la première usine Docker.</p></article><nav class="pager"><a class="pager-card prev" href="../tutos_live/index.html"><span class="pager-label">← Précédent</span><span class="pager-title">📘 Index des Tutos Live</span></a><a class="pager-card next" href="../tutos_live/2-mise-en-place-homelab.html"><span class="pager-label">Suivant →</span><span class="pager-title">2. Docker-Host &amp; Routage Traefik</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-phase-0--préparation-et-compréhension-du-problème">🛑 PHASE 0 : PRÉPARATION ET COMPRÉHENSION DU PROBLÈME</a></li><li class="toc-depth-2"><a href="#-phase-1--le-hack-openssl-critique-sur-debian-12--proxmox-8">🔓 PHASE 1 : LE &quot;HACK&quot; OPENSSL (CRITIQUE SUR DEBIAN 12 / PROXMOX 8)</a></li><li class="toc-depth-2"><a href="#-phase-2--configuration-de-wpa_supplicant-lauthentification">🔑 PHASE 2 : CONFIGURATION DE WPA_SUPPLICANT (L&#39;AUTHENTIFICATION)</a></li><li class="toc-depth-2"><a href="#️-phase-3--le-test-manuel-debugging-avant-automatisation">🛠️ PHASE 3 : LE TEST MANUEL (DEBUGGING AVANT AUTOMATISATION)</a></li><li class="toc-depth-3"><a href="#-cas-de-débogage-debug-lors-du-test-">🩺 CAS DE DÉBOGAGE (DEBUG) LORS DU TEST :</a></li><li class="toc-depth-2"><a href="#️-phase-4--configuration-réseau-définitive-interfaces">🏗️ PHASE 4 : CONFIGURATION RÉSEAU DÉFINITIVE (INTERFACES)</a></li><li class="toc-depth-2"><a href="#-phase-5--dépannage-post-reboot-ip-et-routage">🚨 PHASE 5 : DÉPANNAGE POST-REBOOT (IP ET ROUTAGE)</a></li><li class="toc-depth-3"><a href="#-cas-de-débogage-1--la-schizophrénie-double-ip">🩺 CAS DE DÉBOGAGE 1 : La Schizophrénie (Double IP)</a></li><li class="toc-depth-3"><a href="#-cas-de-débogage-2--le-désert-pas-dip-du-tout">🩺 CAS DE DÉBOGAGE 2 : Le Désert (Pas d&#39;IP du tout)</a></li><li class="toc-depth-2"><a href="#-phase-6--optimisation--identité-statique-du-cluster">🔒 PHASE 6 : OPTIMISATION — IDENTITÉ STATIQUE DU CLUSTER</a></li><li class="toc-depth-2"><a href="#-phase-7--accès-internet-et-proxy-système">🌐 PHASE 7 : ACCÈS INTERNET ET PROXY SYSTÈME</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="../assets/site.js"></script>
+</body>
+</html>

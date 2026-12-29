@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🛡️ Sécurité 1 : Stratégie de Sauvegarde et Maintenance (3-2-1) — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="../../assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="../../index.html"><img src="../../assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../../index.html">🏠 Accueil</a>
+<a class="nav-link" href="../../GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="../../GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="../../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../../VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="../../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="../../EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="../../PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="../../IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="../../CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="../../tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="../../tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="../../tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="../../tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="../../tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="../../tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="../../tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="../../tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="../../tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="../../tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="../../index.html">Accueil</a><span class="crumb-sep">/</span><span>Gen 1 · Tutos Live</span><span class="crumb-sep">/</span><span>SéCurité</span><span class="crumb-sep">/</span><span>1 Sauvegarde Maintenance 321</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="../../GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="../../GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="../../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="-️-sécurité-1--stratégie-de-sauvegarde-et-maintenance-3-2-1" class="anchor-alias"></span><span id="🛡️-sécurité-1--stratégie-de-sauvegarde-et-maintenance-3-2-1" class="anchor-alias"></span><h1 id="️-sécurité-1--stratégie-de-sauvegarde-et-maintenance-3-2-1">🛡️ Sécurité 1 : Stratégie de Sauvegarde et Maintenance (3-2-1)<a href="#️-sécurité-1--stratégie-de-sauvegarde-et-maintenance-3-2-1" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<p><strong>Contexte :</strong> Infrastructure de production.
+<strong>Objectif :</strong> Garantir la pérennité des données et la stabilité à long terme (Règle du 3‑2‑1).</p>
+<blockquote>
+<p><strong>Architecture Phoenix v3.1</strong> — Tous les scripts sont maintenant regroupés dans des dossiers portables (<code>proxmox/</code> et <code>docker_host/</code>) déployés directement dans <code>/root/</code> de chaque nœud. Plus aucun script dans <code>/usr/local/bin/</code> ou <code>/root/scripts/</code>.</p>
+</blockquote>
+<hr>
+<span id="-1--philosophie--la-règle-du-321" class="anchor-alias"></span><span id="1-📐-philosophie--la-règle-du-321" class="anchor-alias"></span><h2 id="1--philosophie--la-règle-du-321">1. 📐 Philosophie : La Règle du 3‑2‑1<a href="#1--philosophie--la-règle-du-321" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>En auto‑hébergement (Homelab), la panne matérielle ou l'erreur humaine n'est pas une question de <em>si</em>, mais de <em>quand</em>. Nous appliquons la stratégie industrielle <strong>3‑2‑1</strong>, adaptée à nos contraintes :</p>
+<span id="rappel-de-la-règle" class="anchor-alias"></span><span id="🔢-rappel-de-la-règle" class="anchor-alias"></span><h3 id="-rappel-de-la-règle">🔢 Rappel de la règle<a href="#-rappel-de-la-règle" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ol>
+<li><strong>3 copies de vos données</strong>
+<ul>
+<li>Copie A : Production (SSD du serveur)</li>
+<li>Copie B : Locale (HDD externe)</li>
+<li>Copie C : Distante (Google Drive)</li>
+</ul>
+</li>
+<li><strong>2 supports différents</strong>
+<ul>
+<li>SSD vs disque mécanique (HDD)</li>
+</ul>
+</li>
+<li><strong>1 copie hors‑site</strong>
+<ul>
+<li>Cloud (protection contre le vol ou l'incendie)</li>
+</ul>
+</li>
+</ol>
+<hr>
+<span id="-2-️-maintenance-préventive-sur-le-serveur" class="anchor-alias"></span><span id="2-🛠️-maintenance-préventive-sur-le-serveur" class="anchor-alias"></span><h2 id="2-️-maintenance-préventive-sur-le-serveur">2. 🛠️ Maintenance Préventive (Sur le Serveur)<a href="#2-️-maintenance-préventive-sur-le-serveur" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Un <strong>script hebdomadaire</strong> automatise les mises à jour, le nettoyage Docker et le redémarrage.</p>
+<p><strong>📜 Script :</strong></p>
+<ul>
+<li><strong>Local :</strong> <a href="https://gitlab.com/kpihx-labs/scripts/-/blob/main/proxmox/maintenance.sh" target="_blank" rel="noopener noreferrer" class="external-link"><code>sh/proxmox/maintenance.sh</code></a></li>
+<li><strong>Déployé à :</strong> <code>/root/proxmox/maintenance.sh</code> sur <code>kpihx-labs</code></li>
+<li><strong>Log :</strong> <code>/var/log/maintenance.log</code></li>
+</ul>
+<p>Ce script réalise :</p>
+<ol>
+<li>Mise à jour APT (<code>update</code>, <code>upgrade</code>, <code>autoremove</code>)</li>
+<li>Nettoyage Docker (<code>docker system prune</code> via <code>pct exec 100</code>)</li>
+<li>Notification Telegram avant/après.</li>
+<li>Reboot propre.</li>
+</ol>
+<p><strong>⏱️ Automatisation (Cron Root sur <code>kpihx-labs</code>) :</strong></p>
+<pre><code class="hljs language-cron">0 4 * * 6 /root/proxmox/maintenance.sh
+</code></pre>
+<p>Planification : <strong>Samedi à 04h00</strong> (après le backup Proxmox de 03:00).</p>
+<hr>
+<span id="3-sauvegarde-niveau-1--snapshot-local-proxmox" class="anchor-alias"></span><span id="🧩-3-sauvegarde-niveau-1--snapshot-local-proxmox" class="anchor-alias"></span><h2 id="-3-sauvegarde-niveau-1--snapshot-local-proxmox">🧩 3. Sauvegarde Niveau 1 : Snapshot Local (Proxmox)<a href="#-3-sauvegarde-niveau-1--snapshot-local-proxmox" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>C'est la <strong>première ligne de défense</strong>. Proxmox crée une image compressée (<code>.tar.zst</code>) du conteneur sans interruption de service.</p>
+<span id="configuration-interface-web" class="anchor-alias"></span><span id="✅-configuration-interface-web" class="anchor-alias"></span><h3 id="-configuration-interface-web">✅ Configuration (Interface Web)<a href="#-configuration-interface-web" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ul>
+<li><strong>Datacenter ➔ Backup ➔ Add</strong></li>
+<li><strong>Node :</strong> <code>kpihx-labs</code></li>
+<li><strong>Schedule :</strong> <code>03:00</code> le samedi</li>
+<li><strong>Sélection :</strong> Conteneur <code>100</code> (docker‑host)</li>
+<li><strong>Mode :</strong> Snapshot / Compression ZSTD</li>
+<li><strong>Rétention :</strong> Keep Last 2</li>
+</ul>
+<hr>
+<span id="-️-4-sauvegarde-niveau-2--3--exfiltration-pc-client" class="anchor-alias"></span><span id="🛰️-4-sauvegarde-niveau-2--3--exfiltration-pc-client" class="anchor-alias"></span><h2 id="️-4-sauvegarde-niveau-2--3--exfiltration-pc-client">🛰️ 4. Sauvegarde Niveau 2 &#x26; 3 : Exfiltration (PC Client)<a href="#️-4-sauvegarde-niveau-2--3--exfiltration-pc-client" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Le PC Ubuntu sert de <strong>hub de sauvegarde</strong> :</p>
+<ol>
+<li>Récupère les backups depuis le serveur (pull via <code>rsync</code> over SSH).</li>
+<li>Les copie sur le HDD externe (Rétention : 2 derniers).</li>
+<li>Envoie la dernière version sur Google Drive via <code>rclone</code> (Rétention : 1 dernier).</li>
+</ol>
+<p><strong>📜 Script :</strong></p>
+<ul>
+<li><strong>Local :</strong> <a href="https://gitlab.com/kpihx-labs/scripts/-/blob/main/proxmox/backup_docker_host/backup_docker_host_local.sh" target="_blank" rel="noopener noreferrer" class="external-link"><code>sh/proxmox/backup_docker_host/backup_docker_host_local.sh</code></a></li>
+<li><strong>Déployé à :</strong> Uniquement sur le PC local (pas sur le serveur)</li>
+<li><strong>Usage :</strong> <code>./backup_docker_host_local.sh</code></li>
+<li><strong>Pré-requis :</strong> HDD monté à <code>/media/kpihx/KpihX-Backup</code>, alias SSH <code>pve</code> configuré.</li>
+</ul>
+<p><strong>Rétention :</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">Destination</th>
+<th align="left">Chemin</th>
+<th align="left">Keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">HDD externe</td>
+<td align="left"><code>KpihX-Backup/Homelab/Backups/Docker_Host/</code></td>
+<td align="left">2 derniers</td>
+</tr>
+<tr>
+<td align="left">Google Drive</td>
+<td align="left"><code>Homelab/Backups/Docker_Host/</code></td>
+<td align="left">1 dernier</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<span id="5-plan-de-reprise-dactivité-pra" class="anchor-alias"></span><span id="🚨-5-plan-de-reprise-dactivité-pra" class="anchor-alias"></span><h2 id="-5-plan-de-reprise-dactivité-pra">🚨 5. Plan de Reprise d'Activité (PRA)<a href="#-5-plan-de-reprise-dactivité-pra" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="scénario-a--erreur-logicielle-gravité--faible" class="anchor-alias"></span><span id="🟦-scénario-a--erreur-logicielle-gravité--faible" class="anchor-alias"></span><h3 id="-scénario-a--erreur-logicielle-gravité--faible">🟦 Scénario A — <em>Erreur logicielle</em> (Gravité : Faible)<a href="#-scénario-a--erreur-logicielle-gravité--faible" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ol>
+<li>Corrigez le code sur votre PC.</li>
+<li><code>git push</code> GitLab pour déclencher le CI/CD.</li>
+</ol>
+<span id="scénario-b--erreur-système-gravité--moyenne" class="anchor-alias"></span><span id="🟧-scénario-b--erreur-système-gravité--moyenne" class="anchor-alias"></span><h3 id="-scénario-b--erreur-système-gravité--moyenne">🟧 Scénario B — <em>Erreur système</em> (Gravité : Moyenne)<a href="#-scénario-b--erreur-système-gravité--moyenne" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p><strong>"La maintenance a planté le conteneur"</strong></p>
+<ol>
+<li>Accédez à Proxmox WebUI : <code>https://kpihx-labs:8006</code></li>
+<li><strong>Stockage local ➔ Backups</strong> — sélectionnez le fichier de 03:00.</li>
+<li>Cliquez sur <strong>Restore</strong>.
+⏱️ <em>Rétablissement : ~5 minutes</em></li>
+</ol>
+<span id="scénario-c--catastrophe-totale-gravité--critique" class="anchor-alias"></span><span id="🟥-scénario-c--catastrophe-totale-gravité--critique" class="anchor-alias"></span><h3 id="-scénario-c--catastrophe-totale-gravité--critique">🟥 Scénario C — <em>Catastrophe totale</em> (Gravité : Critique)<a href="#-scénario-c--catastrophe-totale-gravité--critique" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p><strong>"Le SSD du serveur est mort"</strong></p>
+<ol>
+<li>Réinstallez Proxmox (ISO USB).</li>
+<li>Déployez à nouveau <code>/root/proxmox/</code> (voir <code>sh/proxmox/README.md</code>).
+<strong>📜 Script :</strong></li>
+</ol>
+<ul>
+<li>
+<p><strong>Local :</strong> <a href="https://gitlab.com/kpihx-labs/scripts/-/blob/main/proxmox/backup_docker_host/restore_docker_host.sh" target="_blank" rel="noopener noreferrer" class="external-link"><code>sh/proxmox/backup_docker_host/restore_docker_host.sh</code></a></p>
+</li>
+<li>
+<p><strong>Déployé à :</strong> <code>/root/proxmox/backup_docker_host/restore_docker_host.sh</code> sur <code>kpihx-labs</code></p>
+<p>Ce script télécharge automatiquement la dernière archive depuis <code>gdrive-x:Homelab/Backups/Docker_Host</code> vers <code>/var/lib/vz/dump/</code>.</p>
+</li>
+</ul>
+<ol start="4">
+<li>Restaurez le conteneur :
+<pre><code class="hljs language-bash">pct restore 100 /var/lib/vz/dump/vzdump-lxc-100-YYYY_MM_DD-HH_MM_SS.tar.zst --storage local-lvm
+pct start 100
+</code></pre>
+</li>
+</ol>
+<p>⏱️ <em>Rétablissement complet : ~1 heure</em></p>
+<hr>
+<span id="-️-6-sauvegarde-niveau-4--hook-automatique-proxmox--cloud" class="anchor-alias"></span><span id="🛰️-6-sauvegarde-niveau-4--hook-automatique-proxmox--cloud" class="anchor-alias"></span><h2 id="️-6-sauvegarde-niveau-4--hook-automatique-proxmox--cloud">🛰️ 6. Sauvegarde Niveau 4 : Hook Automatique (Proxmox → Cloud)<a href="#️-6-sauvegarde-niveau-4--hook-automatique-proxmox--cloud" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Dès que le backup de 03:00 se termine, Proxmox déclenche automatiquement le script de Cloud Sync via le mécanisme de <strong>hook</strong>.</p>
+<p><strong>📜 Script :</strong></p>
+<ul>
+<li><strong>Local :</strong> <a href="https://gitlab.com/kpihx-labs/scripts/-/blob/main/proxmox/backup_docker_host/vzdump-hook.sh" target="_blank" rel="noopener noreferrer" class="external-link"><code>sh/proxmox/backup_docker_host/vzdump-hook.sh</code></a></li>
+<li><strong>Déployé à :</strong> <code>/root/proxmox/backup_docker_host/vzdump-hook.sh</code></li>
+<li><strong>Activé via :</strong> <code>/etc/vzdump.conf</code> → <code>script: /root/proxmox/backup_docker_host/vzdump-hook.sh</code></li>
+<li><strong>Log :</strong> <code>/var/log/vzdump-rclone.log</code></li>
+</ul>
+<p>Le hook :</p>
+<ol>
+<li>Se déclenche en phase <code>job-end</code>.</li>
+<li>Identifie le fichier <code>.tar.zst</code> le plus récent dans <code>/var/lib/vz/dump/</code>.</li>
+<li>L'upload vers <code>gdrive-x:Homelab/Backups/Docker_Host</code> (paramètres optimisés).</li>
+<li>Purge les archives Cloud plus anciennes (garde le 1 plus récent).</li>
+<li>Envoie une notification Telegram.</li>
+</ol>
+<hr>
+<span id="7-sauvegarde-souveraine--vaultwarden" class="anchor-alias"></span><span id="🔐-7-sauvegarde-souveraine--vaultwarden" class="anchor-alias"></span><h2 id="-7-sauvegarde-souveraine--vaultwarden">🔐 7. Sauvegarde Souveraine : Vaultwarden<a href="#-7-sauvegarde-souveraine--vaultwarden" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>Architecture Zero-Trust</strong> : La clé de chiffrement est <strong>dérivée de votre Master Password Bitwarden</strong> via <code>SHA-256 + salt</code> et n'est <strong>jamais stockée sur disque</strong> (sauf pour le script automatisé serveur qui utilise <code>/root/.vault_secret</code>).</p>
+<span id="-7a-backup-automatisé-serveur" class="anchor-alias"></span><h3 id="7a-backup-automatisé-serveur">7a. Backup Automatisé (Serveur)<a href="#7a-backup-automatisé-serveur" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p><strong>📜 Script :</strong></p>
+<ul>
+<li><strong>Local :</strong> <a href="https://gitlab.com/kpihx-labs/scripts/-/blob/main/docker_host/backup_vault/backup_vault_server.sh" target="_blank" rel="noopener noreferrer" class="external-link"><code>sh/docker_host/backup_vault/backup_vault_server.sh</code></a></li>
+<li><strong>Déployé à :</strong> <code>/root/docker_host/backup_vault/backup_vault_server.sh</code> sur <code>homelab</code></li>
+<li><strong>Log :</strong> <code>/var/log/vault-backup.log</code></li>
+<li><strong>Cron :</strong> <code>0 2 * * 0 /root/docker_host/backup_vault/backup_vault_server.sh >> /var/log/vault-backup.log 2>&#x26;1</code></li>
+</ul>
+<span id="-7b-backup-manuel-pc" class="anchor-alias"></span><h3 id="7b-backup-manuel-pc">7b. Backup Manuel (PC)<a href="#7b-backup-manuel-pc" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p><strong>📜 Script :</strong></p>
+<ul>
+<li><strong>Local :</strong> <a href="https://gitlab.com/kpihx-labs/scripts/-/blob/main/docker_host/backup_vault/backup_vault_local.sh" target="_blank" rel="noopener noreferrer" class="external-link"><code>sh/docker_host/backup_vault/backup_vault_local.sh</code></a></li>
+<li><strong>Déployé à :</strong> PC local uniquement</li>
+<li><strong>Usage :</strong> <code>./backup_vault_local.sh</code> (demande le Master Password Bitwarden)</li>
+</ul>
+<span id="-7c-restauration-disaster-recovery" class="anchor-alias"></span><h3 id="7c-restauration-disaster-recovery">7c. Restauration (Disaster Recovery)<a href="#7c-restauration-disaster-recovery" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p><strong>📜 Script :</strong></p>
+<ul>
+<li><strong>Local :</strong> <a href="https://gitlab.com/kpihx-labs/scripts/-/blob/main/docker_host/backup_vault/restore_vault.sh" target="_blank" rel="noopener noreferrer" class="external-link"><code>sh/docker_host/backup_vault/restore_vault.sh</code></a></li>
+<li><strong>Déployé à :</strong> <code>/root/docker_host/backup_vault/restore_vault.sh</code> sur <code>homelab</code></li>
+<li><strong>Usage :</strong> <code>/root/docker_host/backup_vault/restore_vault.sh</code> (liste les backups Cloud, demande le Master Password Bitwarden)</li>
+</ul>
+<p><strong>Rétention Vault :</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">Destination</th>
+<th align="left">Chemin</th>
+<th align="left">Keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">HDD externe</td>
+<td align="left"><code>KpihX-Backup/Homelab/Backups/Vault/</code></td>
+<td align="left">3 derniers</td>
+</tr>
+<tr>
+<td align="left">Google Drive</td>
+<td align="left"><code>Homelab/Backups/Vault/</code></td>
+<td align="left">3 derniers</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<span id="8-planning-complet-des-opérations" class="anchor-alias"></span><span id="📅-8-planning-complet-des-opérations" class="anchor-alias"></span><h2 id="-8-planning-complet-des-opérations">📅 8. Planning Complet des Opérations<a href="#-8-planning-complet-des-opérations" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th align="left">Quand</th>
+<th align="left">Qui</th>
+<th align="left">Quoi</th>
+<th align="left">Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Dim 02:00</strong></td>
+<td align="left">Cron <code>homelab</code></td>
+<td align="left">Dump SQLite + GPG AES-256 + Upload Cloud</td>
+<td align="left"><code>/var/log/vault-backup.log</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Sam 03:00</strong></td>
+<td align="left">Proxmox WebUI</td>
+<td align="left">Snapshot LXC 100 local</td>
+<td align="left"><code>/var/log/vzdump-*.log</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Sam ~03:10</strong></td>
+<td align="left">Hook <code>vzdump-hook.sh</code></td>
+<td align="left">Sync Cloud du snapshot</td>
+<td align="left"><code>/var/log/vzdump-rclone.log</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Sam 04:00</strong></td>
+<td align="left">Cron <code>kpihx-labs</code></td>
+<td align="left">APT + Docker Prune + Reboot</td>
+<td align="left"><code>/var/log/maintenance.log</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Toutes 4 min</strong></td>
+<td align="left">Cron <code>kpihx-labs</code></td>
+<td align="left">Watchdog réseau auto-réparant</td>
+<td align="left"><code>/var/log/network_watchdog.log</code></td>
+</tr>
+<tr>
+<td align="left"><strong>À chaque reboot</strong></td>
+<td align="left">Cron <code>kpihx-labs</code></td>
+<td align="left">Notification Telegram</td>
+<td align="left"><code>/var/log/boot_notify_debug.log</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Manuel</strong></td>
+<td align="left">PC</td>
+<td align="left">Miroir HDD depuis PVE + sync Cloud</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><strong>Manuel</strong></td>
+<td align="left">PC</td>
+<td align="left">Backup Vault local chiffré</td>
+<td align="left">—</td>
+</tr>
+</tbody>
+</table></article><nav class="pager"><a class="pager-card prev" href="../../tutos_live/n8n/1-deploiement-n8n-prive.html"><span class="pager-label">← Précédent</span><span class="pager-title">1. Déploiement n8n Privé</span></a><a class="pager-card next" href="../../tutos_live/security/2-automatisation-watchtower.html"><span class="pager-label">Suivant →</span><span class="pager-title">2. Auto-Update Watchtower</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#1--philosophie--la-règle-du-321">1. 📐 Philosophie : La Règle du 3‑2‑1</a></li><li class="toc-depth-3"><a href="#-rappel-de-la-règle">🔢 Rappel de la règle</a></li><li class="toc-depth-2"><a href="#2-️-maintenance-préventive-sur-le-serveur">2. 🛠️ Maintenance Préventive (Sur le Serveur)</a></li><li class="toc-depth-2"><a href="#-3-sauvegarde-niveau-1--snapshot-local-proxmox">🧩 3. Sauvegarde Niveau 1 : Snapshot Local (Proxmox)</a></li><li class="toc-depth-3"><a href="#-configuration-interface-web">✅ Configuration (Interface Web)</a></li><li class="toc-depth-2"><a href="#️-4-sauvegarde-niveau-2--3--exfiltration-pc-client">🛰️ 4. Sauvegarde Niveau 2 &amp; 3 : Exfiltration (PC Client)</a></li><li class="toc-depth-2"><a href="#-5-plan-de-reprise-dactivité-pra">🚨 5. Plan de Reprise d&#39;Activité (PRA)</a></li><li class="toc-depth-3"><a href="#-scénario-a--erreur-logicielle-gravité--faible">🟦 Scénario A — Erreur logicielle (Gravité : Faible)</a></li><li class="toc-depth-3"><a href="#-scénario-b--erreur-système-gravité--moyenne">🟧 Scénario B — Erreur système (Gravité : Moyenne)</a></li><li class="toc-depth-3"><a href="#-scénario-c--catastrophe-totale-gravité--critique">🟥 Scénario C — Catastrophe totale (Gravité : Critique)</a></li><li class="toc-depth-2"><a href="#️-6-sauvegarde-niveau-4--hook-automatique-proxmox--cloud">🛰️ 6. Sauvegarde Niveau 4 : Hook Automatique (Proxmox → Cloud)</a></li><li class="toc-depth-2"><a href="#-7-sauvegarde-souveraine--vaultwarden">🔐 7. Sauvegarde Souveraine : Vaultwarden</a></li><li class="toc-depth-3"><a href="#7a-backup-automatisé-serveur">7a. Backup Automatisé (Serveur)</a></li><li class="toc-depth-3"><a href="#7b-backup-manuel-pc">7b. Backup Manuel (PC)</a></li><li class="toc-depth-3"><a href="#7c-restauration-disaster-recovery">7c. Restauration (Disaster Recovery)</a></li><li class="toc-depth-2"><a href="#-8-planning-complet-des-opérations">📅 8. Planning Complet des Opérations</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Tuto Live 2 : Mise sur pied du Docker-Host et Routage Intelligent — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="../assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="../index.html"><img src="../assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../index.html">🏠 Accueil</a>
+<a class="nav-link" href="../GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="../GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="../EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="../PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="../IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="../CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="../tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="../tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="../tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="../tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="../tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="../tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="../tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="../tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="../tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="../tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="../index.html">Accueil</a><span class="crumb-sep">/</span><span>Gen 1 · Tutos Live</span><span class="crumb-sep">/</span><span>2 Mise En Place Homelab</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="../GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="../GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="tuto-live-2--mise-sur-pied-du-docker-host-et-routage-intelligent" class="anchor-alias"></span><span id="🚀-tuto-live-2--mise-sur-pied-du-docker-host-et-routage-intelligent" class="anchor-alias"></span><h1 id="-tuto-live-2--mise-sur-pied-du-docker-host-et-routage-intelligent">🚀 Tuto Live 2 : Mise sur pied du Docker-Host et Routage Intelligent<a href="#-tuto-live-2--mise-sur-pied-du-docker-host-et-routage-intelligent" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<p><strong>Contexte :</strong> Le serveur dispose désormais d'un accès Internet (via USB/NAT). L'étape suivante consiste à héberger des services et à les rendre accessibles de manière propre et structurée.</p>
+<p><strong>Objectifs :</strong></p>
+<ol>
+<li><strong>Configurer le DNAT (Port Forwarding)</strong> pour l'accessibilité des services.</li>
+<li><strong>Monter le Conteneur "Usine"</strong> (LXC Docker Host).</li>
+<li><strong>Configurer l'accès SSH avancé</strong> (Tunnels &#x26; ProxyJump).</li>
+<li><strong>Déployer la Gateway Traefik</strong> (HTTPS Forcé &#x26; Sécurisation).</li>
+<li><strong>Déployer un service test.</strong></li>
+</ol>
+<hr>
+<span id="phase-1--ouverture-des-portes-dnat-sur-proxmox" class="anchor-alias"></span><span id="🚪-phase-1--ouverture-des-portes-dnat-sur-proxmox" class="anchor-alias"></span><h2 id="-phase-1--ouverture-des-portes-dnat-sur-proxmox">🚪 PHASE 1 : OUVERTURE DES PORTES (DNAT SUR PROXMOX)<a href="#-phase-1--ouverture-des-portes-dnat-sur-proxmox" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="pourquoi-faire-cela-" class="anchor-alias"></span><span id="🤔-pourquoi-faire-cela-" class="anchor-alias"></span><h3 id="-pourquoi-faire-cela-">🤔 Pourquoi faire cela ?<a href="#-pourquoi-faire-cela-" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Le serveur Proxmox (<code>129.104...</code>) agit comme un routeur. Par défaut, il ignore le trafic entrant. Il faut lui indiquer explicitement : <em>"Si quelqu'un frappe au port 80, 443 ou 9443 de mon IP publique, envoie-le au conteneur Docker interne (10.10.10.10)"</em>.</p>
+<span id="la-solution" class="anchor-alias"></span><span id="✅-la-solution" class="anchor-alias"></span><h3 id="-la-solution">✅ La Solution<a href="#-la-solution" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Éditez le fichier <code>/etc/network/interfaces</code> sur l'hôte Proxmox. Ajoutez ces règles dans la section de votre pont privé <code>vmbr1</code> (after the existing Masquerading rules):</p>
+<pre><code class="hljs language-text"># ... (Configuration IP et Masquerading déjà présents) ...
+
+    # --- REGLES DE REDIRECTION (DNAT) ---
+    
+    # 1. Port 80 (HTTP) -> Vers Conteneur Docker (Pour la redirection Traefik)
+    post-up   iptables -t nat -A PREROUTING -i vmbr0 -p tcp --dport 80 -j DNAT --to 10.10.10.10:80 
+    post-down iptables -t nat -D PREROUTING -i vmbr0 -p tcp --dport 80 -j DNAT --to 10.10.10.10:80
+
+    # 2. Port 443 (HTTPS) -> Vers Conteneur Docker (Trafic principal sécurisé)
+    post-up   iptables -t nat -A PREROUTING -i vmbr0 -p tcp --dport 443 -j DNAT --to 10.10.10.10:443 
+    post-down iptables -t nat -D PREROUTING -i vmbr0 -p tcp --dport 443 -j DNAT --to 10.10.10.10:443
+
+    # 3. Port 9443 (Portainer) -> Vers Conteneur Docker (Gestion graphique)
+    post-up   iptables -t nat -A PREROUTING -i vmbr0 -p tcp --dport 9443 -j DNAT --to 10.10.10.10:9443 
+    post-down iptables -t nat -D PREROUTING -i vmbr0 -p tcp --dport 9443 -j DNAT --to 10.10.10.10:9443
+</code></pre>
+<p><strong>Action :</strong> Appliquez les modifications sans redémarrer avec la commande :</p>
+<pre><code class="hljs language-bash">ifreload -a
+</code></pre>
+<hr>
+<span id="-️-phase-15--sécurisation-native-proxmox-firewall" class="anchor-alias"></span><span id="🛡️-phase-15--sécurisation-native-proxmox-firewall" class="anchor-alias"></span><h2 id="️-phase-15--sécurisation-native-proxmox-firewall">🛡️ PHASE 1.5 : SÉCURISATION NATIVE (PROXMOX FIREWALL)<a href="#️-phase-15--sécurisation-native-proxmox-firewall" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>🤔 Pourquoi faire cela ?</strong>
+Le DNAT redirige le trafic, mais il ne protège pas les ports "cachés". Utiliser le firewall natif de Proxmox permet de verrouiller l'interface publique (<code>vmbr0</code>) tout en laissant le réseau interne (<code>vmbr1</code>) fluide pour vos VMs.</p>
+<p><strong>✅ La Solution : Création du bouclier (sur l'Hôte PVE)</strong></p>
+<ol>
+<li>
+<p><strong>Configurez les règles de l'hôte</strong> :
+Éditez <code>/etc/pve/nodes/&#x3C;NOM_DU_NOEUD>/host.fw</code> :</p>
+<pre><code class="hljs language-ini"><span class="hljs-section">[OPTIONS]</span>
+enable: 1
+log_level_in: info
+
+<span class="hljs-section">[RULES]</span>
+IN ACCEPT -i lo <span class="hljs-comment"># Indispensable</span>
+IN ACCEPT -p icmp -log info <span class="hljs-comment"># Pour le ping</span>
+IN ACCEPT -p tcp -dport 2222 -log info <span class="hljs-comment"># Votre SSH</span>
+IN ACCEPT -p tcp -dport 8006 -log info <span class="hljs-comment"># Interface Web Proxmox</span>
+IN ACCEPT -p tcp -dport 80 -log info   <span class="hljs-comment"># HTTP</span>
+IN ACCEPT -p tcp -dport 443 -log info  <span class="hljs-comment"># HTTPS</span>
+IN ACCEPT -p udp -dport 41641 -log info <span class="hljs-comment"># Tailscale</span>
+</code></pre>
+</li>
+<li>
+<p><strong>Activez le firewall</strong> :</p>
+<pre><code class="hljs language-bash"><span class="hljs-comment"># Activer globalement dans /etc/pve/firewall/cluster.fw</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"[OPTIONS]"</span> | <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">tee</span> /etc/pve/firewall/cluster.fw
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"enable: 1"</span> | <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">tee</span> -a /etc/pve/firewall/cluster.fw
+
+<span class="hljs-comment"># Démarrer le service</span>
+<span class="hljs-built_in">sudo</span> pve-firewall start
+</code></pre>
+</li>
+<li>
+<p><strong>Vérifiez le status</strong> :</p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> pve-firewall status
+</code></pre>
+</li>
+</ol>
+<hr>
+<span id="-️-phase-2--création-de-lusine-docker-host" class="anchor-alias"></span><span id="🏗️-phase-2--création-de-lusine-docker-host" class="anchor-alias"></span><h2 id="️-phase-2--création-de-lusine-docker-host">🏗️ PHASE 2 : CRÉATION DE L'USINE (DOCKER HOST)<a href="#️-phase-2--création-de-lusine-docker-host" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="pourquoi-faire-cela--1" class="anchor-alias"></span><h3 id="-pourquoi-faire-cela--1">🤔 Pourquoi faire cela ?<a href="#-pourquoi-faire-cela--1" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Par mesure de sécurité et de propreté, on n'installe rien directement sur l'hyperviseur Proxmox. Tout est isolé dans un conteneur LXC dédié.</p>
+<span id="-1-création-du-lxc-interface-web-proxmox" class="anchor-alias"></span><h3 id="1-création-du-lxc-interface-web-proxmox">1. Création du LXC (Interface Web Proxmox)<a href="#1-création-du-lxc-interface-web-proxmox" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ul>
+<li><strong>Template :</strong> <code>debian-12-standard</code></li>
+<li><strong>Disque :</strong> 20 Go+ (pour les images et bases de données)</li>
+<li><strong>Mémoire :</strong> 4 Go+</li>
+<li><strong>Réseau :</strong> Bridge <code>vmbr1</code> | IPv4 statique : <code>10.10.10.10/24</code> | Gateway : <code>10.10.10.1</code></li>
+</ul>
+<span id="-2-options-critiques" class="anchor-alias"></span><h3 id="2-options-critiques">2. Options CRITIQUES<a href="#2-options-critiques" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Dans l'onglet <strong>Options > Features</strong>, cochez impérativement :</p>
+<ul>
+<li><code>[x] Nesting</code> : Permet à Docker de fonctionner à l'intérieur du conteneur.</li>
+<li><code>[x] Keyctl</code> : Nécessaire pour le fonctionnement de certaines images Docker modernes.</li>
+</ul>
+<span id="-3-installation-de-docker-dans-le-conteneur" class="anchor-alias"></span><h3 id="3-installation-de-docker-dans-le-conteneur">3. Installation de Docker (Dans le conteneur)<a href="#3-installation-de-docker-dans-le-conteneur" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p><strong>⚠️ ATTENTION :</strong> La configuration du Proxy est <strong>OBLIGATOIRE</strong> pour <code>apt</code> et <code>docker pull</code> à l'X.</p>
+<p><strong>a. Proxy pour le Shell (Immédiat)</strong></p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> http_proxy=http://&#x3C;IP_PROXY_ECOLE>:8080
+<span class="hljs-built_in">export</span> https_proxy=http://&#x3C;IP_PROXY_ECOLE>:8080
+</code></pre>
+<p><strong>b. Script d'installation</strong></p>
+<pre><code class="hljs language-bash">apt update &#x26;&#x26; apt install curl git -y
+curl -fsSL https://get.docker.com | sh
+</code></pre>
+<p><strong>c. Proxy pour le Démon Docker (Vital pour le téléchargement d'images)</strong>
+Si vous oubliez cette étape, <code>docker pull</code> échouera systématiquement.</p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> -p /etc/systemd/system/docker.service.d
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'[Service]
+Environment="HTTP_PROXY=http://&#x3C;IP_PROXY_ECOLE>:8080"
+Environment="HTTPS_PROXY=http://&#x3C;IP_PROXY_ECOLE>:8080"
+Environment="NO_PROXY=localhost,127.0.0.1,10.10.10.10"'</span> > /etc/systemd/system/docker.service.d/http-proxy.conf
+
+systemctl daemon-reload
+systemctl restart docker
+</code></pre>
+<span id="-4-installation-de-portainer" class="anchor-alias"></span><h3 id="4-installation-de-portainer">4. Installation de Portainer<a href="#4-installation-de-portainer" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<pre><code class="hljs language-bash">docker run -d -p 9443:9443 --name portainer --restart=always \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v portainer_data:/data \
+  portainer/portainer-ce:latest
+</code></pre>
+<hr>
+<span id="-️-phase-3--résolution-mdns-avahi--tunnels-ssh" class="anchor-alias"></span><span id="🛰️-phase-3--résolution-mdns-avahi--tunnels-ssh" class="anchor-alias"></span><h2 id="️-phase-3--résolution-mdns-avahi--tunnels-ssh">🛰️ PHASE 3 : RÉSOLUTION MDNS (AVAHI) &#x26; TUNNELS SSH<a href="#️-phase-3--résolution-mdns-avahi--tunnels-ssh" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="-a-configuration-de-mdns-avec-avahi" class="anchor-alias"></span><h3 id="a-configuration-de-mdns-avec-avahi">A. Configuration de mDNS avec Avahi<a href="#a-configuration-de-mdns-avec-avahi" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Pour éviter de traquer l'IP du serveur (souvent dynamique), on utilise <strong>Avahi</strong>. Il permet d'accéder au serveur via <code>pve.local</code>.</p>
+<p><strong>1. Installation sur Proxmox :</strong></p>
+<pre><code class="hljs language-bash">apt update &#x26;&#x26; apt install avahi-daemon avahi-utils -y
+</code></pre>
+<p><strong>2. Personnalisation du nom :</strong>
+Modifiez le fichier <code>/etc/avahi/avahi-daemon.conf</code> :</p>
+<pre><code class="hljs language-ini"><span class="hljs-section">[server]</span>
+<span class="hljs-attr">host-name</span>=pve
+</code></pre>
+<p><strong>3. Application &#x26; Test :</strong></p>
+<pre><code class="hljs language-bash">systemctl restart avahi-daemon
+<span class="hljs-comment"># Depuis votre PC portable :</span>
+ping -4 pve.local
+</code></pre>
+<span id="-b-comprendre-les-tunnels-ssh-localforward" class="anchor-alias"></span><h3 id="b-comprendre-les-tunnels-ssh-localforward">B. Comprendre les Tunnels SSH (<code>LocalForward</code>)<a href="#b-comprendre-les-tunnels-ssh-localforward" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Un tunnel de type <code>LocalForward xxxx aaaaaaa:yyyy</code> signifie :</p>
+<ul>
+<li>On ouvre une entrée sur le port <strong>xxxx</strong> de votre PC (Client).</li>
+<li>Tout ce qui entre ici ressort à l'adresse <strong>aaaaaaa</strong> sur le port <strong>yyyy</strong> du côté du serveur.</li>
+<li>Cela permet d'accéder à des interfaces privées (comme le port 8006 de Proxmox) comme si elles étaient locales.</li>
+</ul>
+<span id="-c-fichier-de-configuration-ssh-sshconfig" class="anchor-alias"></span><h3 id="c-fichier-de-configuration-ssh-sshconfig">C. Fichier de configuration SSH (<code>~/.ssh/config</code>)<a href="#c-fichier-de-configuration-ssh-sshconfig" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>C'est le "tableau de bord" de votre PC administrateur.</p>
+<ul>
+<li><strong>Template complet :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/ssh_config" target="_blank" rel="noopener noreferrer" class="external-link">https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/ssh_config</a></li>
+</ul>
+<hr>
+<span id="phase-4--le-routeur-intelligent-traefik" class="anchor-alias"></span><span id="🚦-phase-4--le-routeur-intelligent-traefik" class="anchor-alias"></span><h2 id="-phase-4--le-routeur-intelligent-traefik">🚦 PHASE 4 : LE ROUTEUR INTELLIGENT (TRAEFIK)<a href="#-phase-4--le-routeur-intelligent-traefik" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="pourquoi-faire-cela--2" class="anchor-alias"></span><h3 id="-pourquoi-faire-cela--2">🤔 Pourquoi faire cela ?<a href="#-pourquoi-faire-cela--2" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Traefik reçoit tout le trafic Web (port 80/443), gère le HTTPS automatiquement (certificats) et redirige vers le bon conteneur selon le nom de domaine demandé (ex: <code>whoami.pve</code>).</p>
+<p><strong>✅ Sécurisation de l'accès :</strong>
+Pour sécuriser l'accès à Traefik, générez un hash de mot de passe.</p>
+<p><strong>Option recommandée (SÉCURISÉE) :</strong>
+Demande le mot de passe de manière interactive (évite de laisser le mot de passe en clair dans l'historique shell) :</p>
+<pre><code class="hljs language-bash">htpasswd -nB user
+<span class="hljs-comment"># Saisissez le mot de passe deux fois</span>
+</code></pre>
+<p><strong>Option rapide (MOINS SÉCURISÉE) :</strong>
+Si vous utilisez la version en ligne de commande, ajoutez un <strong>espace</strong> avant la commande pour qu'elle soit ignorée par l'historique (nécessite <code>HIST_IGNORE_SPACE</code> ou <code>setopt HIST_IGNORE_SPACE</code> dans votre <code>.zshrc</code>/<code>.bashrc</code>) :</p>
+<pre><code class="hljs language-bash"> htpasswd -nb user <span class="hljs-string">"password"</span>
+</code></pre>
+<p><em>Note : Avant d'insérer le résultat dans le yaml, remplacez tous les <code>$</code> par <code>$$</code>.</em></p>
+<p><strong>✅ Déploiement via Portainer (Stack "traefik") :</strong></p>
+<ul>
+<li><strong>Template :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/traefik.yaml" target="_blank" rel="noopener noreferrer" class="external-link">https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/traefik.yaml</a></li>
+</ul>
+<hr>
+<span id="phase-5--déploiement-dun-site-test-whoami" class="anchor-alias"></span><span id="🧪-phase-5--déploiement-dun-site-test-whoami" class="anchor-alias"></span><h2 id="-phase-5--déploiement-dun-site-test-whoami">🧪 PHASE 5 : DÉPLOIEMENT D'UN SITE TEST (WHOAMI)<a href="#-phase-5--déploiement-dun-site-test-whoami" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>Objectif :</strong> Vérifier que le routage de Traefik fonctionne.</p>
+<p>Déployez via Portainer > Stacks > <strong>"test-site"</strong> :</p>
+<pre><code class="hljs language-yaml"><span class="hljs-attr">services:</span>
+  <span class="hljs-attr">whoami:</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">traefik/whoami</span>
+    <span class="hljs-attr">container_name:</span> <span class="hljs-string">whoami</span>
+    <span class="hljs-attr">networks:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">proxy</span>
+    <span class="hljs-attr">labels:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"traefik.enable=true"</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"traefik.http.routers.whoami.rule=Host(`whoami.pve`)"</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"traefik.http.routers.whoami.entrypoints=websecure"</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"traefik.http.routers.whoami.tls=true"</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"traefik.http.routers.whoami.middlewares=auth"</span> <span class="hljs-comment"># Optionnel</span>
+
+<span class="hljs-attr">networks:</span>
+  <span class="hljs-attr">proxy:</span>
+    <span class="hljs-attr">external:</span> <span class="hljs-literal">true</span>
+</code></pre>
+<hr>
+<span id="phase-6--accès-depuis-le-pc-dns-local" class="anchor-alias"></span><span id="🧪-phase-6--accès-depuis-le-pc-dns-local" class="anchor-alias"></span><h2 id="-phase-6--accès-depuis-le-pc-dns-local">🧪 PHASE 6 : ACCÈS DEPUIS LE PC (DNS LOCAL)<a href="#-phase-6--accès-depuis-le-pc-dns-local" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Comme nous n'utilisons pas de vrai nom de domaine réservé, nous devons modifier le fichier <code>hosts</code> de votre PC pour rediriger les noms vers votre tunnel SSH local.</p>
+<ul>
+<li><strong>Fichier :</strong> <code>/etc/hosts</code> (Linux/Mac) ou <code>C:\Windows\System32\drivers\etc\hosts</code> (Windows)</li>
+</ul>
+<p><strong>Ajoutez ces lignes :</strong></p>
+<pre><code class="hljs language-text">127.0.0.1   traefik.pve
+127.0.0.1   whoami.pve
+</code></pre>
+<span id="utilisation-finale-" class="anchor-alias"></span><span id="🚀-utilisation-finale-" class="anchor-alias"></span><h3 id="-utilisation-finale-">🚀 Utilisation finale :<a href="#-utilisation-finale-" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ol>
+<li><strong>Lancez le tunnel :</strong> <code>ssh -N pve-ui</code></li>
+<li><strong>Ouvrez votre navigateur :</strong> Accédez à <code>https://traefik.pve:8443</code>
+<em>(Note : Le port 8443 correspond au LocalForward défini dans votre config SSH).</em></li>
+</ol></article><nav class="pager"><a class="pager-card prev" href="../tutos_live/1-deploiement-proxmox-8021x.html"><span class="pager-label">← Précédent</span><span class="pager-title">1. Déploiement Proxmox 802.1X</span></a><a class="pager-card next" href="../tutos_live/3-industrialisation-devops.html"><span class="pager-label">Suivant →</span><span class="pager-title">3. Industrialisation CI/CD DevOps</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-phase-1--ouverture-des-portes-dnat-sur-proxmox">🚪 PHASE 1 : OUVERTURE DES PORTES (DNAT SUR PROXMOX)</a></li><li class="toc-depth-3"><a href="#-pourquoi-faire-cela-">🤔 Pourquoi faire cela ?</a></li><li class="toc-depth-3"><a href="#-la-solution">✅ La Solution</a></li><li class="toc-depth-2"><a href="#️-phase-15--sécurisation-native-proxmox-firewall">🛡️ PHASE 1.5 : SÉCURISATION NATIVE (PROXMOX FIREWALL)</a></li><li class="toc-depth-2"><a href="#️-phase-2--création-de-lusine-docker-host">🏗️ PHASE 2 : CRÉATION DE L&#39;USINE (DOCKER HOST)</a></li><li class="toc-depth-3"><a href="#-pourquoi-faire-cela--1">🤔 Pourquoi faire cela ?</a></li><li class="toc-depth-3"><a href="#1-création-du-lxc-interface-web-proxmox">1. Création du LXC (Interface Web Proxmox)</a></li><li class="toc-depth-3"><a href="#2-options-critiques">2. Options CRITIQUES</a></li><li class="toc-depth-3"><a href="#3-installation-de-docker-dans-le-conteneur">3. Installation de Docker (Dans le conteneur)</a></li><li class="toc-depth-3"><a href="#4-installation-de-portainer">4. Installation de Portainer</a></li><li class="toc-depth-2"><a href="#️-phase-3--résolution-mdns-avahi--tunnels-ssh">🛰️ PHASE 3 : RÉSOLUTION MDNS (AVAHI) &amp; TUNNELS SSH</a></li><li class="toc-depth-3"><a href="#a-configuration-de-mdns-avec-avahi">A. Configuration de mDNS avec Avahi</a></li><li class="toc-depth-3"><a href="#b-comprendre-les-tunnels-ssh-localforward">B. Comprendre les Tunnels SSH (LocalForward)</a></li><li class="toc-depth-3"><a href="#c-fichier-de-configuration-ssh-sshconfig">C. Fichier de configuration SSH (~/.ssh/config)</a></li><li class="toc-depth-2"><a href="#-phase-4--le-routeur-intelligent-traefik">🚦 PHASE 4 : LE ROUTEUR INTELLIGENT (TRAEFIK)</a></li><li class="toc-depth-3"><a href="#-pourquoi-faire-cela--2">🤔 Pourquoi faire cela ?</a></li><li class="toc-depth-2"><a href="#-phase-5--déploiement-dun-site-test-whoami">🧪 PHASE 5 : DÉPLOIEMENT D&#39;UN SITE TEST (WHOAMI)</a></li><li class="toc-depth-2"><a href="#-phase-6--accès-depuis-le-pc-dns-local">🧪 PHASE 6 : ACCÈS DEPUIS LE PC (DNS LOCAL)</a></li><li class="toc-depth-3"><a href="#-utilisation-finale-">🚀 Utilisation finale :</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="../assets/site.js"></script>
+</body>
+</html>

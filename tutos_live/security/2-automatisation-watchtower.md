@@ -16,7 +16,7 @@
 *   Supprime l'ancienne image pour libérer de l'espace.
 
 **✅ La Solution :**
-1.  **Déploiement :** Utilisez le **Template :** [watchtower.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/watchtower.yaml) et déployez-le via Portainer.
+1.  **Déploiement :** Utilisez le **Template :** [watchtower.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/watchtower.yaml) et déployez-le via Portainer.
 2.  **Réglage :** On le programme à 5h du matin, juste après la maintenance système.
 
 ---

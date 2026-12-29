@@ -61,7 +61,7 @@ systemctl restart ssh
 Il faut désormais configurer votre PC pour utiliser l'utilisateur `kpihx` pour le bastion (l'hôte), tout en gardant `root` pour les conteneurs LXC (standard LXC).
 
 **Fichier :** `~/.ssh/config`
-*   **Template complet :** [https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/ssh_config](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/ssh_config)
+*   **Template complet :** [https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/ssh_config](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/ssh_config)
 
 ---
 
@@ -72,7 +72,7 @@ Il faut désormais configurer votre PC pour utiliser l'utilisateur `kpihx` pour 
 *   **Adminer** offre une interface Web légère pour gérer la base de données.
 
 **✅ Déploiement via Portainer (Stack "database") :**
-*   **Template :** [https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/postgres_adminer.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/postgres_adminer.yaml)
+*   **Template :** [https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/postgres_adminer.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/postgres_adminer.yaml)
 
 ---
 
@@ -134,9 +134,9 @@ gitlab-runner register \
 Créez le fichier `.gitlab-ci.yml` à la racine de votre projet sur votre PC.
 
 **Templates disponibles :**
-*   **Déploiement simple :** [https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/gitlab-ci-deploy.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/gitlab-ci-deploy.yaml)
-*   **Synchronisation GitHub :** [https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/gitlab-sync.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/gitlab-sync.yaml)
-*   **Pipeline Complet (Deploy + Sync) :** [https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/gitlab-ci-deploy-sync.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/gitlab-ci-deploy-sync.yaml)
+*   **Déploiement simple :** [https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-ci-deploy.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-ci-deploy.yaml)
+*   **Synchronisation GitHub :** [https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-sync.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-sync.yaml)
+*   **Pipeline Complet (Deploy + Sync) :** [https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-ci-deploy-sync.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-ci-deploy-sync.yaml)
 
 ---
 **⚠️ IMPORTANT :** L'API de Github pourra souvent être capricieuse, il faudra dans ce cas (échec de création du repo / repo not found) aller créer dans l'org, un repo vide portant le nom escompté.

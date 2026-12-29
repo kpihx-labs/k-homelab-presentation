@@ -48,7 +48,7 @@ mkdir -p /root/dns/conf
 cd /root/dns
 ```
 
-2. **Déploiement :** Récupérez le **Template :** [adguard.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/adguard.yaml) et déployez-le via Portainer.
+2. **Déploiement :** Récupérez le **Template :** [adguard.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/adguard.yaml) et déployez-le via Portainer.
 
 3. **Configuration Initiale (Via Tunnel SSH)**
 Pour configurer AdGuard la première fois, on ne peut pas utiliser de nom de domaine. On doit y accéder via un tunnel.
@@ -81,7 +81,7 @@ C'est ici qu'on crée le domaine `.pve`.
 Tailscale crée un réseau privé virtuel (Overlay) entre vos appareils. Même si votre serveur change d'IP à l'école, son IP Tailscale (`100.x.y.z`) reste **fixe** et accessible de partout.
 
 **✅ La Solution :**
-1. **Déploiement :** Utilisez le **Template :** [tailscale.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/tailscale.yaml).
+1. **Déploiement :** Utilisez le **Template :** [tailscale.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/tailscale.yaml).
 2. **Mode Userspace :** Vital dans un conteneur LXC pour éviter de casser le kernel Proxmox (`TS_USERSPACE=true`).
 3. **Subnet Router :** Dans la console Tailscale (Web), activez la route `10.10.10.0/24`. Cela permet à votre téléphone de "voir" tous vos conteneurs Docker comme s'ils étaient à côté de lui.
 
@@ -144,7 +144,7 @@ C'est propre, logique, et ça marche partout.
 
 ## ⚠️ POST-MORTEM : L'Échec du "Double Tailscale" (Pourquoi nous avons changé de méthode)
 
-Dans notre approche initiale, nous avions déployé un conteneur Docker Tailscale (Voir l'archive : [tailscale.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/tailscale.yaml)) à l'intérieur du `homelab` pour utiliser son MagicDNS, tout en gardant une installation Tailscale sur le PVE hôte.
+Dans notre approche initiale, nous avions déployé un conteneur Docker Tailscale (Voir l'archive : [tailscale.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/tailscale.yaml)) à l'intérieur du `homelab` pour utiliser son MagicDNS, tout en gardant une installation Tailscale sur le PVE hôte.
 
 ### 💥 Le problème rencontré : Le Cercle Vicieux du DNS
 Cette architecture a causé un effondrement fatal du DNS (`servefail`) sur le PVE après un redémarrage de Traefik :

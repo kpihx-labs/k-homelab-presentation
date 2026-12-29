@@ -1,0 +1,20 @@
+http:
+  services:
+    proxmox-service:
+      loadBalancer:
+        servers:
+          - url: "https://<IP_PVE_LAN>:8006" 
+        serversTransport: "pveTransport"
+
+  serversTransports:
+    pveTransport:
+      insecureSkipVerify: true
+
+  routers:
+    pve-router:
+      rule: "Host(`proxmox.kpihx-labs.com`)"
+      service: "proxmox-service"
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: "myresolver"

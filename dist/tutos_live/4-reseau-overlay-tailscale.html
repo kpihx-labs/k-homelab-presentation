@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Tuto Live 4 : Réseau Overlay et DNS Privé (Tailscale &amp; AdGuard) — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="../assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="../index.html"><img src="../assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../index.html">🏠 Accueil</a>
+<a class="nav-link" href="../GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="../GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="../EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="../PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="../IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="../CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="../tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="../tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="../tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="../tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="../tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="../tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="../tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="../tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="../tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="../tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="../index.html">Accueil</a><span class="crumb-sep">/</span><span>Gen 1 · Tutos Live</span><span class="crumb-sep">/</span><span>4 Reseau Overlay Tailscale</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="../GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="../GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="tuto-live-4--réseau-overlay-et-dns-privé-tailscale--adguard" class="anchor-alias"></span><span id="🚀-tuto-live-4--réseau-overlay-et-dns-privé-tailscale--adguard" class="anchor-alias"></span><h1 id="-tuto-live-4--réseau-overlay-et-dns-privé-tailscale--adguard">🚀 Tuto Live 4 : Réseau Overlay et DNS Privé (Tailscale &#x26; AdGuard)<a href="#-tuto-live-4--réseau-overlay-et-dns-privé-tailscale--adguard" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<p><strong>Contexte :</strong> Vous avez des services qui tournent (Sentinel, Adminer), mais pour y accéder, vous devez soit faire des tunnels SSH compliqués, soit être physiquement à l'X. Nous voulons un accès "Transparent" : taper <code>sentinel.pve</code> dans le navigateur de votre téléphone, n'importe où dans le monde, et que ça fonctionne.</p>
+<p><strong>Objectifs :</strong></p>
+<ol>
+<li>Installer <strong>Tailscale</strong> sur l'hôte physique (PVE) pour le routage et la stabilité.</li>
+<li>Créer un annuaire DNS privé (<strong>AdGuard Home</strong>) dans Docker pour gérer les domaines <code>.pve</code>.</li>
+<li>Monter un tunnel VPN sécurisé (<strong>Tailscale Container</strong>) pour isoler les services.</li>
+<li>Configurer le <strong>Split DNS</strong> pour ne pas ralentir votre connexion internet classique.</li>
+</ol>
+<hr>
+<span id="-️-phase-0--installation-sur-lhôte-proxmox-pve" class="anchor-alias"></span><span id="🏗️-phase-0--installation-sur-lhôte-proxmox-pve" class="anchor-alias"></span><h2 id="️-phase-0--installation-sur-lhôte-proxmox-pve">🏗️ PHASE 0 : INSTALLATION SUR L'HÔTE (PROXMOX PVE)<a href="#️-phase-0--installation-sur-lhôte-proxmox-pve" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="pourquoi-faire-cela-" class="anchor-alias"></span><span id="🤔-pourquoi-faire-cela-" class="anchor-alias"></span><h3 id="-pourquoi-faire-cela-">🤔 Pourquoi faire cela ?<a href="#-pourquoi-faire-cela-" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Avant de mettre Tailscale dans Docker, il est vital de l'avoir sur l'hôte physique.</p>
+<ul>
+<li><strong>Stabilité :</strong> Si Docker crash, vous gardez l'accès SSH à votre serveur via le VPN.</li>
+<li><strong>Gateway :</strong> C'est l'hôte qui servira de "Subnet Router" pour exposer tout votre réseau local (10.10.10.0/24) au reste du VPN.</li>
+</ul>
+<span id="la-solution" class="anchor-alias"></span><span id="✅-la-solution" class="anchor-alias"></span><h3 id="-la-solution">✅ La Solution<a href="#-la-solution" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Connectez-vous en SSH à votre <strong>PVE</strong> et lancez l'installation classique :</p>
+<pre><code class="hljs language-bash">curl -fsSL https://tailscale.com/install.sh | sh
+</code></pre>
+<p>Activez Tailscale en annonçant votre réseau interne :</p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> tailscale up --advertise-routes=10.10.10.0/24
+</code></pre>
+<hr>
+<span id="phase-1--labstraction-dns-magique-adguard-home" class="anchor-alias"></span><span id="📖-phase-1--labstraction-dns-magique-adguard-home" class="anchor-alias"></span><h2 id="-phase-1--labstraction-dns-magique-adguard-home">📖 PHASE 1 : L'ABSTRACTION DNS MAGIQUE (ADGUARD HOME)<a href="#-phase-1--labstraction-dns-magique-adguard-home" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="pourquoi-faire-cela--1" class="anchor-alias"></span><h3 id="-pourquoi-faire-cela--1">🤔 Pourquoi faire cela ?<a href="#-pourquoi-faire-cela--1" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Le domaine <code>.pve</code> n'existe pas sur internet. Il nous faut un annuaire local. Mais le véritable coup de génie réside dans l'<strong>abstraction du réseau</strong>.
+Dans le conteneur Docker, le résolveur principal est <strong>Tailscale</strong> (présent au niveau de Proxmox). Dans Tailscale, il y a un <strong>Split DNS</strong> qui attrape tout ce qui finit en <code>.pve</code> et l'envoie vers notre serveur interne. Pour tout le reste (ex: google.com), il le renvoie vers les DNS de l'X (<code>129.104.30.41</code>).</p>
+<p>Pour ce qui revient au serveur (<code>.pve</code>), c'est le conteneur <strong>AdGuard</strong> (notre DNS local) qui prend le relais. Il gère aussi l'<strong>Upstream DNS</strong>. Résultat : Le jour où le serveur quitte l'X pour une box internet standard, la seule chose à modifier, ce sont les IP des serveurs Upstream DNS dans AdGuard et le Nameserver Global de Tailscale. Le conteneur Docker, lui, n'a jamais su qu'il était à l'X.</p>
+<p><strong>✅ La Solution :</strong></p>
+<ol>
+<li><strong>Préparation des dossiers (Sur le serveur)</strong>
+Connectez-vous en SSH à votre conteneur <code>homelab</code> :</li>
+</ol>
+<pre><code class="hljs language-bash">ssh homelab
+<span class="hljs-built_in">mkdir</span> -p /root/dns/work
+<span class="hljs-built_in">mkdir</span> -p /root/dns/conf
+<span class="hljs-built_in">cd</span> /root/dns
+</code></pre>
+<ol start="2">
+<li>
+<p><strong>Déploiement :</strong> Récupérez le <strong>Template :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/adguard.yaml" target="_blank" rel="noopener noreferrer" class="external-link">adguard.yaml</a> et déployez-le via Portainer.</p>
+</li>
+<li>
+<p><strong>Configuration Initiale (Via Tunnel SSH)</strong>
+Pour configurer AdGuard la première fois, on ne peut pas utiliser de nom de domaine. On doit y accéder via un tunnel.
+<em>Sur votre PC :</em></p>
+</li>
+</ol>
+<pre><code class="hljs language-bash">ssh -L 3000:10.10.10.10:3000 pve
+</code></pre>
+<p><em>Dans votre navigateur :</em>
+Ouvrez <code>http://localhost:3000</code>.</p>
+<ul>
+<li><strong>Interface Admin :</strong> Choisissez le port <strong>3000</strong> (Important, sinon conflit avec Traefik).</li>
+<li><strong>Serveur DNS :</strong> Laissez le port <strong>53</strong>.</li>
+</ul>
+<ol start="4">
+<li><strong>Configuration des "Upstream DNS" (Pour avoir Internet)</strong>
+AdGuard doit savoir à qui demander quand il ne connaît pas la réponse (ex: google.com). À l'X, on ne peut pas sortir sur le port 53 vers Google (8.8.8.8). On doit utiliser les DNS de l'école.</li>
+</ol>
+<ul>
+<li>Dans AdGuard > <strong>Paramètres</strong> > <strong>Paramètres DNS</strong>.</li>
+<li>Section <strong>Serveurs DNS amont</strong> : Supprimez tout et mettez les IP de l'X (trouvées dans <code>/etc/resolv.conf</code> sur le serveur) :
+<code>129.104.30.41</code>
+<code>129.104.32.41</code></li>
+</ul>
+<ol start="5">
+<li><strong>La Règle Magique : DNS Rewrite</strong>
+C'est ici qu'on crée le domaine <code>.pve</code>.</li>
+</ol>
+<ul>
+<li>Dans AdGuard > <strong>Filtres</strong> > <strong>Réécritures DNS</strong>.</li>
+<li>Ajoutez une règle : <code>*.pve</code> ➔ <strong>IP Tailscale de votre serveur</strong>.</li>
+</ul>
+<hr>
+<span id="-️-phase-2--le-tunnel-invisible-tailscale" class="anchor-alias"></span><span id="🛡️-phase-2--le-tunnel-invisible-tailscale" class="anchor-alias"></span><h2 id="️-phase-2--le-tunnel-invisible-tailscale">🛡️ PHASE 2 : LE TUNNEL INVISIBLE (TAILSCALE)<a href="#️-phase-2--le-tunnel-invisible-tailscale" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>🤔 Pourquoi faire cela ?</strong>
+Tailscale crée un réseau privé virtuel (Overlay) entre vos appareils. Même si votre serveur change d'IP à l'école, son IP Tailscale (<code>100.x.y.z</code>) reste <strong>fixe</strong> et accessible de partout.</p>
+<p><strong>✅ La Solution :</strong></p>
+<ol>
+<li><strong>Déploiement :</strong> Utilisez le <strong>Template :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/tailscale.yaml" target="_blank" rel="noopener noreferrer" class="external-link">tailscale.yaml</a>.</li>
+<li><strong>Mode Userspace :</strong> Vital dans un conteneur LXC pour éviter de casser le kernel Proxmox (<code>TS_USERSPACE=true</code>).</li>
+<li><strong>Subnet Router :</strong> Dans la console Tailscale (Web), activez la route <code>10.10.10.0/24</code>. Cela permet à votre téléphone de "voir" tous vos conteneurs Docker comme s'ils étaient à côté de lui.</li>
+</ol>
+<hr>
+<span id="phase-3--la-plomberie-tailscale-serve" class="anchor-alias"></span><span id="🚦-phase-3--la-plomberie-tailscale-serve" class="anchor-alias"></span><h2 id="-phase-3--la-plomberie-tailscale-serve">🚦 PHASE 3 : LA PLOMBERIE (TAILSCALE SERVE)<a href="#-phase-3--la-plomberie-tailscale-serve" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>🤔 Pourquoi faire cela ?</strong>
+Par défaut, Tailscale arrive sur votre serveur mais ne sait pas qu'il doit envoyer le trafic web vers Traefik.</p>
+<p><strong>✅ La Solution :</strong>
+Connectez-vous au conteneur Tailscale et redirigez les flux :</p>
+<pre><code class="hljs language-bash">docker <span class="hljs-built_in">exec</span> -it tailscale sh
+tailscale serve --<span class="hljs-built_in">bg</span> --tcp 80 tcp://traefik:80
+tailscale serve --<span class="hljs-built_in">bg</span> --tcp 443 tcp://traefik:443
+</code></pre>
+<hr>
+<span id="-️-phase-4--le-split-dns-la-touche-finale-sur-tailscale" class="anchor-alias"></span><span id="🛰️-phase-4--le-split-dns-la-touche-finale-sur-tailscale" class="anchor-alias"></span><h2 id="️-phase-4--le-split-dns-la-touche-finale-sur-tailscale">🛰️ PHASE 4 : LE SPLIT DNS (LA TOUCHE FINALE SUR TAILSCALE)<a href="#️-phase-4--le-split-dns-la-touche-finale-sur-tailscale" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>🤔 Pourquoi faire cela ?</strong>
+On ne veut pas que TOUT votre trafic (YouTube, Instagram) passe par votre petit serveur à l'école. On veut juste que les requêtes <code>.pve</code> y aillent, et déléguer le reste aux DNS de l'X (l'abstraction finale).</p>
+<p><strong>✅ La Solution (Console Tailscale Web) :</strong></p>
+<ol>
+<li>Allez dans l'onglet <strong>DNS</strong>.</li>
+<li><strong>Global Nameservers :</strong> Ajoutez l'IP interne d'AdGuard (<code>10.10.10.10</code>).</li>
+<li><strong>Restrict to domain (Split DNS) :</strong> Cochez cette case et écrivez <code>pve</code>.</li>
+<li><strong>Namespace par défaut :</strong> Laissez les autres requêtes pointer vers les DNS natifs de l'école.</li>
+<li><strong>Résultat :</strong> Votre téléphone demandera à AdGuard uniquement pour les sites en <code>.pve</code>. Le reste passera par votre 4G/Wifi normalement.</li>
+</ol>
+<p><strong>Verdict :</strong> Ouvrez votre navigateur sur votre iPhone, tapez <code>https://sentinel.pve</code>. Si ça s'affiche, vous avez réussi le chef-d'œuvre de l'abstraction réseau et du Split DNS ! 🌐✨</p>
+<hr>
+<span id="phase-5--configuration-des-clients" class="anchor-alias"></span><span id="📱-phase-5--configuration-des-clients" class="anchor-alias"></span><h2 id="-phase-5--configuration-des-clients">📱 PHASE 5 : CONFIGURATION DES CLIENTS<a href="#-phase-5--configuration-des-clients" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>1. Sur votre Téléphone (Android/iOS)</strong>
+Installez l'app Tailscale, activez le VPN. Accédez à <code>https://sentinel.pve</code>.</p>
+<p><strong>2. Sur votre PC Linux</strong></p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> tailscale up --accept-routes --accept-dns
+</code></pre>
+<hr>
+<span id="résumé-de-la-mécanique" class="anchor-alias"></span><span id="🔄-résumé-de-la-mécanique" class="anchor-alias"></span><h3 id="-résumé-de-la-mécanique">🔄 RÉSUMÉ DE LA MÉCANIQUE<a href="#-résumé-de-la-mécanique" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ol>
+<li><strong>Vous :</strong> <code>https://sentinel.pve</code></li>
+<li><strong>Votre PC/Tel :</strong> Demande au DNS Tailscale pour <code>.pve</code>.</li>
+<li><strong>Tailscale :</strong> Oriente vers <code>10.10.10.10</code> via le tunnel.</li>
+<li><strong>AdGuard (10.10.10.10) :</strong> Répond avec l'IP Tailscale <code>100.x.y.z</code>.</li>
+<li><strong>Conteneur Tailscale (<code>100.x.y.z</code>) :</strong> Reçoit le HTTPS et l'envoie à <code>traefik:443</code>.</li>
+<li><strong>Traefik :</strong> Sert le site Sentinel.</li>
+</ol>
+<p>C'est propre, logique, et ça marche partout.</p>
+<hr>
+<span id="-️-post-mortem--léchec-du-double-tailscale-pourquoi-nous-avons-changé-de-méthode" class="anchor-alias"></span><span id="⚠️-post-mortem--léchec-du-double-tailscale-pourquoi-nous-avons-changé-de-méthode" class="anchor-alias"></span><h2 id="️-post-mortem--léchec-du-double-tailscale-pourquoi-nous-avons-changé-de-méthode">⚠️ POST-MORTEM : L'Échec du "Double Tailscale" (Pourquoi nous avons changé de méthode)<a href="#️-post-mortem--léchec-du-double-tailscale-pourquoi-nous-avons-changé-de-méthode" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Dans notre approche initiale, nous avions déployé un conteneur Docker Tailscale (Voir l'archive : <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/tailscale.yaml" target="_blank" rel="noopener noreferrer" class="external-link">tailscale.yaml</a>) à l'intérieur du <code>homelab</code> pour utiliser son MagicDNS, tout en gardant une installation Tailscale sur le PVE hôte.</p>
+<span id="le-problème-rencontré--le-cercle-vicieux-du-dns" class="anchor-alias"></span><span id="💥-le-problème-rencontré--le-cercle-vicieux-du-dns" class="anchor-alias"></span><h3 id="-le-problème-rencontré--le-cercle-vicieux-du-dns">💥 Le problème rencontré : Le Cercle Vicieux du DNS<a href="#-le-problème-rencontré--le-cercle-vicieux-du-dns" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Cette architecture a causé un effondrement fatal du DNS (<code>servefail</code>) sur le PVE après un redémarrage de Traefik :</p>
+<ol>
+<li>Le PVE avait <code>accept-dns=true</code> et pointait vers <code>100.100.100.100</code>.</li>
+<li>Le trafic TCP était lié à Traefik via <code>tailscale serve</code>.</li>
+<li>Lorsque Traefik redémarrait, le réseau Docker coupait.</li>
+<li>Les deux instances Tailscale (Hôte et Conteneur) se battaient pour les mêmes ports UDP de sortie.</li>
+<li><strong>Résultat :</strong> Le PVE perdait son DNS. Sans DNS, impossible de résoudre les registres Docker, empêchant les conteneurs de redémarrer. L'infrastructure était totalement bloquée.</li>
+</ol>
+<span id="-️-la-nouvelle-philosophie-subnet-routing" class="anchor-alias"></span><span id="🛠️-la-nouvelle-philosophie-subnet-routing" class="anchor-alias"></span><h3 id="️-la-nouvelle-philosophie-subnet-routing">🛠️ La nouvelle philosophie (Subnet Routing)<a href="#️-la-nouvelle-philosophie-subnet-routing" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Nous avons abandonné le conteneur Docker. Le PVE (Hôte physique) est redevenu le seul chef d'orchestre :</p>
+<ul>
+<li>Il fait du <strong>Subnet Routing</strong> (<code>--advertise-routes=10.10.10.0/24</code>) pour donner accès à tout le sous-réseau Docker sans avoir besoin d'être "dans" Docker.</li>
+<li>Il a <code>accept-dns=false</code> pour utiliser exclusivement les serveurs DNS infaillibles de l'école (pas de boucle locale).</li>
+<li>Le Split DNS d'AdGuard fonctionne de manière transparente pour le reste des appareils du mesh.</li>
+</ul>
+<p><strong>Leçon apprise :</strong> L'abstraction est puissante, mais elle ne doit jamais créer de dépendances circulaires entre l'hôte et ses propres conteneurs.</p></article><nav class="pager"><a class="pager-card prev" href="../tutos_live/3-industrialisation-devops.html"><span class="pager-label">← Précédent</span><span class="pager-title">3. Industrialisation CI/CD DevOps</span></a><a class="pager-card next" href="../tutos_live/5-exposition-publique-cloudflare.html"><span class="pager-label">Suivant →</span><span class="pager-title">5. Exposition Cloudflare Zero Trust</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#️-phase-0--installation-sur-lhôte-proxmox-pve">🏗️ PHASE 0 : INSTALLATION SUR L&#39;HÔTE (PROXMOX PVE)</a></li><li class="toc-depth-3"><a href="#-pourquoi-faire-cela-">🤔 Pourquoi faire cela ?</a></li><li class="toc-depth-3"><a href="#-la-solution">✅ La Solution</a></li><li class="toc-depth-2"><a href="#-phase-1--labstraction-dns-magique-adguard-home">📖 PHASE 1 : L&#39;ABSTRACTION DNS MAGIQUE (ADGUARD HOME)</a></li><li class="toc-depth-3"><a href="#-pourquoi-faire-cela--1">🤔 Pourquoi faire cela ?</a></li><li class="toc-depth-2"><a href="#️-phase-2--le-tunnel-invisible-tailscale">🛡️ PHASE 2 : LE TUNNEL INVISIBLE (TAILSCALE)</a></li><li class="toc-depth-2"><a href="#-phase-3--la-plomberie-tailscale-serve">🚦 PHASE 3 : LA PLOMBERIE (TAILSCALE SERVE)</a></li><li class="toc-depth-2"><a href="#️-phase-4--le-split-dns-la-touche-finale-sur-tailscale">🛰️ PHASE 4 : LE SPLIT DNS (LA TOUCHE FINALE SUR TAILSCALE)</a></li><li class="toc-depth-2"><a href="#-phase-5--configuration-des-clients">📱 PHASE 5 : CONFIGURATION DES CLIENTS</a></li><li class="toc-depth-3"><a href="#-résumé-de-la-mécanique">🔄 RÉSUMÉ DE LA MÉCANIQUE</a></li><li class="toc-depth-2"><a href="#️-post-mortem--léchec-du-double-tailscale-pourquoi-nous-avons-changé-de-méthode">⚠️ POST-MORTEM : L&#39;Échec du &quot;Double Tailscale&quot; (Pourquoi nous avons changé de méthode)</a></li><li class="toc-depth-3"><a href="#-le-problème-rencontré--le-cercle-vicieux-du-dns">💥 Le problème rencontré : Le Cercle Vicieux du DNS</a></li><li class="toc-depth-3"><a href="#️-la-nouvelle-philosophie-subnet-routing">🛠️ La nouvelle philosophie (Subnet Routing)</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="../assets/site.js"></script>
+</body>
+</html>

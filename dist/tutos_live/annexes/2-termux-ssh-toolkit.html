@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🛠️ Annexe 2 : Termux SSH Homelab Toolkit — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="../../assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="../../index.html"><img src="../../assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../../index.html">🏠 Accueil</a>
+<a class="nav-link" href="../../GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="../../GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="../../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../../VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="../../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="../../EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="../../PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="../../IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="../../CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="../../tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="../../tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="../../tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="../../tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="../../tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="../../tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="../../tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="../../tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="../../tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="../../tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="../../index.html">Accueil</a><span class="crumb-sep">/</span><span>Gen 1 · Tutos Live</span><span class="crumb-sep">/</span><span>Annexes</span><span class="crumb-sep">/</span><span>2 Termux Ssh Toolkit</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="../../GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="../../GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="../../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="-️-annexe-2--termux-ssh-homelab-toolkit" class="anchor-alias"></span><span id="🛠️-annexe-2--termux-ssh-homelab-toolkit" class="anchor-alias"></span><h1 id="️-annexe-2--termux-ssh-homelab-toolkit">🛠️ Annexe 2 : Termux SSH Homelab Toolkit<a href="#️-annexe-2--termux-ssh-homelab-toolkit" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<p><strong>Contexte : Accès SSH mobile fiable à un pve sur réseau complexe (DHCP dynamique, absence de DNS local, services exposés via tunnels).</strong></p>
+<hr>
+<span id="-1-contexte--objectifs" class="anchor-alias"></span><h2 id="1-contexte--objectifs">1. Contexte &#x26; Objectifs<a href="#1-contexte--objectifs" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>L’usage de Termux sur Android permet de transformer un smartphone en <strong>véritable terminal Linux</strong>, capable de :</p>
+<ul>
+<li>se connecter en SSH à un pve ou un serveur distant,</li>
+<li>exécuter des scripts automatisés,</li>
+<li>gérer des tunnels locaux (Proxmox, Portainer, Traefik…),</li>
+<li>compenser l’absence de DNS local (mDNS/Avahi impossible sur Android),</li>
+<li>maintenir une configuration SSH stable malgré les changements d’IP.</li>
+</ul>
+<p>Cependant, trois contraintes majeures apparaissent immédiatement :</p>
+<ol>
+<li><strong>Absence de DNS local :</strong> Android ne supporte pas Avahi/mDNS ➔ impossible d’utiliser <code>pve.local</code>.</li>
+<li><strong>IP dynamique (DHCP) :</strong> Le serveur peut changer d’IP ➔ les connexions SSH cassent.</li>
+<li><strong>Besoin d’un environnement Linux cohérent sur Android :</strong> Termux n’est pas un simple terminal : c’est un <strong>Linux userland complet</strong>.</li>
+</ol>
+<p><strong>Objectif final :</strong> Créer un environnement Termux capable de se connecter en SSH, exposer des services via tunnels, détecter automatiquement les changements d’IP, et envoyer des notifications Telegram.</p>
+<hr>
+<span id="-2-installation--configuration-de-termux" class="anchor-alias"></span><h2 id="2-installation--configuration-de-termux">2. Installation &#x26; Configuration de Termux<a href="#2-installation--configuration-de-termux" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="-a-installation-propre-f-droid-recommandé" class="anchor-alias"></span><h3 id="a-installation-propre-f-droid-recommandé">A. Installation propre (F-Droid recommandé)<a href="#a-installation-propre-f-droid-recommandé" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Téléchargez Termux depuis F-Droid : <a href="https://f-droid.org/en/packages/com.termux/" target="_blank" rel="noopener noreferrer" class="external-link">https://f-droid.org/en/packages/com.termux/</a>
+<em>(Le Play Store est obsolète).</em></p>
+<span id="-b-mise-à-jour-de-lenvironnement" class="anchor-alias"></span><h3 id="b-mise-à-jour-de-lenvironnement">B. Mise à jour de l’environnement<a href="#b-mise-à-jour-de-lenvironnement" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<pre><code class="hljs language-bash">pkg update &#x26;&#x26; pkg upgrade
+</code></pre>
+<span id="-c-installation-dopenssh" class="anchor-alias"></span><h3 id="c-installation-dopenssh">C. Installation d’OpenSSH<a href="#c-installation-dopenssh" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<pre><code class="hljs language-bash">pkg install openssh
+</code></pre>
+<span id="-d-génération-dune-clé-ssh-dédiée-à-termux" class="anchor-alias"></span><h3 id="d-génération-dune-clé-ssh-dédiée-à-termux">D. Génération d’une clé SSH dédiée à Termux<a href="#d-génération-dune-clé-ssh-dédiée-à-termux" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<pre><code class="hljs language-bash">ssh-keygen -t ed25519 -C <span class="hljs-string">"termux-pve"</span> -f ~/.ssh/id_ed25519_termux
+<span class="hljs-comment"># Affichez la clé publique pour la copier</span>
+<span class="hljs-built_in">cat</span> ~/.ssh/id_ed25519_termux.pub
+</code></pre>
+<span id="-e-ajouter-la-clé-publique-sur-les-serveurs" class="anchor-alias"></span><h3 id="e-ajouter-la-clé-publique-sur-les-serveurs">E. Ajouter la clé publique sur les serveurs<a href="#e-ajouter-la-clé-publique-sur-les-serveurs" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Ajoutez cette clé dans le fichier <code>~/.ssh/authorized_keys</code> de votre <strong>pve</strong> et de votre <strong>homelab</strong>.</p>
+<hr>
+<span id="-3-configuration-ssh-optimisée" class="anchor-alias"></span><h2 id="3-configuration-ssh-optimisée">3. Configuration SSH optimisée<a href="#3-configuration-ssh-optimisée" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Créez le fichier <code>~/.ssh/config</code> dans Termux :</p>
+<pre><code class="hljs language-text">Host pve
+    HostName 129.104.232.118
+    User kpihx
+    Port 2222
+    ServerAliveInterval 60
+    IdentityFile ~/.ssh/id_ed25519_termux
+
+Host pve-ui
+    HostName 129.104.232.118
+    User kpihx
+    Port 2222
+    ServerAliveInterval 60
+    LocalForward 8006 localhost:8006
+    LocalForward 9443 10.10.10.10:9443
+    LocalForward 8443 10.10.10.10:443
+    LocalForward 8080 10.10.10.10:80
+    IdentityFile ~/.ssh/id_ed25519_termux
+
+Host homelab
+    HostName 10.10.10.10
+    User root
+    ProxyJump pve
+    IdentityFile ~/.ssh/id_ed25519_termux
+</code></pre>
+<p><strong>Accès aux services depuis le téléphone :</strong></p>
+<ul>
+<li><strong>Proxmox :</strong> <code>http://localhost:8006</code></li>
+<li><strong>Portainer :</strong> <code>http://localhost:9443</code></li>
+<li><strong>Traefik / Apps :</strong> ❌ ne fonctionnera pas sans DNS interne (car route selon les hostnames).</li>
+</ul>
+<hr>
+<span id="-4-problème--ip-dynamique--absence-de-dns" class="anchor-alias"></span><h2 id="4-problème--ip-dynamique--absence-de-dns">4. Problème : IP dynamique &#x26; absence de DNS<a href="#4-problème--ip-dynamique--absence-de-dns" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="-️-solution--script-pve_findersh" class="anchor-alias"></span><span id="🛰️-solution--script-pve_findersh" class="anchor-alias"></span><h3 id="️-solution--script-pve_findersh">🛰️ Solution : Script <code>pve_finder.sh</code><a href="#️-solution--script-pve_findersh" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Comme Android ne supporte pas Avahi/mDNS, et que l’IP du pve change régulièrement, il faut :</p>
+<ul>
+<li>scanner une plage d’IP autour de la dernière connue,</li>
+<li>vérifier le fingerprint SSH,</li>
+<li>mettre à jour automatiquement <code>~/.ssh/config</code>,</li>
+<li>envoyer une notification Telegram.</li>
+</ul>
+<hr>
+<span id="-5-installation-du-script-dautodécouverte" class="anchor-alias"></span><h2 id="5-installation-du-script-dautodécouverte">5. Installation du Script d’Auto‑Découverte<a href="#5-installation-du-script-dautodécouverte" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ol>
+<li><strong>Template complet :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/homelab_finder.sh" target="_blank" rel="noopener noreferrer" class="external-link">templates/homelab_finder.sh (anciennement <code>pve_finder.sh</code>)</a></li>
+<li>Rendez le script exécutable : <code>chmod +x ~/pve/pve_finder.sh</code></li>
+<li>Exécutez : <code>~/pve/pve_finder.sh</code></li>
+</ol>
+<hr>
+<span id="-6-logs--notifications" class="anchor-alias"></span><h2 id="6-logs--notifications">6. Logs &#x26; Notifications<a href="#6-logs--notifications" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ul>
+<li><strong>Logs :</strong> <code>tail -f ~/pve/pve_finder.log</code></li>
+<li><strong>Telegram :</strong> Chaque fois qu’une IP est trouvée, vous recevez une notification stylée :
+<code>🔧 pve 🔧</code>
+<code>✅ pve trouvé à 129.104.232.118</code></li>
+</ul>
+<hr>
+<span id="-7-pourquoi-pve-ui-est-essentiel" class="anchor-alias"></span><h2 id="7-pourquoi-pve-ui-est-essentiel">7. Pourquoi <code>pve-ui</code> est essentiel<a href="#7-pourquoi-pve-ui-est-essentiel" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><code>pve-ui</code> expose des tunnels locaux permettant d’accéder depuis le téléphone à :</p>
+<ul>
+<li>Proxmox ➔ <code>localhost:8006</code></li>
+<li>Portainer ➔ <code>localhost:9443</code></li>
+<li>Services Docker internes ➔ <code>localhost:8080</code>, <code>localhost:8443</code></li>
+</ul>
+<hr>
+<span id="conclusion" class="anchor-alias"></span><span id="🎯-conclusion" class="anchor-alias"></span><h2 id="-conclusion">🎯 Conclusion<a href="#-conclusion" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Avec Termux + SSH + tunnels + <code>pve_finder.sh</code>, vous obtenez :</p>
+<ul>
+<li>un terminal Linux complet sur Android</li>
+<li>un accès SSH fiable au pve</li>
+<li>des tunnels locaux pour Proxmox &#x26; Portainer</li>
+<li>une auto‑réparation en cas de changement d’IP</li>
+<li>des notifications Telegram stylées</li>
+</ul></article><nav class="pager"><a class="pager-card prev" href="../../tutos_live/annexes/1-network-watchdog-v3.html"><span class="pager-label">← Précédent</span><span class="pager-title">1. Network Watchdog V3</span></a><a class="pager-card next" href="../../tutos_live/templates/index.html"><span class="pager-label">Suivant →</span><span class="pager-title">Index des 26 Templates</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#1-contexte--objectifs">1. Contexte &amp; Objectifs</a></li><li class="toc-depth-2"><a href="#2-installation--configuration-de-termux">2. Installation &amp; Configuration de Termux</a></li><li class="toc-depth-3"><a href="#a-installation-propre-f-droid-recommandé">A. Installation propre (F-Droid recommandé)</a></li><li class="toc-depth-3"><a href="#b-mise-à-jour-de-lenvironnement">B. Mise à jour de l’environnement</a></li><li class="toc-depth-3"><a href="#c-installation-dopenssh">C. Installation d’OpenSSH</a></li><li class="toc-depth-3"><a href="#d-génération-dune-clé-ssh-dédiée-à-termux">D. Génération d’une clé SSH dédiée à Termux</a></li><li class="toc-depth-3"><a href="#e-ajouter-la-clé-publique-sur-les-serveurs">E. Ajouter la clé publique sur les serveurs</a></li><li class="toc-depth-2"><a href="#3-configuration-ssh-optimisée">3. Configuration SSH optimisée</a></li><li class="toc-depth-2"><a href="#4-problème--ip-dynamique--absence-de-dns">4. Problème : IP dynamique &amp; absence de DNS</a></li><li class="toc-depth-3"><a href="#️-solution--script-pve_findersh">🛰️ Solution : Script pve_finder.sh</a></li><li class="toc-depth-2"><a href="#5-installation-du-script-dautodécouverte">5. Installation du Script d’Auto‑Découverte</a></li><li class="toc-depth-2"><a href="#6-logs--notifications">6. Logs &amp; Notifications</a></li><li class="toc-depth-2"><a href="#7-pourquoi-pve-ui-est-essentiel">7. Pourquoi pve-ui est essentiel</a></li><li class="toc-depth-2"><a href="#-conclusion">🎯 Conclusion</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="../../assets/site.js"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@ On crée une stack dédiée dans Portainer nommée **`ingress`**.
 *   **NO_PROXY :** Indispensable pour que le tunnel puisse parler à Traefik en local.
 
 **✅ La Solution :**
-Récupérez le **Template :** [cloudflared.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/cloudflared.yaml) et déployez-le via Portainer.
+Récupérez le **Template :** [cloudflared.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/cloudflared.yaml) et déployez-le via Portainer.
 
 *Déploie la stack. Si le statut passe à "Healthy" sur le site Cloudflare, la route est ouverte.*
 

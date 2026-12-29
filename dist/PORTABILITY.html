@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚜 Portabilité : Adaptation à un Nouvel Environnement — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="index.html"><img src="assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="index.html">🏠 Accueil</a>
+<a class="nav-link" href="GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="index.html">Accueil</a><span class="crumb-sep">/</span><span>Portabilité</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="portabilité--adaptation-à-un-nouvel-environnement" class="anchor-alias"></span><span id="🚜-portabilité--adaptation-à-un-nouvel-environnement" class="anchor-alias"></span><h1 id="-portabilité--adaptation-à-un-nouvel-environnement">🚜 Portabilité : Adaptation à un Nouvel Environnement<a href="#-portabilité--adaptation-à-un-nouvel-environnement" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<p><strong>Vision :</strong> Ce document est le guide de survie pour déplacer le Homelab. Que vous changiez de ville, de réseau Wi-Fi ou que vous passiez de l'X à une box internet standard, voici les étapes pour reconnecter votre "Boîte Noire" au monde.</p>
+<hr>
+<span id="1-les-dépendances-implicites-le-piège" class="anchor-alias"></span><span id="🔍-1-les-dépendances-implicites-le-piège" class="anchor-alias"></span><h3 id="-1-les-dépendances-implicites-le-piège">🔍 1. Les Dépendances Implicites (Le Piège)<a href="#-1-les-dépendances-implicites-le-piège" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>L'architecture actuelle est optimisée pour l'X. Plusieurs réglages sont "codés en dur" ou dépendent de l'infrastructure de l'école :</p>
+<ul>
+<li><strong>Authentification 802.1X :</strong> Nécessite <code>wpa_supplicant</code>.</li>
+<li><strong>Serveurs DNS de l'X :</strong> Utilisés comme Fallback et Upstream.</li>
+<li><strong>Proxy HTTP :</strong> Nécessaire pour sortir de l'X sur certains ports.</li>
+</ul>
+<hr>
+<span id="-️-2-check-list-dadaptation-réseau" class="anchor-alias"></span><span id="🏗️-2-check-list-dadaptation-réseau" class="anchor-alias"></span><h3 id="️-2-check-list-dadaptation-réseau">🏗️ 2. Check-list d'Adaptation Réseau<a href="#️-2-check-list-dadaptation-réseau" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<span id="-a-niveau-proxmox-lhôte" class="anchor-alias"></span><h4 id="a-niveau-proxmox-lhôte">A. Niveau Proxmox (L'Hôte)<a href="#a-niveau-proxmox-lhôte" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h4>
+<p>Si vous quittez l'X pour une box standard (DHCP classique) :</p>
+<ol>
+<li><strong>Interface Réseau :</strong> Modifiez <code>/etc/network/interfaces</code> pour retirer la configuration bridge complexe si nécessaire, ou passez simplement en DHCP sur <code>vmbr0</code>.</li>
+<li><strong>Désactivation 802.1X :</strong> Stoppez le service <code>wpa_supplicant</code> qui n'a plus lieu d'être.</li>
+<li><strong>DNS Système :</strong> Modifiez <code>/etc/resolv.conf</code> pour pointer vers votre nouvelle box (ex: <code>192.168.1.1</code>) ou des DNS publics (<code>1.1.1.1</code>).</li>
+</ol>
+<span id="-b-niveau-tailscale-le-tunnel" class="anchor-alias"></span><h4 id="b-niveau-tailscale-le-tunnel">B. Niveau Tailscale (Le Tunnel)<a href="#b-niveau-tailscale-le-tunnel" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h4>
+<p>Tailscale est le composant le plus résilient, mais son DNS doit être mis à jour :</p>
+<ol>
+<li><strong>Global Nameservers :</strong> Si l'IP de votre serveur change, assurez-vous que Tailscale pointe toujours vers l'IP correcte d'AdGuard.</li>
+<li><strong>Split DNS :</strong> Si vous changez de domaine de recherche, ajustez-le dans la console Tailscale.</li>
+</ol>
+<span id="-c-niveau-adguard-home-lannuaire" class="anchor-alias"></span><h4 id="c-niveau-adguard-home-lannuaire">C. Niveau AdGuard Home (L'Annuaire)<a href="#c-niveau-adguard-home-lannuaire" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h4>
+<p>C'est ici que bat le cœur de votre résolution DNS :</p>
+<ol>
+<li><strong>Upstream DNS :</strong> Dans AdGuard > Paramètres DNS, <strong>supprimez les IPs de l'X</strong> (<code>129.104.x.x</code>) et remplacez-les par celles de votre nouveau fournisseur ou par des DNS neutres (Cloudflare/Quad9).</li>
+<li><strong>DNS Rewrites :</strong> Si l'IP locale de votre serveur change, vous devez mettre à jour la règle <code>*.kpihx-labs.com</code> pour qu'elle pointe vers la nouvelle IP.</li>
+</ol>
+<span id="-d-niveau-traefik-le-certificat" class="anchor-alias"></span><h4 id="d-niveau-traefik-le-certificat">D. Niveau Traefik (Le Certificat)<a href="#d-niveau-traefik-le-certificat" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h4>
+<p>Le DNS-01 challenge est agnostique du réseau, <strong>MAIS</strong> il a besoin d'internet pour parler à Cloudflare :</p>
+<ol>
+<li><strong>Resolvers ACME :</strong> Dans le <code>docker-compose.yml</code> de Traefik, vérifiez que les resolvers fournis (<code>10.10.10.10</code>, <code>1.1.1.1</code>) sont toujours joignables.</li>
+<li><strong>Délai de propagation :</strong> Vous pourrez probablement réduire le <code>delaybeforecheck</code> de 60s à 10s si le nouveau réseau est plus rapide.</li>
+</ol>
+<hr>
+<span id="-️-3-procédure-de-migration-pas-à-pas" class="anchor-alias"></span><span id="🛠️-3-procédure-de-migration-pas-à-pas" class="anchor-alias"></span><h3 id="️-3-procédure-de-migration-pas-à-pas">🛠️ 3. Procédure de Migration Pas-à-Pas<a href="#️-3-procédure-de-migration-pas-à-pas" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ol>
+<li><strong>Avant le départ :</strong> Notez l'IP Tailscale de votre serveur (elle ne changera jamais).</li>
+<li><strong>Arrivée sur le nouveau réseau :</strong>
+<ul>
+<li>Branchez l'Ethernet.</li>
+<li>Si Proxmox ne prend pas d'IP, connectez-vous physiquement et forcez un <code>dhclient</code>.</li>
+</ul>
+</li>
+<li><strong>Rétablir AdGuard :</strong> C'est la priorité n°1 pour que Docker retrouve internet. Changez les Upstreams DNS vers <code>1.1.1.1</code>.</li>
+<li><strong>Vérifier Cloudflare :</strong> Le conteneur <code>cloudflared</code> devrait se reconnecter automatiquement dès qu'internet est présent.</li>
+<li><strong>Test de Certification :</strong> Si vos certificats expirent pendant le trajet, Traefik les renouvellera dès qu'AdGuard sera fonctionnel.</li>
+</ol>
+<hr>
+<span id="4-résumé-des-variables-à-surveiller" class="anchor-alias"></span><span id="🧐-4-résumé-des-variables-à-surveiller" class="anchor-alias"></span><h3 id="-4-résumé-des-variables-à-surveiller">🧐 4. Résumé des Variables à Surveiller<a href="#-4-résumé-des-variables-à-surveiller" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th align="left">Composant</th>
+<th align="left">Variable à modifier</th>
+<th align="left">Emplacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>OS (Host)</strong></td>
+<td align="left">Nameservers</td>
+<td align="left"><code>/etc/resolv.conf</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Docker</strong></td>
+<td align="left">HTTP Proxy</td>
+<td align="left"><code>.env</code> ou <code>/etc/docker/daemon.json</code></td>
+</tr>
+<tr>
+<td align="left"><strong>AdGuard</strong></td>
+<td align="left">Upstream DNS</td>
+<td align="left">Interface Web (Port 3000)</td>
+</tr>
+<tr>
+<td align="left"><strong>Tailscale</strong></td>
+<td align="left">DNS Servers</td>
+<td align="left">Console Tailscale Web</td>
+</tr>
+<tr>
+<td align="left"><strong>Traefik</strong></td>
+<td align="left">ACME Resolvers</td>
+<td align="left"><code>docker-compose.yml</code></td>
+</tr>
+</tbody>
+</table></article><nav class="pager"><a class="pager-card prev" href="EVOLUTION.html"><span class="pager-label">← Précédent</span><span class="pager-title">🕒 Évolution</span></a><a class="pager-card next" href="IDEAS.html"><span class="pager-label">Suivant →</span><span class="pager-title">💡 Ideas</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-3"><a href="#-1-les-dépendances-implicites-le-piège">🔍 1. Les Dépendances Implicites (Le Piège)</a></li><li class="toc-depth-3"><a href="#️-2-check-list-dadaptation-réseau">🏗️ 2. Check-list d&#39;Adaptation Réseau</a></li><li class="toc-depth-4"><a href="#a-niveau-proxmox-lhôte">A. Niveau Proxmox (L&#39;Hôte)</a></li><li class="toc-depth-4"><a href="#b-niveau-tailscale-le-tunnel">B. Niveau Tailscale (Le Tunnel)</a></li><li class="toc-depth-4"><a href="#c-niveau-adguard-home-lannuaire">C. Niveau AdGuard Home (L&#39;Annuaire)</a></li><li class="toc-depth-4"><a href="#d-niveau-traefik-le-certificat">D. Niveau Traefik (Le Certificat)</a></li><li class="toc-depth-3"><a href="#️-3-procédure-de-migration-pas-à-pas">🛠️ 3. Procédure de Migration Pas-à-Pas</a></li><li class="toc-depth-3"><a href="#-4-résumé-des-variables-à-surveiller">🧐 4. Résumé des Variables à Surveiller</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="assets/site.js"></script>
+</body>
+</html>

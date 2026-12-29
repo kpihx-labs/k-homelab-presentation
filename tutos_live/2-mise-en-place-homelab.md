@@ -169,7 +169,7 @@ Un tunnel de type `LocalForward xxxx aaaaaaa:yyyy` signifie :
 ### C. Fichier de configuration SSH (`~/.ssh/config`)
 C'est le "tableau de bord" de votre PC administrateur.
 
-*   **Template complet :** [https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/ssh_config](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/ssh_config)
+*   **Template complet :** [https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/ssh_config](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/ssh_config)
 
 ---
 
@@ -197,7 +197,7 @@ Si vous utilisez la version en ligne de commande, ajoutez un **espace** avant la
 *Note : Avant d'insérer le résultat dans le yaml, remplacez tous les `$` par `$$`.*
 
 **✅ Déploiement via Portainer (Stack "traefik") :**
-*   **Template :** [https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/traefik.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/traefik.yaml)
+*   **Template :** [https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/traefik.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/traefik.yaml)
 
 ---
 

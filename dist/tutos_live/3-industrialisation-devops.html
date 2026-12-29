@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Tuto Live 3 : Industrialisation, Sécurité et DevOps — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="../assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="../index.html"><img src="../assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../index.html">🏠 Accueil</a>
+<a class="nav-link" href="../GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="../GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="../EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="../PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="../IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="../CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="../tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="../tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="../tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="../tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="../tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="../tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="../tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="../tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="../tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="../tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="../index.html">Accueil</a><span class="crumb-sep">/</span><span>Gen 1 · Tutos Live</span><span class="crumb-sep">/</span><span>3 Industrialisation Devops</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="../GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="../GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="tuto-live-3--industrialisation-sécurité-et-devops" class="anchor-alias"></span><span id="🚀-tuto-live-3--industrialisation-sécurité-et-devops" class="anchor-alias"></span><h1 id="-tuto-live-3--industrialisation-sécurité-et-devops">🚀 Tuto Live 3 : Industrialisation, Sécurité et DevOps<a href="#-tuto-live-3--industrialisation-sécurité-et-devops" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<p><strong>Contexte :</strong> L'infrastructure réseau et applicative est désormais fonctionnelle. Mais pour passer du bricolage à une véritable "Production", nous devons sécuriser les accès et automatiser les déploiements. On ne veut plus coder directement sur le serveur, on veut une usine logicielle.</p>
+<p><strong>Objectifs :</strong></p>
+<ol>
+<li><strong>Sécuriser l'accès serveur</strong> (Création d'un utilisateur admin &#x26; durcissement SSH).</li>
+<li><strong>Mettre en place le socle de données</strong> (PostgreSQL &#x26; Adminer).</li>
+<li><strong>Préparer l'environnement DevOps</strong> (GitLab Runner, SSH Agent).</li>
+<li><strong>Installer le GitLab Runner</strong> sur le serveur.</li>
+<li><strong>Déployer un pipeline CI/CD complet</strong> (Exemple : Projet "Sentinel").</li>
+</ol>
+<hr>
+<span id="-️-phase-1--sécurisation-de-laccès-sur-lhôte-proxmox" class="anchor-alias"></span><span id="🛡️-phase-1--sécurisation-de-laccès-sur-lhôte-proxmox" class="anchor-alias"></span><h2 id="️-phase-1--sécurisation-de-laccès-sur-lhôte-proxmox">🛡️ PHASE 1 : SÉCURISATION DE L'ACCÈS (SUR L'HÔTE PROXMOX)<a href="#️-phase-1--sécurisation-de-laccès-sur-lhôte-proxmox" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="pourquoi-faire-cela-" class="anchor-alias"></span><span id="🤔-pourquoi-faire-cela-" class="anchor-alias"></span><h3 id="-pourquoi-faire-cela-">🤔 Pourquoi faire cela ?<a href="#-pourquoi-faire-cela-" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>L'usage direct du compte <code>root</code> est dangereux. Nous créons un compte administrateur dédié (<code>kpihx</code>) et bloquons l'accès root à distance.</p>
+<p><strong>1. Création de l'utilisateur et privilèges (en root) :</strong></p>
+<pre><code class="hljs language-bash">adduser kpihx
+<span class="hljs-comment"># Entrez un mot de passe fort à la demande.</span>
+</code></pre>
+<p><strong>2. Installation de sudo (si absent sur Debian minimal) :</strong></p>
+<pre><code class="hljs language-bash">apt update &#x26;&#x26; apt install <span class="hljs-built_in">sudo</span> -y
+</code></pre>
+<p><strong>3. Élévation de privilèges :</strong></p>
+<pre><code class="hljs language-bash">usermod -aG <span class="hljs-built_in">sudo</span> kpihx
+</code></pre>
+<p><strong>4. Transfert de la clé SSH existante :</strong>
+Pour ne pas perdre l'accès, on copie la clé autorisée de root vers le nouvel utilisateur.</p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> -p /home/kpihx/.ssh
+<span class="hljs-built_in">cp</span> /root/.ssh/authorized_keys /home/kpihx/.ssh/
+<span class="hljs-built_in">chown</span> -R kpihx:kpihx /home/kpihx/.ssh
+<span class="hljs-built_in">chmod</span> 700 /home/kpihx/.ssh
+<span class="hljs-built_in">chmod</span> 600 /home/kpihx/.ssh/authorized_keys
+</code></pre>
+<p><strong>5. Durcissement SSH :</strong>
+Éditez le fichier <code>/etc/ssh/sshd_config</code> et appliquez les modifications suivantes :</p>
+<ul>
+<li><code>PermitRootLogin no</code> (Interdit la connexion directe en root)</li>
+<li><code>PasswordAuthentication no</code> (Clé SSH obligatoire)</li>
+<li><code>PubkeyAuthentication yes</code></li>
+<li><code>Port 2222</code> (Rappel du port configuré précédemment)</li>
+</ul>
+<p><strong>6. Application :</strong></p>
+<pre><code class="hljs language-bash">systemctl restart ssh
+</code></pre>
+<hr>
+<span id="-️-phase-1-bis--configuration-locale-sur-votre-pc" class="anchor-alias"></span><span id="🛡️-phase-1-bis--configuration-locale-sur-votre-pc" class="anchor-alias"></span><h2 id="️-phase-1-bis--configuration-locale-sur-votre-pc">🛡️ PHASE 1-BIS : CONFIGURATION LOCALE (SUR VOTRE PC)<a href="#️-phase-1-bis--configuration-locale-sur-votre-pc" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Il faut désormais configurer votre PC pour utiliser l'utilisateur <code>kpihx</code> pour le bastion (l'hôte), tout en gardant <code>root</code> pour les conteneurs LXC (standard LXC).</p>
+<p><strong>Fichier :</strong> <code>~/.ssh/config</code></p>
+<ul>
+<li><strong>Template complet :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/ssh_config" target="_blank" rel="noopener noreferrer" class="external-link">https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/ssh_config</a></li>
+</ul>
+<hr>
+<span id="-️-phase-2--socle-de-données-postgresql--adminer" class="anchor-alias"></span><span id="🏗️-phase-2--socle-de-données-postgresql--adminer" class="anchor-alias"></span><h2 id="️-phase-2--socle-de-données-postgresql--adminer">🏗️ PHASE 2 : SOCLE DE DONNÉES (POSTGRESQL &#x26; ADMINER)<a href="#️-phase-2--socle-de-données-postgresql--adminer" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="pourquoi-faire-cela--1" class="anchor-alias"></span><h3 id="-pourquoi-faire-cela--1">🤔 Pourquoi faire cela ?<a href="#-pourquoi-faire-cela--1" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ul>
+<li><strong>Postgres</strong> est le standard de base de données pour Python (Django/FastAPI).</li>
+<li><strong>Adminer</strong> offre une interface Web légère pour gérer la base de données.</li>
+</ul>
+<p><strong>✅ Déploiement via Portainer (Stack "database") :</strong></p>
+<ul>
+<li><strong>Template :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/postgres_adminer.yaml" target="_blank" rel="noopener noreferrer" class="external-link">https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/postgres_adminer.yaml</a></li>
+</ul>
+<hr>
+<span id="phase-3--préparation-gitlab-local--distant" class="anchor-alias"></span><span id="🦊-phase-3--préparation-gitlab-local--distant" class="anchor-alias"></span><h2 id="-phase-3--préparation-gitlab-local--distant">🦊 PHASE 3 : PRÉPARATION GITLAB (LOCAL &#x26; DISTANT)<a href="#-phase-3--préparation-gitlab-local--distant" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>Philosophie :</strong> On ne développe plus directement sur le serveur. Le workflow est : <strong>PC ➔ GitLab ➔ Serveur.</strong></p>
+<p><strong>Sur votre PC portable :</strong></p>
+<ol>
+<li><strong>Clé SSH dédiée :</strong> <code>ssh-keygen -t ed25519 -C "gitlab-key" -f ~/.ssh/id_ed25519_gitlab</code></li>
+<li><strong>GitLab :</strong> Ajoutez la clé publique dans <em>User Settings > SSH Keys</em>.</li>
+<li><strong>SSH-Agent :</strong> Pour que votre PC "prête" sa clé au serveur lors du déploiement :</li>
+</ol>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">eval</span> <span class="hljs-string">"<span class="hljs-subst">$(ssh-agent -s)</span>"</span>
+ssh-add ~/.ssh/id_ed25519_gitlab
+</code></pre>
+<p><strong>Sur GitLab.com :</strong></p>
+<ol>
+<li>Créez le groupe <strong>"KpihX Labs"</strong> (<code>kpihx-labs</code>).</li>
+<li>Définissez les variables CI/CD globales (<em>Settings > CI/CD > Variables</em>) :
+<ul>
+<li><code>DB_PASS</code>, <code>CHAT_ID</code>, <code>TELEGRAM_HOMELAB_TOKEN</code>, <code>GITHUB_TOKEN</code>.
+<code>GITHUB_TOKEN</code> est un token (classic) à créer sur github avec les droits:</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>repo</li>
+<li>admin:org</li>
+<li>delete_repo</li>
+</ul>
+<hr>
+<span id="-️-phase-4--installation-du-gitlab-runner-sur-homelab" class="anchor-alias"></span><span id="⚙️-phase-4--installation-du-gitlab-runner-sur-homelab" class="anchor-alias"></span><h2 id="️-phase-4--installation-du-gitlab-runner-sur-homelab">⚙️ PHASE 4 : INSTALLATION DU GITLAB RUNNER (SUR HOMELAB)<a href="#️-phase-4--installation-du-gitlab-runner-sur-homelab" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Le Runner est l'agent qui exécute vos pipelines de déploiement directement sur votre serveur.</p>
+<p><strong>1. Installation du paquet :</strong></p>
+<pre><code class="hljs language-bash">curl -L <span class="hljs-string">"https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh"</span> | bash
+apt install gitlab-runner -y
+</code></pre>
+<p><strong>2. Permissions (CRITIQUE) :</strong>
+On autorise le runner à piloter Docker.</p>
+<pre><code class="hljs language-bash">usermod -aG docker gitlab-runner
+</code></pre>
+<p><strong>3. Enregistrement :</strong>
+Récupérez le Token dans <em>GitLab Group > Build > Runners</em>.</p>
+<pre><code class="hljs language-bash">gitlab-runner register \
+  --url <span class="hljs-string">"https://gitlab.com"</span> \
+  --token <span class="hljs-string">"VOTRE-GLRT-TOKEN"</span> \
+  --executor <span class="hljs-string">"shell"</span> \
+  --description <span class="hljs-string">"Homelab Cloud"</span> \
+  --tag-list <span class="hljs-string">"pve"</span>
+</code></pre>
+<hr>
+<span id="phase-5--déploiement-automatisé-cicd---exemple-sentinel" class="anchor-alias"></span><span id="🚀-phase-5--déploiement-automatisé-cicd---exemple-sentinel" class="anchor-alias"></span><h2 id="-phase-5--déploiement-automatisé-cicd---exemple-sentinel">🚀 PHASE 5 : DÉPLOIEMENT AUTOMATISÉ (CI/CD) - EXEMPLE "SENTINEL"<a href="#-phase-5--déploiement-automatisé-cicd---exemple-sentinel" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Créez le fichier <code>.gitlab-ci.yml</code> à la racine de votre projet sur votre PC.</p>
+<p><strong>Templates disponibles :</strong></p>
+<ul>
+<li><strong>Déploiement simple :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-ci-deploy.yaml" target="_blank" rel="noopener noreferrer" class="external-link">https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-ci-deploy.yaml</a></li>
+<li><strong>Synchronisation GitHub :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-sync.yaml" target="_blank" rel="noopener noreferrer" class="external-link">https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-sync.yaml</a></li>
+<li><strong>Pipeline Complet (Deploy + Sync) :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-ci-deploy-sync.yaml" target="_blank" rel="noopener noreferrer" class="external-link">https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/gitlab-ci-deploy-sync.yaml</a></li>
+</ul>
+<hr>
+<p><strong>⚠️ IMPORTANT :</strong> L'API de Github pourra souvent être capricieuse, il faudra dans ce cas (échec de création du repo / repo not found) aller créer dans l'org, un repo vide portant le nom escompté.</p>
+<hr>
+<span id="phase-6--migration-du-code-ex-polytask" class="anchor-alias"></span><span id="🔄-phase-6--migration-du-code-ex-polytask" class="anchor-alias"></span><h2 id="-phase-6--migration-du-code-ex-polytask">🔄 PHASE 6 : MIGRATION DU CODE (EX: POLYTASK)<a href="#-phase-6--migration-du-code-ex-polytask" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>Scénario :</strong> Rapatrier un projet déjà codé sur le serveur vers votre PC local pour le versionner.</p>
+<p><strong>Sur votre PC portable :</strong></p>
+<ol>
+<li><strong>Rapatriement via SCP :</strong> (Le tunnel <code>ssh/config</code> gère le rebond automatiquement)</li>
+</ol>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> -p ~/Projets/polytask &#x26;&#x26; <span class="hljs-built_in">cd</span> ~/Projets/polytask
+scp -r homelab:/root/polytask/* .
+</code></pre>
+<ol start="2">
+<li><strong>Initialisation Git &#x26; Nettoyage :</strong></li>
+</ol>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">".env"</span> >> .gitignore
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"__pycache__"</span> >> .gitignore
+git init
+git branch -M main
+git remote add origin https://gitlab.com/kpihx-labs/polytask.git
+</code></pre>
+<ol start="3">
+<li><strong>Premier Push :</strong></li>
+</ol>
+<pre><code class="hljs language-bash">git add .
+git commit -m <span class="hljs-string">"Migration: Import initial depuis Homelab"</span>
+git push -u origin main
+</code></pre>
+<hr>
+<span id="phase-7--lère-souveraine-accès-sans-friction--https" class="anchor-alias"></span><span id="🔒-phase-7--lère-souveraine-accès-sans-friction--https" class="anchor-alias"></span><h2 id="-phase-7--lère-souveraine-accès-sans-friction--https">🔒 PHASE 7 : L'ÈRE SOUVERAINE (ACCÈS SANS FRICTION &#x26; HTTPS)<a href="#-phase-7--lère-souveraine-accès-sans-friction--https" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>Le Problème :</strong> L'accès à Proxmox et Portainer obligeait à utiliser des tunnels SSH ou à accepter des erreurs SSL "rouges". Tailscale aidait, mais les URLs étaient complexes.</p>
+<p><strong>La Solution :</strong> Un Reverse Proxy (Traefik) avec <strong>DNS Challenge (DNS-01)</strong>. Traefik prouve la propriété du domaine via Cloudflare et obtient un certificat SSL valide sans ouvrir le port 80.</p>
+<span id="-1️⃣-préparation-du-serveur-homelab" class="anchor-alias"></span><h3 id="1️⃣-préparation-du-serveur-homelab">1️⃣ Préparation du Serveur (homelab)<a href="#1️⃣-préparation-du-serveur-homelab" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Connectez-vous en <code>root</code> sur votre cloud souverain et créez le dossier de configuration dynamique :</p>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> -p /root/traefik/dynamic
+</code></pre>
+<p><em>Pourquoi ?</em> Ce dossier permet d'ajouter des règles de routage pour des machines <strong>extérieures</strong> à Docker (comme Proxmox) sans redémarrer Traefik.</p>
+<span id="-2️⃣-mise-à-jour-de-traefik-portainer" class="anchor-alias"></span><h3 id="2️⃣-mise-à-jour-de-traefik-portainer">2️⃣ Mise à jour de Traefik (Portainer)<a href="#2️⃣-mise-à-jour-de-traefik-portainer" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Dans l'éditeur de votre Stack Traefik, ajoutez le support du "File Provider" :</p>
+<p><strong>Volumes :</strong></p>
+<pre><code class="hljs language-yaml">      <span class="hljs-bullet">-</span> <span class="hljs-string">/root/traefik/dynamic:/etc/traefik/dynamic</span>
+</code></pre>
+<p><strong>Commandes :</strong></p>
+<pre><code class="hljs language-yaml">      <span class="hljs-bullet">-</span> <span class="hljs-string">"--providers.file.directory=/etc/traefik/dynamic"</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"--providers.file.watch=true"</span>
+</code></pre>
+<p><em>Pourquoi ?</em> <code>watch=true</code> permet à Traefik de détecter instantanément tout nouveau fichier dans le dossier.</p>
+<span id="-3️⃣-configuration-du-proxy-proxmox" class="anchor-alias"></span><h3 id="3️⃣-configuration-du-proxy-proxmox">3️⃣ Configuration du Proxy Proxmox<a href="#3️⃣-configuration-du-proxy-proxmox" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Créez le fichier <code>/root/traefik/dynamic/proxmox-proxy.yml</code> :</p>
+<pre><code class="hljs language-yaml"><span class="hljs-attr">http:</span>
+  <span class="hljs-attr">services:</span>
+    <span class="hljs-attr">proxmox-service:</span>
+      <span class="hljs-attr">loadBalancer:</span>
+        <span class="hljs-attr">servers:</span>
+          <span class="hljs-bullet">-</span> <span class="hljs-attr">url:</span> <span class="hljs-string">"https://&#x3C;IP_PVE_LAN>:8006"</span> <span class="hljs-comment"># IP LAN du serveur PVE</span>
+        <span class="hljs-attr">serversTransport:</span> <span class="hljs-string">"pveTransport"</span>
+
+  <span class="hljs-attr">serversTransports:</span>
+    <span class="hljs-attr">pveTransport:</span>
+      <span class="hljs-attr">insecureSkipVerify:</span> <span class="hljs-literal">true</span> <span class="hljs-comment"># Accepte le certificat interne de PVE</span>
+
+  <span class="hljs-attr">routers:</span>
+    <span class="hljs-attr">pve-router:</span>
+      <span class="hljs-attr">rule:</span> <span class="hljs-string">"Host(`proxmox.kpihx-labs.com`)"</span>
+      <span class="hljs-attr">service:</span> <span class="hljs-string">"proxmox-service"</span>
+      <span class="hljs-attr">entryPoints:</span> [<span class="hljs-string">websecure</span>]
+      <span class="hljs-attr">tls:</span> { <span class="hljs-attr">certResolver:</span> <span class="hljs-string">"myresolver"</span> }
+</code></pre>
+<span id="-4️⃣-configuration-du-proxy-portainer" class="anchor-alias"></span><h3 id="4️⃣-configuration-du-proxy-portainer">4️⃣ Configuration du Proxy Portainer<a href="#4️⃣-configuration-du-proxy-portainer" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Créez le fichier <code>/root/traefik/dynamic/portainer-proxy.yml</code> :</p>
+<pre><code class="hljs language-yaml"><span class="hljs-attr">http:</span>
+  <span class="hljs-attr">services:</span>
+    <span class="hljs-attr">portainer-service:</span>
+      <span class="hljs-attr">loadBalancer:</span>
+        <span class="hljs-attr">servers:</span>
+          <span class="hljs-bullet">-</span> <span class="hljs-attr">url:</span> <span class="hljs-string">"https://portainer:9443"</span> <span class="hljs-comment"># Nom du conteneur dans le réseau Docker</span>
+        <span class="hljs-attr">serversTransport:</span> <span class="hljs-string">"pveTransport"</span>
+
+  <span class="hljs-attr">routers:</span>
+    <span class="hljs-attr">portainer-router:</span>
+      <span class="hljs-attr">rule:</span> <span class="hljs-string">"Host(`portainer.kpihx-labs.com`)"</span>
+      <span class="hljs-attr">service:</span> <span class="hljs-string">"portainer-service"</span>
+      <span class="hljs-attr">entryPoints:</span> [<span class="hljs-string">websecure</span>]
+      <span class="hljs-attr">tls:</span> { <span class="hljs-attr">certResolver:</span> <span class="hljs-string">"myresolver"</span> }
+</code></pre>
+<p><strong>Résultat :</strong> Vos outils d'administration sont désormais accessibles en HTTPS propre via <code>proxmox.kpihx-labs.com</code> et <code>portainer.kpihx-labs.com</code>.</p></article><nav class="pager"><a class="pager-card prev" href="../tutos_live/2-mise-en-place-homelab.html"><span class="pager-label">← Précédent</span><span class="pager-title">2. Docker-Host &amp; Routage Traefik</span></a><a class="pager-card next" href="../tutos_live/4-reseau-overlay-tailscale.html"><span class="pager-label">Suivant →</span><span class="pager-title">4. Réseau Overlay Tailscale &amp; DNS</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#️-phase-1--sécurisation-de-laccès-sur-lhôte-proxmox">🛡️ PHASE 1 : SÉCURISATION DE L&#39;ACCÈS (SUR L&#39;HÔTE PROXMOX)</a></li><li class="toc-depth-3"><a href="#-pourquoi-faire-cela-">🤔 Pourquoi faire cela ?</a></li><li class="toc-depth-2"><a href="#️-phase-1-bis--configuration-locale-sur-votre-pc">🛡️ PHASE 1-BIS : CONFIGURATION LOCALE (SUR VOTRE PC)</a></li><li class="toc-depth-2"><a href="#️-phase-2--socle-de-données-postgresql--adminer">🏗️ PHASE 2 : SOCLE DE DONNÉES (POSTGRESQL &amp; ADMINER)</a></li><li class="toc-depth-3"><a href="#-pourquoi-faire-cela--1">🤔 Pourquoi faire cela ?</a></li><li class="toc-depth-2"><a href="#-phase-3--préparation-gitlab-local--distant">🦊 PHASE 3 : PRÉPARATION GITLAB (LOCAL &amp; DISTANT)</a></li><li class="toc-depth-2"><a href="#️-phase-4--installation-du-gitlab-runner-sur-homelab">⚙️ PHASE 4 : INSTALLATION DU GITLAB RUNNER (SUR HOMELAB)</a></li><li class="toc-depth-2"><a href="#-phase-5--déploiement-automatisé-cicd---exemple-sentinel">🚀 PHASE 5 : DÉPLOIEMENT AUTOMATISÉ (CI/CD) - EXEMPLE &quot;SENTINEL&quot;</a></li><li class="toc-depth-2"><a href="#-phase-6--migration-du-code-ex-polytask">🔄 PHASE 6 : MIGRATION DU CODE (EX: POLYTASK)</a></li><li class="toc-depth-2"><a href="#-phase-7--lère-souveraine-accès-sans-friction--https">🔒 PHASE 7 : L&#39;ÈRE SOUVERAINE (ACCÈS SANS FRICTION &amp; HTTPS)</a></li><li class="toc-depth-3"><a href="#1️⃣-préparation-du-serveur-homelab">1️⃣ Préparation du Serveur (homelab)</a></li><li class="toc-depth-3"><a href="#2️⃣-mise-à-jour-de-traefik-portainer">2️⃣ Mise à jour de Traefik (Portainer)</a></li><li class="toc-depth-3"><a href="#3️⃣-configuration-du-proxy-proxmox">3️⃣ Configuration du Proxy Proxmox</a></li><li class="toc-depth-3"><a href="#4️⃣-configuration-du-proxy-portainer">4️⃣ Configuration du Proxy Portainer</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="../assets/site.js"></script>
+</body>
+</html>

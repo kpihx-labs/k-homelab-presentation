@@ -100,7 +100,7 @@ Comme Android ne supporte pas Avahi/mDNS, et que l’IP du pve change régulièr
 
 ## 5. Installation du Script d’Auto‑Découverte
 
-1.  **Template complet :** [templates/pve_finder.sh](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/pve_finder.sh)
+1.  **Template complet :** [templates/homelab_finder.sh (anciennement `pve_finder.sh`)](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/homelab_finder.sh)
 2.  Rendez le script exécutable : `chmod +x ~/pve/pve_finder.sh`
 3.  Exécutez : `~/pve/pve_finder.sh`
 

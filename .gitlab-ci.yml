@@ -1,37 +1,24 @@
-# KpihX Labs - Presentation Documentation CI/CD
-# File: .gitlab-ci.yml
-
+# KpihX Labs — K-Homelab Presentation CI
+# Build + audit the static GitHub Pages site; no force-push to GitHub.
 stages:
-  - deploy_pages
+  - verify
 
-github_pages:
-  stage: deploy_pages
-  tags:
-    - pve
+pages_check:
+  stage: verify
+  image: node:24
   variables:
-    GITHUB_ORG: "kpihx-labs"
-    REPO_NAME: "presentation"
-  only:
-    - main
+    npm_config_cache: "$CI_PROJECT_DIR/.npm-cache"
+  cache:
+    paths:
+      - .npm-cache/
+      - site/node_modules/
   script:
-    - "echo '🚀 Preparing GitHub Pages deployment...'"
-    
-    # Configure Git
-    - "git config --global user.email 'ci@kpihx-labs.com'"
-    - "git config --global user.name 'GitLab CI'"
-    
-    # 1. Prepare branches
-    - "CURRENT_SHA=$CI_COMMIT_SHA"
-    - "git branch -D gh-pages || true"
-    - "git checkout -b gh-pages"
-    
-    # 2. Sync to GitHub
-    - "echo '🔄 Pushing to GitHub...'"
-    - "git remote remove github || true"
-    - "git remote add github https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_ORG}/${REPO_NAME}.git"
-    
-    # Push main source and gh-pages site
-    - "git push github $CURRENT_SHA:refs/heads/main --force"
-    - "git push github gh-pages:refs/heads/gh-pages --force"
-    
-    - "echo '✅ Sync complete.'"
+    - npm --prefix site ci
+    - npm --prefix site run build
+    - bash scripts/check_links.sh
+    - bash scripts/check_templates.sh
+    - bash scripts/check_tutos.sh
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week

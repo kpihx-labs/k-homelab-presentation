@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏗️ État de l&#39;Art : L&#39;Architecture Résiliente — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="index.html"><img src="assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="index.html">🏠 Accueil</a>
+<a class="nav-link" href="GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="index.html">Accueil</a><span class="crumb-sep">/</span><span>ÉTat De L’Art</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="-️-état-de-lart--larchitecture-résiliente" class="anchor-alias"></span><span id="🏗️-état-de-lart--larchitecture-résiliente" class="anchor-alias"></span><h1 id="️-état-de-lart--larchitecture-résiliente">🏗️ État de l'Art : L'Architecture Résiliente<a href="#️-état-de-lart--larchitecture-résiliente" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<span id="-️-le-défi-de-lenvironnement-hostile-le-réseau-de-lx" class="anchor-alias"></span><span id="🛡️-le-défi-de-lenvironnement-hostile-le-réseau-de-lx" class="anchor-alias"></span><h2 id="️-le-défi-de-lenvironnement-hostile-le-réseau-de-lx">🛡️ Le Défi de l'Environnement Hostile (Le Réseau de l'X)<a href="#️-le-défi-de-lenvironnement-hostile-le-réseau-de-lx" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Le serveur (un vieux PC avec l'écran presque mort) tourne sur Proxmox, mais il vit sur <strong>eduroam</strong>, un réseau universitaire (l'X) imprévisible. L’IP change sans prévenir, les restrictions réseau sont nombreuses (proxy obligatoire, auth 802.1X, ports entrants bloqués), et la moindre variation du DHCP pouvait casser l’accès. (Voir <a href="tutos_live/1-deploiement-proxmox-8021x.html">Tuto 1 : Déploiement Proxmox sur Réseau Sécurisé (802.1X Filaire)</a>)</p>
+<p><strong>La Réponse Technique (Confirmée en Prod) :</strong></p>
+<ul>
+<li><strong>Hardware de Survie :</strong> Adaptateur USB-C Ethernet (MAC whitelistée) et SSD de 1 To pour les performances E/S.</li>
+<li><strong>Topologie Réelle :</strong> IP Publique Ecole <code>&#x3C;IP_PVE_LAN></code> avec un masque large en <code>/22</code> (segment réseau institutionnel vaste).</li>
+<li><strong>Sécurisation Initiale :</strong>
+<ul>
+<li>Sécurisation de l'accès SSH : port <code>2222</code> pour réduire le bruit des bots.</li>
+<li>Authentification par clé SSH uniquement. (Voir <a href="tutos_live/security/3-bouclier-inactivite-ssh.html">Sécurité 3 : Le Bouclier d'Inactivité (Auto-Logout &#x26; SSH)</a>)</li>
+<li>Désactivation du login <code>root</code> direct.</li>
+<li>Création de l’utilisateur <code>kpihx</code> avec droits <code>sudo</code>.</li>
+<li>Ajout des clés publiques de tous les appareils dans les <code>authorized_keys</code>.</li>
+</ul>
+</li>
+<li><strong>Le "Hack" de la Confiance :</strong> Ajustement du <code>SECLEVEL=0</code> d'OpenSSL dans Debian 12 pour forcer la compatibilité avec les chiffrements anciens du Radius de l'X (EAP-TTLS / PAP).</li>
+<li><strong>Le Routeur Fantôme :</strong> Proxmox ne se contente pas d'héberger, il route via <code>vmbr1</code> (NAT) avec Masquerading via <code>iptables</code> pour donner l'accès au LXC <code>10.10.10.10</code> sans exposer sa MAC.</li>
+</ul>
+<span id="ingénierie-de-la-connexion-sshconfig" class="anchor-alias"></span><span id="🧱-ingénierie-de-la-connexion-sshconfig" class="anchor-alias"></span><h2 id="-ingénierie-de-la-connexion-sshconfig">🧱 Ingénierie de la Connexion (@.ssh/config)<a href="#-ingénierie-de-la-connexion-sshconfig" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Pour simplifier l’accès à travers cette jungle réseau, un <code>.ssh/config</code> propre a été construit (vérifié via <code>kpihx-labs-ui</code>) :</p>
+<ul>
+<li><strong>Host <code>pve</code> :</strong> Atteint Proxmox directement (<code>pve.local</code>, User <code>kpihx</code>, Port <code>2222</code>).</li>
+<li><strong>Host <code>homelab</code> :</strong> Passe automatiquement par Proxmox via <code>ProxyJump</code> pour atteindre le conteneur interne (<code>10.10.10.10</code>) avec <code>ForwardAgent yes</code>. (Voir <a href="tutos_live/2-mise-en-place-homelab.html">Tuto 2 : Mise sur pied du Docker-Host et Routage Intelligent</a>)</li>
+<li><strong>Sur PC :</strong> Utilisation d'<strong>Avahi</strong> (mDNS) pour résoudre <code>pve.local</code> malgré les changements d’IP.</li>
+<li><strong>Sur Android (Le Hack) :</strong> Impossible d’utiliser mDNS sans être root. Un script <strong>Termux</strong> a donc été écrit. (Voir <a href="tutos_live/annexes/2-termux-ssh-toolkit.html">Annexe 2 : Termux SSH Homelab Toolkit</a>)</li>
+</ul>
+<span id="stabiliser-linstable--le-network-watchdog" class="anchor-alias"></span><span id="🔧-stabiliser-linstable--le-network-watchdog" class="anchor-alias"></span><h2 id="-stabiliser-linstable--le-network-watchdog">🔧 Stabiliser l’instable : Le Network Watchdog<a href="#-stabiliser-linstable--le-network-watchdog" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>La connectivité réseau sautait au moindre mouvement du câble. Parfois seul le LXC tombait, parfois tout Proxmox. Toutes les manipulations manuelles ont été automatisées. (Voir <a href="tutos_live/annexes/1-network-watchdog-v3.html">Annexe 1 : Network Watchdog (Auto-Réparation &#x26; Monitoring)</a>)</p>
+<p>C’est ainsi qu’est né le <strong>network watchdog</strong>.</p>
+<ul>
+<li>Il teste régulièrement la connectivité (ping vers 8.8.8.8).</li>
+<li>Il applique des réparations graduelles selon la gravité de la panne (Cycle interfaces -> DHCP -> WPA Reset -> Networking Restart).</li>
+<li>Il logue tout dans <code>/var/log/network_watchdog.log</code>.</li>
+<li>Il envoie un message Telegram dès qu’il intervient.
+Depuis la version 3, il n'y a plus jamais eu besoin de réparer la connectivité manuellement. Le système s'auto-guérit.</li>
+</ul>
+<span id="hygiène-du-système--sauvegardes-maintenance-docker" class="anchor-alias"></span><span id="💾-hygiène-du-système--sauvegardes-maintenance-docker" class="anchor-alias"></span><h2 id="-hygiène-du-système--sauvegardes-maintenance-docker">💾 Hygiène du système : Sauvegardes, Maintenance, Docker<a href="#-hygiène-du-système--sauvegardes-maintenance-docker" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Une fois la stabilité réseau assurée, une stratégie sérieuse a été mise en place :</p>
+<ol>
+<li><strong>La règle 3‑2‑1 (Sauvegardes) :</strong> (Voir <a href="tutos_live/security/1-sauvegarde-maintenance-321.html">Sécurité 1 : Stratégie de Sauvegarde et Maintenance (3-2-1)</a>)
+<ul>
+<li>Une copie locale sur Proxmox.</li>
+<li>Une copie sur un SSD externe (via exfiltration automatisée sur PC Ubuntu).</li>
+<li>Une copie miroir sur Google Drive via GVFS (ou <code>rclone</code>).</li>
+<li>Exécution automatique tous les jours à <strong>3h du matin</strong>.</li>
+</ul>
+</li>
+<li><strong>Maintenance du Samedi (4h du matin) :</strong>
+<ul>
+<li>Script de maintenance hebdomadaire (<code>weekly_maintenance.sh</code>) lancé juste après les sauvegardes.</li>
+<li>Nettoie intelligemment le système, évite les reboot naïfs (qui sur Linux peuvent empirer les choses), et garde le serveur fluide (<code>apt dist-upgrade</code>, <code>docker system prune -a</code>).</li>
+</ul>
+</li>
+<li><strong>Purge Docker (5h du matin) :</strong>
+<ul>
+<li>Conteneur dédié (ou script) pour le nettoyage des images, volumes orphelins et caches, exécuté vers 5h.</li>
+</ul>
+</li>
+<li><strong>Mises à jour Auto (Watchtower) :</strong> (Voir <a href="tutos_live/security/2-automatisation-watchtower.html">Sécurité 2 : Mises à jour Automatiques avec Watchtower</a>)
+<ul>
+<li>Conteneur configuré (API v1.44) pour scanner le Hub et mettre à jour les applications à <strong>5h du matin</strong>.</li>
+</ul>
+</li>
+</ol>
+<span id="sentinel--donner-des-yeux-au-serveur" class="anchor-alias"></span><span id="📊-sentinel--donner-des-yeux-au-serveur" class="anchor-alias"></span><h2 id="-sentinel--donner-des-yeux-au-serveur">📊 Sentinel : Donner des yeux au serveur<a href="#-sentinel--donner-des-yeux-au-serveur" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Pour surveiller l’état du serveur, <strong>Sentinel</strong> a été développé. C'est une sorte de task manager graphique maison (Streamlit sur le port 8501).</p>
+<ul>
+<li>Il suit l’usage CPU, RAM, disque et la charge système.</li>
+<li>Il envoie des alertes Telegram en cas de surcharge.</li>
+<li>Sentinel est devenu le tableau de bord principal, intégré dans le réseau via Traefik.</li>
+</ul>
+<span id="-️-industrialisation--gitlab-cicd--github" class="anchor-alias"></span><span id="🛠️-industrialisation--gitlab-cicd--github" class="anchor-alias"></span><h2 id="️-industrialisation--gitlab-cicd--github">🛠️ Industrialisation : GitLab CI/CD + GitHub<a href="#️-industrialisation--gitlab-cicd--github" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Avant même de s'attaquer à Tailscale ou Cloudflare, il fallait industrialiser les déploiements. Coder directement sur le serveur via VSCode SSH surchargeait inutilement la machine. (Voir <a href="tutos_live/3-industrialisation-devops.html">Tuto 3 : Industrialisation, Sécurité et DevOps</a>)</p>
+<ul>
+<li><strong>Organisation :</strong> Création d'une organisation GitHub publique et d'un groupe GitLab privé.</li>
+<li><strong>Sécurité :</strong> Configuration de clés SSH distinctes et génération d'un token GitLab.</li>
+<li><strong>Runner Local :</strong> Installation d'un <strong>GitLab Runner</strong> directement sur le <code>homelab</code>.</li>
+<li><strong>Structure des Projets :</strong> Définition de variables secrètes globales, structuration avec des templates Docker, <code>docker-compose.yml</code>, <code>.gitignore</code>, <code>.dockerignore</code>, et parfois un <code>Makefile</code>.</li>
+<li><strong>Pipelines (Jobs) :</strong> Chaque pipeline GitLab comporte au moins deux jobs :
+<ol>
+<li>Un pour déployer sur le pve (injection du <code>.env</code>, <code>docker compose up -d --build</code>).</li>
+<li>Un autre pour synchroniser automatiquement le dépôt privé vers GitHub pour le portfolio.</li>
+</ol>
+</li>
+</ul>
+<span id="labstraction-dns-et-le-réseau-overlay-tailscale--adguard" class="anchor-alias"></span><span id="🌐-labstraction-dns-et-le-réseau-overlay-tailscale--adguard" class="anchor-alias"></span><h2 id="-labstraction-dns-et-le-réseau-overlay-tailscale--adguard">🌐 L'Abstraction DNS et le Réseau Overlay (Tailscale + AdGuard)<a href="#-labstraction-dns-et-le-réseau-overlay-tailscale--adguard" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>La véritable élégance de l'infrastructure réside dans une <strong>abstraction totale du réseau</strong>. (Voir <a href="tutos_live/4-reseau-overlay-tailscale.html">Tuto 4 : Réseau Overlay et DNS Privé (Tailscale &#x26; AdGuard)</a>)</p>
+<p><strong>Le Mécanisme du Split DNS (Version Subnet Routing) :</strong></p>
+<ul>
+<li><strong>Tailscale (VPN Mesh) :</strong> Installé directement sur l'hôte PVE agissant comme <strong>Subnet Router</strong>. Dans la console Tailscale, un <strong>Split DNS</strong> est configuré pour rediriger le domaine <code>kpihx-labs.com</code> vers notre DNS interne (<code>10.10.10.10</code>).</li>
+<li><strong>AdGuard Home (L'Annuaire Local) :</strong> Pour les requêtes <code>.kpihx-labs.com</code> qui reviennent au serveur, c'est le conteneur AdGuard qui prend le relais. (Voir <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/adguard.2.yaml" target="_blank" rel="noopener noreferrer" class="external-link">adguard.2.yaml</a>).</li>
+<li><strong>L'Avantage Ultime :</strong> Le serveur est accessible via un FQDN public (<code>vault.kpihx-labs.com</code>) qui résout sur une IP privée locale grâce au tunnel DNS souverain.</li>
+</ul>
+<span id="certification-stealth-trusted-dns-01-challenge" class="anchor-alias"></span><span id="🔐-certification-stealth-trusted-dns-01-challenge" class="anchor-alias"></span><h2 id="-certification-stealth-trusted-dns-01-challenge">🔐 Certification "Stealth Trusted" (DNS-01 Challenge)<a href="#-certification-stealth-trusted-dns-01-challenge" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>C'est le sommet de la sécurité du lab. Pour obtenir des certificats SSL officiels sans exposer les services sur internet, nous utilisons le <strong>DNS-01 Challenge</strong>. (Voir <a href="tutos_live/6-souverainete-secrets-certification-dns01.html">Tuto 6 : Souveraineté des Secrets et Certification DNS-01 (Vaultwarden)</a>)</p>
+<p><strong>Le Flux de Certification :</strong></p>
+<ol>
+<li><strong>Traefik</strong> communique avec l'<strong>API Cloudflare</strong> pour prouver la propriété du domaine via un record TXT temporaire. (Voir <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/traefik.2.yaml" target="_blank" rel="noopener noreferrer" class="external-link">traefik.2.yaml</a>).</li>
+<li><strong>Let's Encrypt</strong> délivre un certificat Wildcard officiel (<code>*.kpihx-labs.com</code>).</li>
+<li><strong>Résultat :</strong> Les services comme <strong>Vaultwarden</strong> ou <strong>PolyTask</strong> bénéficient d'un cadenas vert reconnu par les applications mobiles, tout en restant <strong>100% invisibles</strong> du web public. (Voir <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/vaultwarden.2.yaml" target="_blank" rel="noopener noreferrer" class="external-link">vaultwarden.2.yaml</a> et <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/polytask.2.yaml" target="_blank" rel="noopener noreferrer" class="external-link">polytask.2.yaml</a>).</li>
+</ol>
+<span id="-️-exposition-publique--cloudflare-tunnel-et-kpihx-labscom" class="anchor-alias"></span><span id="☁️-exposition-publique--cloudflare-tunnel-et-kpihx-labscom" class="anchor-alias"></span><h2 id="️-exposition-publique--cloudflare-tunnel-et-kpihx-labscom">☁️ Exposition publique : Cloudflare Tunnel et Kpihx-labs.com<a href="#️-exposition-publique--cloudflare-tunnel-et-kpihx-labscom" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Pour exposer certains services au public, Tailscale Funnel a d'abord été envisagé, mais jugé trop lourd (un port par service, modifs du docker-compose, URLs non intuitives). (Voir <a href="tutos_live/5-exposition-publique-cloudflare.html">Tuto 5 : Exposition Publique et Zero Trust (Cloudflare)</a>)</p>
+<p><strong>Le Déploiement Cloudflare :</strong></p>
+<ul>
+<li>Achat du domaine <strong><code>kpihx-labs.com</code></strong>.</li>
+<li>Déploiement d'un conteneur <strong>Cloudflare Tunnel</strong> dans le <code>homelab</code> (forçage du protocole <code>http2</code> pour traverser le proxy de l'X).</li>
+<li>Configuration de <strong>Cloudflare Zero Trust</strong> pour gérer les DNS publics et l'accès.</li>
+<li><strong>Rôle des Certificats :</strong> Cloudflare gère les certificats publics, Traefik gère les certificats internes (ou via DNS Challenge), et tout passe proprement par le tunnel.</li>
+</ul>
+<p><strong>Validation Finale (OAuth) :</strong></p>
+<ul>
+<li>Test de l'accès <em>on-host</em> (authentification par email).</li>
+<li>Mise en place de l'<strong>OAuth Google</strong> pour un service de test : <code>whoami.kpihx-labs.com</code>.</li>
+<li><strong>Le Flux :</strong> Google renvoie un token contenant l’email ➔ Cloudflare vérifie l’autorisation ➔ Traefik route vers le conteneur <code>whoami</code>.</li>
+<li>Le même service existe en local (<code>whoami.pve</code>) pour tester la cohérence interne/externe.</li>
+<li>Ce test a validé toute la chaîne : local, proxy de l'X, DNS interne, DNS public, tunnel, certificats, authentification.</li>
+</ul>
+<span id="n8n--le-cerveau-dorchestration-privé" class="anchor-alias"></span><span id="🤖-n8n--le-cerveau-dorchestration-privé" class="anchor-alias"></span><h2 id="-n8n--le-cerveau-dorchestration-privé">🤖 n8n : Le Cerveau d'Orchestration Privé<a href="#-n8n--le-cerveau-dorchestration-privé" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Le lab possède désormais une instance <strong><code>n8n</code> de production</strong> qui sert de colonne vertébrale à un futur Personal OS. La philosophie retenue est volontairement dissociée :</p>
+<pre><code class="hljs language-text">n8n.kpihx-labs.com
+-> cockpit privé principal
+
+n8n.pve
+-> fallback privé
+</code></pre>
+<p>(Voir <a href="tutos_live/n8n/1-deploiement-n8n-prive.html">Tuto n8n 1 : Déploiement du Cerveau n8n Privé sur le Homelab</a>).</p>
+<span id="inventaire-des-services-février-2026" class="anchor-alias"></span><span id="🎯-inventaire-des-services-février-2026" class="anchor-alias"></span><h2 id="-inventaire-des-services-février-2026">🎯 Inventaire des Services (Février 2026)<a href="#-inventaire-des-services-février-2026" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>L'infrastructure héberge actuellement <strong>14 services actifs</strong>, répartis en deux piliers d'exposition :</p>
+<span id="pilier-public-exposés-via-cloudflare-tunnel" class="anchor-alias"></span><span id="🌍-pilier-public-exposés-via-cloudflare-tunnel" class="anchor-alias"></span><h3 id="-pilier-public-exposés-via-cloudflare-tunnel">🌍 Pilier Public (Exposés via Cloudflare Tunnel)<a href="#-pilier-public-exposés-via-cloudflare-tunnel" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Accessibles via <code>https://service.kpihx-labs.com</code> avec protection <strong>Google OAuth</strong> :</p>
+<ul>
+<li><strong>sentinel</strong> : Monitoring CPU/RAM/Disque en temps réel.</li>
+<li><strong>kpihx-portal</strong> : Page d'accueil centralisée du lab.</li>
+</ul>
+<span id="pilier-privé-accessibles-via-tailscale-uniquement" class="anchor-alias"></span><span id="🔐-pilier-privé-accessibles-via-tailscale-uniquement" class="anchor-alias"></span><h3 id="-pilier-privé-accessibles-via-tailscale-uniquement">🔐 Pilier Privé (Accessibles via Tailscale uniquement)<a href="#-pilier-privé-accessibles-via-tailscale-uniquement" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Accessibles via <code>https://service.kpihx-labs.com</code> (Souverain) ou <code>.pve</code> (Local) :</p>
+<ul>
+<li>
+<p><strong>vaultwarden</strong> : Coffre-fort de mots de passe (Certifié SSL Let's Encrypt Production).</p>
+</li>
+<li>
+<p><strong>polytask</strong> : Gestionnaire de tâches IA.</p>
+</li>
+<li>
+<p><strong>whoami</strong> : Service de test de headers et routage.</p>
+</li>
+<li>
+<p><strong>adguard</strong> : Serveur DNS récursif et filtrage (Cœur de l'abstraction).</p>
+</li>
+<li>
+<p><strong>portainer</strong> : Orchestration et gestion des stacks Docker.</p>
+</li>
+<li>
+<p><strong>traefik</strong> : Routeur Edge et automate ACME (DNS-01).</p>
+</li>
+<li>
+<p><strong>wa-bot</strong> : Bot d'intégration WhatsApp pour les notifications système.</p>
+</li>
+<li>
+<p><strong>postgres</strong> &#x26; <strong>adminer</strong> : Base de données relationnelle et interface de gestion.</p>
+</li>
+<li>
+<p><strong>watchtower</strong> : Automatisation des mises à jour d'images Docker.</p>
+</li>
+</ul>
+<span id="architecture-actuelle" class="anchor-alias"></span><span id="🎯-architecture-actuelle" class="anchor-alias"></span><h2 id="-architecture-actuelle">🎯 Architecture Actuelle<a href="#-architecture-actuelle" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>L'infrastructure est aujourd'hui :</p>
+<ul>
+<li><strong>auto‑réparatrice</strong> (Watchdog)</li>
+<li><strong>sécurisée</strong> (Zero Trust, SSH Keys, OAuth)</li>
+<li><strong>automatisée</strong> (Cron, Watchtower, CI/CD)</li>
+<li><strong>observable</strong> (Sentinel, Logs)</li>
+<li><strong>accessible en privé</strong> via Tailscale</li>
+<li><strong>exposée proprement en public</strong> via Cloudflare</li>
+<li>et entièrement déployée via usine logicielle.</li>
+</ul>
+<p>Une architecture cohérente, modulaire, élégante, et surtout vivante.</p></article><nav class="pager"><a class="pager-card prev" href="VISION.html"><span class="pager-label">← Précédent</span><span class="pager-title">🔭 Vision : l&#39;ADN</span></a><a class="pager-card next" href="EVOLUTION.html"><span class="pager-label">Suivant →</span><span class="pager-title">🕒 Évolution</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#️-le-défi-de-lenvironnement-hostile-le-réseau-de-lx">🛡️ Le Défi de l&#39;Environnement Hostile (Le Réseau de l&#39;X)</a></li><li class="toc-depth-2"><a href="#-ingénierie-de-la-connexion-sshconfig">🧱 Ingénierie de la Connexion (@.ssh/config)</a></li><li class="toc-depth-2"><a href="#-stabiliser-linstable--le-network-watchdog">🔧 Stabiliser l’instable : Le Network Watchdog</a></li><li class="toc-depth-2"><a href="#-hygiène-du-système--sauvegardes-maintenance-docker">💾 Hygiène du système : Sauvegardes, Maintenance, Docker</a></li><li class="toc-depth-2"><a href="#-sentinel--donner-des-yeux-au-serveur">📊 Sentinel : Donner des yeux au serveur</a></li><li class="toc-depth-2"><a href="#️-industrialisation--gitlab-cicd--github">🛠️ Industrialisation : GitLab CI/CD + GitHub</a></li><li class="toc-depth-2"><a href="#-labstraction-dns-et-le-réseau-overlay-tailscale--adguard">🌐 L&#39;Abstraction DNS et le Réseau Overlay (Tailscale + AdGuard)</a></li><li class="toc-depth-2"><a href="#-certification-stealth-trusted-dns-01-challenge">🔐 Certification &quot;Stealth Trusted&quot; (DNS-01 Challenge)</a></li><li class="toc-depth-2"><a href="#️-exposition-publique--cloudflare-tunnel-et-kpihx-labscom">☁️ Exposition publique : Cloudflare Tunnel et Kpihx-labs.com</a></li><li class="toc-depth-2"><a href="#-n8n--le-cerveau-dorchestration-privé">🤖 n8n : Le Cerveau d&#39;Orchestration Privé</a></li><li class="toc-depth-2"><a href="#-inventaire-des-services-février-2026">🎯 Inventaire des Services (Février 2026)</a></li><li class="toc-depth-3"><a href="#-pilier-public-exposés-via-cloudflare-tunnel">🌍 Pilier Public (Exposés via Cloudflare Tunnel)</a></li><li class="toc-depth-3"><a href="#-pilier-privé-accessibles-via-tailscale-uniquement">🔐 Pilier Privé (Accessibles via Tailscale uniquement)</a></li><li class="toc-depth-2"><a href="#-architecture-actuelle">🎯 Architecture Actuelle</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="assets/site.js"></script>
+</body>
+</html>

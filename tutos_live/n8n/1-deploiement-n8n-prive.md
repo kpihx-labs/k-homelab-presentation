@@ -60,7 +60,7 @@ Ne jamais partager le schéma ou l'utilisateur SQL avec une autre application.
 `n8n` chiffre une partie de ses secrets avec une clé propre. Il fallait donc poser un vrai `.env`.
 
 **Template à utiliser :**
-[n8n.env.example](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/n8n.env.example)
+[n8n.env.example](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/n8n.env.example)
 
 **Point critique :**
 `N8N_ENCRYPTION_KEY` doit être générée une fois, sauvegardée proprement, et **ne doit jamais changer** sans plan de migration.
@@ -77,7 +77,7 @@ Le stack `n8n` doit être très petit :
     *   `n8n.pve`
 
 **Template à utiliser :**
-[n8n.docker-compose.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/n8n.docker-compose.yaml)
+[n8n.docker-compose.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/n8n.docker-compose.yaml)
 
 **Idée générale :**
 

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🛠️ Annexe 1 : Network Watchdog (Auto-Réparation &amp; Monitoring) — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="../../assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="../../index.html"><img src="../../assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../../index.html">🏠 Accueil</a>
+<a class="nav-link" href="../../GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="../../GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="../../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../../VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="../../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="../../EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="../../PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="../../IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="../../CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="../../tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="../../tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="../../tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="../../tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="../../tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="../../tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="../../tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="../../tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="../../tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="../../tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="../../index.html">Accueil</a><span class="crumb-sep">/</span><span>Gen 1 · Tutos Live</span><span class="crumb-sep">/</span><span>Annexes</span><span class="crumb-sep">/</span><span>1 Network Watchdog V3</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="../../GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="../../GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="../../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="-️-annexe-1--network-watchdog-auto-réparation--monitoring" class="anchor-alias"></span><span id="🛠️-annexe-1--network-watchdog-auto-réparation--monitoring" class="anchor-alias"></span><h1 id="️-annexe-1--network-watchdog-auto-réparation--monitoring">🛠️ Annexe 1 : Network Watchdog (Auto-Réparation &#x26; Monitoring)<a href="#️-annexe-1--network-watchdog-auto-réparation--monitoring" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<p><strong>Contexte :</strong> Serveur Proxmox "Headless" sur réseau complexe (Authentification 802.1X, DHCP dynamique, adaptateur USB-Ethernet).</p>
+<hr>
+<span id="-1-problématique-et-objectifs" class="anchor-alias"></span><h2 id="1-problématique-et-objectifs">1. Problématique et Objectifs<a href="#1-problématique-et-objectifs" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Dans un environnement réseau sécurisé (type École Polytechnique) utilisant un adaptateur USB-Ethernet, trois problèmes critiques surviennent fréquemment :</p>
+<ol>
+<li><strong>Race Condition au démarrage :</strong> Le serveur sollicite un bail DHCP avant la fin de l'authentification WPA (802.1X), entraînant une IP de quarantaine (<code>192.168.x.x</code>) au lieu de l'IP publique.</li>
+<li><strong>Instabilité USB :</strong> Déconnexions intermittentes de l'adaptateur nécessitant une réinitialisation de l'interface.</li>
+<li><strong>Isolation du Conteneur :</strong> Perte de connectivité du pont NAT (<code>vmbr1</code>) empêchant le conteneur Docker d'accéder à Internet, même si l'hôte est en ligne.</li>
+</ol>
+<p><strong>La solution :</strong> Un script "Watchdog" automatisé qui vérifie l'état du réseau toutes les <strong>4 minutes</strong> et applique des mesures correctives graduelles.</p>
+<blockquote>
+<p><strong>Architecture Phoenix v3.1 :</strong> Le script est déployé dans <code>/root/proxmox/network/</code> — plus de fichiers éparpillés dans <code>/root/</code> directement.</p>
+</blockquote>
+<hr>
+<span id="-2-implémentation-du-script" class="anchor-alias"></span><h2 id="2-implémentation-du-script">2. Implémentation du Script<a href="#2-implémentation-du-script" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="la-solution" class="anchor-alias"></span><span id="✅-la-solution" class="anchor-alias"></span><h3 id="-la-solution">✅ La Solution<a href="#-la-solution" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ul>
+<li><strong>Local :</strong> <a href="https://gitlab.com/kpihx-labs/scripts/-/blob/main/proxmox/network/network_watchdog.sh" target="_blank" rel="noopener noreferrer" class="external-link"><code>sh/proxmox/network/network_watchdog.sh</code></a></li>
+<li><strong>Déployé à :</strong> <code>/root/proxmox/network/network_watchdog.sh</code> sur <code>kpihx-labs</code></li>
+<li><strong>Log :</strong> <code>/var/log/network_watchdog.log</code></li>
+<li><strong>Log cron stderr :</strong> <code>/var/log/cron_watchdog_debug.log</code></li>
+</ul>
+<p><strong>Déploiement :</strong></p>
+<pre><code class="hljs language-bash">rsync -avzL sh/proxmox/ kpihx@kpihx-labs:/tmp/proxmox/
+ssh -t kpihx-labs <span class="hljs-string">"sudo mv /tmp/proxmox /root/proxmox &#x26;&#x26; sudo chmod +x /root/proxmox/network/*.sh"</span>
+</code></pre>
+<span id="le-protocole-de-réparation-logique" class="anchor-alias"></span><span id="🔍-le-protocole-de-réparation-logique" class="anchor-alias"></span><h3 id="-le-protocole-de-réparation-logique">🔍 LE PROTOCOLE DE RÉPARATION (LOGIQUE)<a href="#-le-protocole-de-réparation-logique" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>Le script est un véritable "cerveau" capable de s'adapter à votre environnement. Il détecte automatiquement si vous êtes en <strong>WI-FI</strong> (via <code>wlo1</code>) ou en <strong>FILAIRE</strong> (via <code>nic1/vmbr0</code>) en analysant votre fichier <code>/etc/network/interfaces</code>.</p>
+<p>Il suit ensuite une escalade de la force :</p>
+<ol>
+<li><strong>Action 0 :</strong> Simple réveil des interfaces (<code>down/up</code>).</li>
+<li><strong>Action 1 :</strong> Relance du couple <strong>WPA Supplicant + DHCP</strong>.</li>
+<li><strong>Action 2 :</strong> Redémarrage complet du service <code>networking</code> de l'hôte (le bouton "nucléaire").</li>
+<li><strong>Vérification Conteneur :</strong> Si l'hôte a internet mais que le Docker-Host (<code>10.10.10.10</code>) ne répond pas, le script réveille le pont <code>vmbr1</code> et force un reboot du conteneur via <code>pct stop/start</code>.</li>
+</ol>
+<hr>
+<span id="-3-automatisation-avec-cron" class="anchor-alias"></span><h2 id="3-automatisation-avec-cron">3. Automatisation avec Cron<a href="#3-automatisation-avec-cron" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Pour que la surveillance soit constante, le script est programmé via cron pour s'exécuter <strong>toutes les 4 minutes</strong>.</p>
+<ol>
+<li>Ouvrez le crontab de <strong>root</strong> sur <code>kpihx-labs</code> :
+<pre><code class="hljs language-bash">ssh -t kpihx-labs <span class="hljs-string">"sudo crontab -e"</span>
+</code></pre>
+</li>
+<li>Ajoutez :
+<pre><code class="hljs language-cron">*/4 * * * * /root/proxmox/network/network_watchdog.sh >> /var/log/cron_watchdog_debug.log 2>&#x26;1
+</code></pre>
+</li>
+</ol>
+<hr>
+<span id="-4-surveillance-et-diagnostics" class="anchor-alias"></span><h2 id="4-surveillance-et-diagnostics">4. Surveillance et Diagnostics<a href="#4-surveillance-et-diagnostics" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ul>
+<li><strong>Vérifier l'activité du script :</strong>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> journalctl -u cron -n 20 --no-pager | grep watchdog
+</code></pre>
+</li>
+<li><strong>Consulter les logs métier (pannes et réparations) :</strong>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">tail</span> -f /var/log/network_watchdog.log
+</code></pre>
+</li>
+<li><strong>Vérifier la persistance de l'IP :</strong>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">cat</span> /var/lib/pve_watchdog/last_ip
+</code></pre>
+</li>
+</ul>
+<hr>
+<span id="5-crash-test-validation" class="anchor-alias"></span><span id="🚨-5-crash-test-validation" class="anchor-alias"></span><h2 id="-5-crash-test-validation">🚨 5. Crash Test (Validation)<a href="#-5-crash-test-validation" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Il est recommandé de tester le watchdog pour valider son bon fonctionnement :</p>
+<ol>
+<li><strong>Simuler une panne conteneur :</strong>
+<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span> vmbr1 down
+</code></pre>
+</li>
+<li><strong>Observer la réaction :</strong>
+<ul>
+<li>Suivez les logs : <code>tail -f /var/log/network_watchdog.log</code>.</li>
+<li>Attendez maximum 5 minutes.</li>
+</ul>
+</li>
+<li><strong>Résultat attendu :</strong>
+<ul>
+<li>Le script détecte la coupure.</li>
+<li>Une notification Telegram est envoyée.</li>
+<li>L'interface <code>vmbr1</code> repasse en <code>UP</code> et le conteneur est redémarré.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Verdict :</strong> Depuis la V3 de ce watchdog, le serveur a une disponibilité de 99.9% même sur un réseau instable. Il vous préviendra même sur Telegram si votre IP publique change ! 🛡️🛰️</p></article><nav class="pager"><a class="pager-card prev" href="../../tutos_live/security/3-bouclier-inactivite-ssh.html"><span class="pager-label">← Précédent</span><span class="pager-title">3. Bouclier d&#39;Inactivité SSH</span></a><a class="pager-card next" href="../../tutos_live/annexes/2-termux-ssh-toolkit.html"><span class="pager-label">Suivant →</span><span class="pager-title">2. Termux SSH Homelab Toolkit</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#1-problématique-et-objectifs">1. Problématique et Objectifs</a></li><li class="toc-depth-2"><a href="#2-implémentation-du-script">2. Implémentation du Script</a></li><li class="toc-depth-3"><a href="#-la-solution">✅ La Solution</a></li><li class="toc-depth-3"><a href="#-le-protocole-de-réparation-logique">🔍 LE PROTOCOLE DE RÉPARATION (LOGIQUE)</a></li><li class="toc-depth-2"><a href="#3-automatisation-avec-cron">3. Automatisation avec Cron</a></li><li class="toc-depth-2"><a href="#4-surveillance-et-diagnostics">4. Surveillance et Diagnostics</a></li><li class="toc-depth-2"><a href="#-5-crash-test-validation">🚨 5. Crash Test (Validation)</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="../../assets/site.js"></script>
+</body>
+</html>

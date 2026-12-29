@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVOLUTION — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="index.html"><img src="assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="index.html">🏠 Accueil</a>
+<a class="nav-link" href="GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="index.html">Accueil</a><span class="crumb-sep">/</span><span>ÉVolution</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="-2026--gen-2--la-révolution-souveraine" class="anchor-alias"></span><h2 id="2026--gen-2--la-révolution-souveraine">[2026] : Gen 2 — La Révolution Souveraine<a href="#2026--gen-2--la-révolution-souveraine" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ul>
+<li><strong>Sovereign Agent Kernel :</strong> <code>.agents/</code> devient un vrai dépôt noyau (<code>kpihx-labs/agents</code>), pivoté par <code>~/.agents</code>, avec skills, règles, hooks et <code>AGENTS.md</code> symlinkés sur chaque infra ; <strong>OpenCode V2</strong> et la suite <code>opencode-*</code> (hooks, collab, tmux, task, worker, web-lens/voice/stream) font du savoir une infrastructure exécutable. (Voir <a href="GEN2.html">GEN2.md</a>).</li>
+<li><strong>Meta-placement P2P <code>Fluid</code> :</strong> le monolithe « un seul Docker-Host » de la Gen 1 est remplacé par <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer" class="external-link">kpihx-labs/fluid</a> — cluster 2 nœuds (<code>kpihx-pve-debian</code> ↔ <code>kpihx-ubuntu</code>), <code>fluid place / where / status</code>, leases, snapshots, backups chiffrés, <code>fluid-board</code>, AI Gateway v2.5 et stack <code>find</code>.</li>
+<li><strong>Sovereign Proxies &#x26; Tools :</strong> consolidation de <a href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer" class="external-link"><code>kpihx-bw</code></a> (CLI <code>k-bw</code> + MCP), <a href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer" class="external-link"><code>kk</code></a>, <a href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer" class="external-link"><code>vm-lab</code></a> et des proxies souverains (<code>browser</code>, <code>desk</code>, <code>link</code>, <code>mail</code>, <code>proxy-gateway</code>, <code>tg</code>, <code>tick</code>, <code>ts</code>, <code>whats</code>).</li>
+<li><strong>Refonte documentaire &#x26; rename :</strong> <code>kpihx-labs/presentation</code> ➔ <code>kpihx-labs/k-homelab-presentation</code> ; construction d'un site statique haute fidélité (Vite + remark/rehype, navigation latérale, recherche plein texte, thème sombre/clair, Mermaid) sur GitHub Pages ; récit réorganisé en <strong>Gen 1 / Gen 2 / Horizon</strong> avec conservation intégrale des 15 tutos live. (Voir <a href="index.html">README.md</a>, <a href="GEN1.html">GEN1.md</a>, <a href="HORIZON.html">HORIZON.md</a>).</li>
+</ul>
+<span id="-avril-2026--stabilisation-phoenix-v31" class="anchor-alias"></span><h2 id="avril-2026--stabilisation-phoenix-v31">[Avril 2026] : Stabilisation "Phoenix v3.1"<a href="#avril-2026--stabilisation-phoenix-v31" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ul>
+<li><strong>Modularisation Complète de l'Infrastructure :</strong> Migration vers une architecture en deux nœuds indépendants (<code>proxmox/</code> et <code>docker_host/</code>). Tous les scripts utilisent désormais des chemins relatifs et <code>$HOME</code>.</li>
+<li><strong>Dispatcher <code>hsh</code> :</strong> Création de l'outil de pilotage centralisé pour les sauvegardes, la maintenance et l'audit de santé global.</li>
+<li><strong>Sauvegardes Déterministes (Vault) :</strong> Implémentation de la dérivation de clé GPG à la volée via le Master Password Bitwarden (Zero-Persistence).</li>
+<li><strong>Restauration Cloud Opérationnelle :</strong> Mise en service de <code>restore_docker_host.sh</code> et <code>restore_vault.sh</code> pour une reprise d'activité (PRA) en une commande.</li>
+<li><strong>Standard de Documentation Agent :</strong> Adoption du mandat "Dual Link" (Local/GitLab) pour toutes les références de scripts dans les tutoriels.</li>
+<li><strong>Déploiement de <code>n8n</code> en Cerveau Privé :</strong> Mise en ligne de <code>n8n</code> avec un double accès privé (<code>n8n.kpihx-labs.com</code> en principal, <code>n8n.pve</code> en fallback) et réutilisation du PostgreSQL existant via une base dédiée. Documentation dans <a href="tutos_live/n8n/1-deploiement-n8n-prive.html">1-deploiement-n8n-prive.md</a>.</li>
+<li><strong>Évolution de la Procédure Cloudflare :</strong> La documentation a été mise à jour pour refléter la nouvelle UI <strong>Published application routes</strong> à la place de l'ancien wording <strong>Public Hostname</strong>.</li>
+</ul>
+<span id="-février-2026--lère-de-lauto-validation-et-de-lexpérience-web" class="anchor-alias"></span><h2 id="février-2026--lère-de-lauto-validation-et-de-lexpérience-web">[Février 2026] : L'Ère de l'Auto-Validation et de l'Expérience Web<a href="#février-2026--lère-de-lauto-validation-et-de-lexpérience-web" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ul>
+<li><strong>Masterclass HTTPS Souverain :</strong> Généralisation du certificat Wildcard Let's Encrypt sur l'ensemble des services privés (<code>dns</code>, <code>task</code>, <code>db</code>). (Voir la Masterclass dans le <a href="tutos_live/6-souverainete-secrets-certification-dns01.html">Tuto 6</a>).</li>
+<li><strong>Immutabilité des Templates (V2) :</strong> Création et déploiement des templates <strong>V2</strong> (<a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/traefik.2.yaml" target="_blank" rel="noopener noreferrer" class="external-link">traefik.2.yaml</a>, <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/vaultwarden.2.yaml" target="_blank" rel="noopener noreferrer" class="external-link">vaultwarden.2.yaml</a>, <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/polytask.2.yaml" target="_blank" rel="noopener noreferrer" class="external-link">polytask.2.yaml</a>, <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/adguard.2.yaml" target="_blank" rel="noopener noreferrer" class="external-link">adguard.2.yaml</a>).</li>
+<li><strong>Certification DNS-01 &#x26; "Stealth Trusted" :</strong> Succès du challenge DNS-01 via l'API Cloudflare. Obtention d'un certificat Wildcard officiel pour <code>*.kpihx-labs.com</code> sans exposition publique.</li>
+<li><strong>Coffre-fort Souverain :</strong> Déploiement de <strong>Vaultwarden</strong> avec SSL reconnu par les applications mobiles Bitwarden.</li>
+<li><strong>Pivot Architectural (Réseau) :</strong> Post-mortem sur le conflit DNS circulaire causé par la conteneurisation de Tailscale. Transition vers le <strong>Subnet Routing</strong> exclusif sur l'hôte PVE pour une robustesse absolue. (Voir le Post-Mortem dans le <a href="tutos_live/4-reseau-overlay-tailscale.html">Tuto 4</a>).</li>
+<li><strong>Standardisation du Versioning :</strong> Adoption de la règle d'immutabilité des templates (<code>xxxx.yaml</code> ➔ <code>xxxx.2.yaml</code>) pour préserver l'historique narratif.</li>
+<li><strong>Usine de Validation :</strong> Mise en place de scripts de tests full-verbose (<a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_links.sh" target="_blank" rel="noopener noreferrer" class="external-link">check_links.sh</a>, <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_templates.sh" target="_blank" rel="noopener noreferrer" class="external-link">check_templates.sh</a>, <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_tutos.sh" target="_blank" rel="noopener noreferrer" class="external-link">check_tutos.sh</a>) pour garantir l'intégrité du maillage technique.</li>
+<li><strong>Intelligence Documentaire :</strong> Intégration d'un moteur de recherche full-text et d'un thème sombre dynamique.</li>
+<li><strong>Consolidation du Mandat Agent :</strong> Inscription de la philosophie de reproductibilité par scripts et de proactivité dans <a href="GEN2.html">GEN2 : La Révolution Souveraine</a>.</li>
+</ul>
+<span id="-décembre-2025--transparence-et-accès-public" class="anchor-alias"></span><h2 id="décembre-2025--transparence-et-accès-public">[Décembre 2025] : Transparence et Accès Public<a href="#décembre-2025--transparence-et-accès-public" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ul>
+<li>Achat du domaine <code>kpihx-labs.com</code>.</li>
+<li>Déploiement du <strong>Cloudflare Tunnel (HTTP2)</strong>. (Voir <a href="tutos_live/5-exposition-publique-cloudflare.html">Tuto 5 : Exposition Publique et Zero Trust (Cloudflare)</a>)</li>
+<li>Intégration de <strong>Google OAuth</strong> pour la validation d'identité. (Voir <a href="tutos_live/5-exposition-publique-cloudflare.html">Tuto 5</a>)</li>
+<li>Déploiement de <strong>PolyTask Pro</strong> (Voir <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/polytask.yaml" target="_blank" rel="noopener noreferrer" class="external-link">Template PolyTask</a>) et <strong>WA-Bot</strong> (Voir <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/wa_bot.yaml" target="_blank" rel="noopener noreferrer" class="external-link">Template WA-Bot</a>).</li>
+<li>Initialisation de <strong>Vaultwarden</strong> pour la souveraineté des secrets. (Voir <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/vaultwarden.yaml" target="_blank" rel="noopener noreferrer" class="external-link">Template Vaultwarden</a>)</li>
+<li>Structuration de la "Boîte Noire" documentaire dans <code>presentation/</code> avec un mandat strict de <strong>100% transparence et exhaustivité</strong>.</li>
+<li>Mise sur pied du conteneur "Usine" (<strong>Docker-Host</strong>) et déploiement de <strong>Traefik</strong>. (Voir <a href="tutos_live/2-mise-en-place-homelab.html">Tuto 2 : Mise sur pied du Docker-Host et Routage Intelligent</a>)</li>
+<li>Rédaction de tutoriels "Live" axés "Problème ➔ Solution" dans le sous-dossier <a href="tutos_live/index.html">tutos_live/</a>.</li>
+<li>Externalisation et standardisation de toutes les configurations (Docker Compose, Scripts, SSH) dans <code>tutos_live/templates/</code> avec documentation approfondie en anglais.</li>
+</ul>
+<span id="-décembre-2025--lusine-logicielle" class="anchor-alias"></span><h2 id="décembre-2025--lusine-logicielle">[Décembre 2025] : L'Usine Logicielle<a href="#décembre-2025--lusine-logicielle" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ul>
+<li>Déploiement du <strong>GitLab Runner</strong> local. (Voir <a href="tutos_live/3-industrialisation-devops.html">Tuto 3 : Industrialisation, Sécurité et DevOps</a>)</li>
+<li>Automatisation des pipelines CI/CD vers Docker Compose. (Voir <a href="tutos_live/3-industrialisation-devops.html">Tuto 3</a>)</li>
+<li>Mise en place de la synchronisation automatique vers l'organisation GitHub. (Voir <a href="tutos_live/3-industrialisation-devops.html">Tuto 3</a>)</li>
+</ul>
+<span id="-décembre-2025--le-réseau-invisible" class="anchor-alias"></span><h2 id="décembre-2025--le-réseau-invisible">[Décembre 2025] : Le Réseau Invisible<a href="#décembre-2025--le-réseau-invisible" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ul>
+<li>Installation de <strong>Tailscale</strong> et <strong>AdGuard Home</strong>. (Voir <a href="tutos_live/4-reseau-overlay-tailscale.html">Tuto 4 : Réseau Overlay et DNS Privé (Tailscale &#x26; AdGuard)</a>)</li>
+<li>Création du Split DNS pour le domaine <code>*.pve</code>. (Voir <a href="tutos_live/4-reseau-overlay-tailscale.html">Tuto 4</a>)</li>
+<li>Script Android/Termux pour le scan d'IP dynamique et mise à jour <code>.ssh/config</code>. (Voir <a href="tutos_live/annexes/2-termux-ssh-toolkit.html">Annexe 2 : Termux SSH Homelab Toolkit</a>)</li>
+</ul>
+<span id="-décembre-2025--stabilisation--hardware" class="anchor-alias"></span><h2 id="décembre-2025--stabilisation--hardware">[Décembre 2025] : Stabilisation &#x26; Hardware<a href="#décembre-2025--stabilisation--hardware" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ul>
+<li>Montage du SSD 1 To.</li>
+<li>Développement du <strong>Network Watchdog V3</strong>. (Voir <a href="tutos_live/annexes/1-network-watchdog-v3.html">Annexe 1 : Network Watchdog (Auto-Réparation &#x26; Monitoring)</a>)</li>
+<li>Configuration du Masquerading (NAT) sur <code>vmbr1</code> for l'isolation des LXC. (Voir <a href="tutos_live/1-deploiement-proxmox-8021x.html">Tuto 1 : Déploiement Proxmox sur Réseau Sécurisé (802.1X Filaire)</a>)</li>
+<li>Mise en place de la règle de sauvegarde 3-2-1 (Local, SSD, Cloud). (Voir <a href="tutos_live/security/1-sauvegarde-maintenance-321.html">Sécurité 1 : Stratégie de Sauvegarde et Maintenance (3-2-1)</a>)</li>
+<li>Automatisation des mises à jour applicatives via Watchtower. (Voir <a href="tutos_live/security/2-automatisation-watchtower.html">Sécurité 2 : Mises à jour Automatiques avec Watchtower</a>)</li>
+</ul>
+<span id="-décembre-2025--fondation--survie" class="anchor-alias"></span><h2 id="décembre-2025--fondation--survie">[Décembre 2025] : Fondation &#x26; Survie<a href="#décembre-2025--fondation--survie" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ul>
+<li>Récupération d'un laptop AMD (écran brisé).</li>
+<li>Installation de <strong>Proxmox VE 8</strong>. (Voir <a href="tutos_live/1-deploiement-proxmox-8021x.html">Tuto 1 : Déploiement Proxmox sur Réseau Sécurisé (802.1X Filaire)</a>)</li>
+<li>Hack de l'auth 802.1X via <code>wpa_supplicant</code> et OpenSSL <code>SECLEVEL=0</code>. (Voir <a href="tutos_live/1-deploiement-proxmox-8021x.html">Tuto 1</a>)</li>
+<li>Première sécurisation SSH (Port 2222, clés uniquement). (Voir <a href="tutos_live/security/3-bouclier-inactivite-ssh.html">Sécurité 3 : Le Bouclier d'Inactivité (Auto-Logout &#x26; SSH Timeout)</a>)</li>
+</ul></article><nav class="pager"><a class="pager-card prev" href="STATE_OF_THE_ART.html"><span class="pager-label">← Précédent</span><span class="pager-title">🏗️ État de l&#39;Art</span></a><a class="pager-card next" href="PORTABILITY.html"><span class="pager-label">Suivant →</span><span class="pager-title">🚜 Portabilité</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#2026--gen-2--la-révolution-souveraine">[2026] : Gen 2 — La Révolution Souveraine</a></li><li class="toc-depth-2"><a href="#avril-2026--stabilisation-phoenix-v31">[Avril 2026] : Stabilisation &quot;Phoenix v3.1&quot;</a></li><li class="toc-depth-2"><a href="#février-2026--lère-de-lauto-validation-et-de-lexpérience-web">[Février 2026] : L&#39;Ère de l&#39;Auto-Validation et de l&#39;Expérience Web</a></li><li class="toc-depth-2"><a href="#décembre-2025--transparence-et-accès-public">[Décembre 2025] : Transparence et Accès Public</a></li><li class="toc-depth-2"><a href="#décembre-2025--lusine-logicielle">[Décembre 2025] : L&#39;Usine Logicielle</a></li><li class="toc-depth-2"><a href="#décembre-2025--le-réseau-invisible">[Décembre 2025] : Le Réseau Invisible</a></li><li class="toc-depth-2"><a href="#décembre-2025--stabilisation--hardware">[Décembre 2025] : Stabilisation &amp; Hardware</a></li><li class="toc-depth-2"><a href="#décembre-2025--fondation--survie">[Décembre 2025] : Fondation &amp; Survie</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="assets/site.js"></script>
+</body>
+</html>

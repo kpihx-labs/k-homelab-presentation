@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🛡️ Sécurité 3 : Le Bouclier d&#39;Inactivité (Auto-Logout &amp; SSH Timeout) — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="../../assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="../../index.html"><img src="../../assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../../index.html">🏠 Accueil</a>
+<a class="nav-link" href="../../GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="../../GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="../../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../../VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="../../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="../../EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="../../PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="../../IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="../../CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="../../tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="../../tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="../../tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="../../tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="../../tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="../../tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="../../tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="../../tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="../../tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="../../tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="../../tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="../../index.html">Accueil</a><span class="crumb-sep">/</span><span>Gen 1 · Tutos Live</span><span class="crumb-sep">/</span><span>SéCurité</span><span class="crumb-sep">/</span><span>3 Bouclier Inactivite Ssh</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="../../GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="../../GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="../../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="-️-sécurité-3--le-bouclier-dinactivité-auto-logout--ssh-timeout" class="anchor-alias"></span><span id="🛡️-sécurité-3--le-bouclier-dinactivité-auto-logout--ssh-timeout" class="anchor-alias"></span><h1 id="️-sécurité-3--le-bouclier-dinactivité-auto-logout--ssh-timeout">🛡️ Sécurité 3 : Le Bouclier d'Inactivité (Auto-Logout &#x26; SSH Timeout)<a href="#️-sécurité-3--le-bouclier-dinactivité-auto-logout--ssh-timeout" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<p><strong>Contexte :</strong> Vous avez fini de travailler sur le vieux PC dans votre chambre ou vous avez fermé votre laptop sans couper la session SSH. Le risque : Toute personne passant devant l'écran a les pleins pouvoirs (root). Une session "fantôme" qui traîne est une faille de sécurité physique et numérique.</p>
+<p><strong>L'Objectif :</strong> Faire en sorte que le serveur "détecte" votre absence et verrouille la porte automatiquement, sans jamais interrompre vos conteneurs Docker ou vos sauvegardes qui tournent en tâche de fond.</p>
+<hr>
+<span id="1-la-variable-magique--tmout" class="anchor-alias"></span><span id="🔒-1-la-variable-magique--tmout" class="anchor-alias"></span><h2 id="-1-la-variable-magique--tmout">🔒 1. La Variable Magique : <code>TMOUT</code><a href="#-1-la-variable-magique--tmout" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>La variable <code>TMOUT</code> est un réglage natif du shell (Bash). Si aucune touche n'est pressée pendant un temps défini, le shell tue la session proprement.</p>
+<p><strong>Action (Sur Proxmox en root) :</strong>
+On va rendre ce réglage global et impossible à contourner. Éditez le profil global du système (<code>/etc/profile</code>) et ajoutez ces lignes tout à la fin :</p>
+<pre><code class="hljs language-bash"><span class="hljs-comment"># --- SÉCURITÉ KPIHX-LABS ---</span>
+<span class="hljs-comment"># Déconnexion auto après 10 minutes d'inactivité (600 secondes)</span>
+TMOUT=600
+<span class="hljs-built_in">readonly</span> TMOUT
+<span class="hljs-built_in">export</span> TMOUT
+</code></pre>
+<p><strong>🤔 Pourquoi <code>readonly</code> ?</strong>
+C'est la touche "Pro". Cela empêche quiconque (même vous) de taper <code>TMOUT=0</code> pour désactiver la sécurité pendant une session. C'est gravé dans le marbre dès la connexion.</p>
+<hr>
+<span id="-️-2-chasser-les-sessions-fantômes-ssh" class="anchor-alias"></span><span id="🛰️-2-chasser-les-sessions-fantômes-ssh" class="anchor-alias"></span><h2 id="️-2-chasser-les-sessions-fantômes-ssh">🛰️ 2. Chasser les Sessions Fantômes (SSH)<a href="#️-2-chasser-les-sessions-fantômes-ssh" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Parfois, votre connexion 4G coupe, mais le serveur croit que vous êtes encore là. Il garde la session ouverte "au cas où". On va lui dire d'être plus agressif.</p>
+<p><strong>Action :</strong>
+Éditez le fichier <code>/etc/ssh/sshd_config</code> et ajustez ces paramètres :</p>
+<pre><code class="hljs language-text"># Envoyer un "Tu es là ?" toutes les 5 minutes
+ClientAliveInterval 300
+
+# Si le client ne répond pas 1 fois, on coupe !
+ClientAliveCountMax 1
+</code></pre>
+<p><strong>🤔 Pourquoi ce réglage ?</strong>
+Cela force le serveur à vérifier la présence réelle du client. Si vous perdez votre réseau, le serveur ferme la session immédiatement au lieu de la laisser flotter dans le vide.</p>
+<p><em>(N'oubliez pas de redémarrer le service : <code>systemctl restart ssh</code>)</em></p>
+<hr>
+<span id="-️-3-le-cas-de-lécran-physique-la-console" class="anchor-alias"></span><span id="🖥️-3-le-cas-de-lécran-physique-la-console" class="anchor-alias"></span><h2 id="️-3-le-cas-de-lécran-physique-la-console">🖥️ 3. Le Cas de l'Écran Physique (La Console)<a href="#️-3-le-cas-de-lécran-physique-la-console" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Grâce au <code>TMOUT</code> configuré à l'étape 1, votre vieux PC dans votre chambre ne restera plus jamais sur un prompt <code>root#</code> toute la nuit. Après 10 minutes de silence, il reviendra automatiquement sur l'écran de login Proxmox.</p>
+<hr>
+<span id="lastuce-de-lexpert--ne-pas-perdre-ses-travaux" class="anchor-alias"></span><span id="💡-lastuce-de-lexpert--ne-pas-perdre-ses-travaux" class="anchor-alias"></span><h2 id="-lastuce-de-lexpert--ne-pas-perdre-ses-travaux">💡 L'Astuce de l'Expert : Ne pas perdre ses travaux<a href="#-lastuce-de-lexpert--ne-pas-perdre-ses-travaux" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p><strong>🤔 Le Problème :</strong>
+<em>"Mais si je lance une compilation de 1 heure, elle va se couper à cause du TMOUT ?"</em>.
+Non, si vous utilisez <strong>Tmux</strong>.</p>
+<span id="-tmux-terminal-multiplexer" class="anchor-alias"></span><h3 id="tmux-terminal-multiplexer">Tmux (Terminal Multiplexer)<a href="#tmux-terminal-multiplexer" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p><strong>1. Le Concept : "Detach &#x26; Attach"</strong>
+Normalement, un terminal est lié à votre session SSH. Si la session coupe, le terminal meurt. Avec <strong>Tmux</strong>, le terminal tourne directement sur le serveur, indépendamment de votre connexion.</p>
+<ol>
+<li>Vous vous connectez en SSH.</li>
+<li>Vous ouvrez une <strong>session tmux</strong>.</li>
+<li>Vous lancez votre tâche.</li>
+<li>Vous pouvez vous <strong>déconnectez</strong> (volontairement ou par accident).</li>
+<li>Le serveur continue de faire tourner la tâche dans sa bulle.</li>
+<li>Vous revenez plus tard, vous vous <strong>réattachez</strong> à la session, et vous retrouvez votre travail exactement où vous l'avez laissé.</li>
+</ol>
+<p><strong>2. Guide de survie Tmux (Les commandes)</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">Action</th>
+<th align="left">Commande</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Créer une session</strong></td>
+<td align="left"><code>tmux new -s maintenance</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Sortir (sans tuer)</strong></td>
+<td align="left"><code>Ctrl + b</code> puis <code>d</code> (pour Detach)</td>
+</tr>
+<tr>
+<td align="left"><strong>Lister les sessions</strong></td>
+<td align="left"><code>tmux ls</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Reprendre une session</strong></td>
+<td align="left"><code>tmux a -t maintenance</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Tuer une session</strong></td>
+<td align="left"><code>exit</code> (à l'intérieur) ou <code>tmux kill-session -t nom</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Pourquoi c'est parfait pour votre Homelab ?</strong></p>
+<ul>
+<li><strong>Le multitasking (Les Panes) :</strong> Vous pouvez diviser votre écran (<code>Ctrl+b</code> puis <code>%</code> ou <code>"</code>). À gauche vous regardez les logs de Traefik en temps réel (<code>tail -f</code>), à droite vous modifiez un fichier de config.</li>
+<li><strong>Résistance au TMOUT :</strong> Même si votre <code>TMOUT</code> vous déconnecte, <strong>votre tmux ne meurt pas</strong>. Le serveur ferme votre session SSH, mais le processus continue. À votre reconnexion, tapez <code>tmux a</code> et vous retrouvez tout.</li>
+<li><strong>Administration via Smartphone (Termux) :</strong> Sur l'écran étroit de votre téléphone, c'est dur d'ouvrir plusieurs fenêtres. Avec Tmux sur le serveur, vous gérez tout dans un seul terminal Termux.</li>
+</ul>
+<hr>
+<span id="-️-résumé-de-la-sécurité" class="anchor-alias"></span><span id="🛡️-résumé-de-la-sécurité" class="anchor-alias"></span><h3 id="️-résumé-de-la-sécurité">🛡️ RÉSUMÉ DE LA SÉCURITÉ<a href="#️-résumé-de-la-sécurité" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th align="left">Risque</th>
+<th align="left">Solution</th>
+<th align="left">Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Oubli physique</strong></td>
+<td align="left"><code>TMOUT</code> dans <code>/etc/profile</code></td>
+<td align="left">Déconnexion auto de l'écran local.</td>
+</tr>
+<tr>
+<td align="left"><strong>Vol de PC/Tel</strong></td>
+<td align="left"><code>TMOUT</code> + Clés SSH</td>
+<td align="left">La session se ferme seule, et le voleur ne peut pas rouvrir.</td>
+</tr>
+<tr>
+<td align="left"><strong>Coupure réseau</strong></td>
+<td align="left"><code>ClientAliveInterval</code></td>
+<td align="left">Pas de sessions "zombies" sur le serveur.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict :</strong> Ton infrastructure est maintenant protégée contre l'oubli humain. La forteresse se verrouille d'elle-même dès que tu tournes le dos. 🚀🛡️</p></article><nav class="pager"><a class="pager-card prev" href="../../tutos_live/security/2-automatisation-watchtower.html"><span class="pager-label">← Précédent</span><span class="pager-title">2. Auto-Update Watchtower</span></a><a class="pager-card next" href="../../tutos_live/annexes/1-network-watchdog-v3.html"><span class="pager-label">Suivant →</span><span class="pager-title">1. Network Watchdog V3</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-1-la-variable-magique--tmout">🔒 1. La Variable Magique : TMOUT</a></li><li class="toc-depth-2"><a href="#️-2-chasser-les-sessions-fantômes-ssh">🛰️ 2. Chasser les Sessions Fantômes (SSH)</a></li><li class="toc-depth-2"><a href="#️-3-le-cas-de-lécran-physique-la-console">🖥️ 3. Le Cas de l&#39;Écran Physique (La Console)</a></li><li class="toc-depth-2"><a href="#-lastuce-de-lexpert--ne-pas-perdre-ses-travaux">💡 L&#39;Astuce de l&#39;Expert : Ne pas perdre ses travaux</a></li><li class="toc-depth-3"><a href="#tmux-terminal-multiplexer">Tmux (Terminal Multiplexer)</a></li><li class="toc-depth-3"><a href="#️-résumé-de-la-sécurité">🛡️ RÉSUMÉ DE LA SÉCURITÉ</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="../../assets/site.js"></script>
+</body>
+</html>

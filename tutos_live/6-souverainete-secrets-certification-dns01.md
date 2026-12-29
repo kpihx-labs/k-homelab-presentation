@@ -36,7 +36,7 @@ Avant de toucher à Docker, Traefik a besoin des "clés de la maison" DNS.
 Nous devons transformer Traefik d'un simple proxy en un **Automate de Certification**.
 
 **✅ L'ajustement du Template :**
-Nous utilisons maintenant le **Template :** [traefik.2.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/traefik.2.yaml).
+Nous utilisons maintenant le **Template :** [traefik.2.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/traefik.2.yaml).
 
 **Les points clés ajoutés :**
 *   **Variable d'env :** `- CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN}`.
@@ -50,7 +50,7 @@ Nous utilisons maintenant le **Template :** [traefik.2.yaml](https://github.com/
 
 Une fois Traefik prêt, on déploie le coffre-fort.
 
-**✅ Le Template :** [vaultwarden.2.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/vaultwarden.2.yaml).
+**✅ Le Template :** [vaultwarden.2.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/vaultwarden.2.yaml).
 
 **La nuance des labels :**
 *   On ne demande plus de certificat spécifique. On dit juste : `traefik.http.routers.vault.tls.certresolver=myresolver`.
@@ -122,9 +122,9 @@ Suite au succès de Vaultwarden, nous avons réalisé une **Masterclass d'archit
 ### 🚀 Services mis à jour en "Double Accès" :
 Pour chaque service, nous avons ajouté un second router Traefik lié au domaine `.kpihx-labs.com` et au résolveur `myresolver`.
 
-1.  **PolyTask Pro (`task.kpihx-labs.com`) :** Gestionnaire de tâches désormais certifié. (Voir [polytask.2.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/polytask.2.yaml)).
-2.  **Base de Données Adminer (`db.kpihx-labs.com`) :** Interface de gestion SQL sécurisée. (Voir [adminer.2.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/adminer.2.yaml)).
-3.  **DNS AdGuard (`dns.kpihx-labs.com`) :** L'interface d'administration DNS est enfin passée au vert. (Voir [adguard.2.yaml](https://github.com/kpihx-labs/presentation/blob/main/tutos_live/templates/adguard.2.yaml)).
+1.  **PolyTask Pro (`task.kpihx-labs.com`) :** Gestionnaire de tâches désormais certifié. (Voir [polytask.2.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/polytask.2.yaml)).
+2.  **Base de Données Adminer (`db.kpihx-labs.com`) :** Interface de gestion SQL sécurisée. (Voir [adminer.2.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/adminer.2.yaml)).
+3.  **DNS AdGuard (`dns.kpihx-labs.com`) :** L'interface d'administration DNS est enfin passée au vert. (Voir [adguard.2.yaml](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/adguard.2.yaml)).
 
 ### 🔍 Cas Particuliers (Pourquoi ne pas tout changer ?)
 *   **Sentinel :** Inutile en privé certifié car il est déjà exposé proprement au public via Cloudflare Tunnel avec OAuth.

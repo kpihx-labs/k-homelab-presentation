@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Tuto Live 5 : Exposition Publique et Zero Trust (Cloudflare) — K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <link rel="icon" href="../assets/k-homelab-logo.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
+    <div class="sidebar-head">
+      <a class="brand" href="../index.html"><img src="../assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
+      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../index.html">🏠 Accueil</a>
+<a class="nav-link" href="../GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
+<a class="nav-link" href="../GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../VISION.html">🔭 Vision : l&#39;ADN</a>
+<a class="nav-link" href="../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
+<a class="nav-link" href="../EVOLUTION.html">🕒 Évolution</a>
+<a class="nav-link" href="../PORTABILITY.html">🚜 Portabilité</a>
+<a class="nav-link" href="../IDEAS.html">💡 Ideas</a>
+<a class="nav-link" href="../CHANGELOG.html">📋 Changelog</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/index.html">📘 Index des Tutos Live</a>
+<a class="nav-link" href="../tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
+<a class="nav-link" href="../tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
+<a class="nav-link" href="../tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
+<a class="nav-link" href="../tutos_live/4-reseau-overlay-tailscale.html">4. Réseau Overlay Tailscale &amp; DNS</a>
+<a class="nav-link" href="../tutos_live/5-exposition-publique-cloudflare.html">5. Exposition Cloudflare Zero Trust</a>
+<a class="nav-link" href="../tutos_live/6-souverainete-secrets-certification-dns01.html">6. Certification SSL DNS-01</a>
+<details class="nav-group" open><summary class="nav-group-title">🤖 n8n</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/n8n/index.html">Index n8n</a>
+<a class="nav-link" href="../tutos_live/n8n/1-deploiement-n8n-prive.html">1. Déploiement n8n Privé</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🛡️ Sécurité</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/security/1-sauvegarde-maintenance-321.html">1. Sauvegarde 3-2-1</a>
+<a class="nav-link" href="../tutos_live/security/2-automatisation-watchtower.html">2. Auto-Update Watchtower</a>
+<a class="nav-link" href="../tutos_live/security/3-bouclier-inactivite-ssh.html">3. Bouclier d&#39;Inactivité SSH</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧰 Annexes</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/annexes/1-network-watchdog-v3.html">1. Network Watchdog V3</a>
+<a class="nav-link" href="../tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/templates/index.html">Index des 26 Templates</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
+<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
+<details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
+<a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
+<a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
+<a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
+    <div class="sidebar-foot">
+      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
+      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
+      <div class="breadcrumb"><a href="../index.html">Accueil</a><span class="crumb-sep">/</span><span>Gen 1 · Tutos Live</span><span class="crumb-sep">/</span><span>5 Exposition Publique Cloudflare</span></div>
+      <div class="topbar-actions">
+        <a class="icon-btn topbar-link" href="../GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
+        <a class="icon-btn topbar-link" href="../GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main id="content"><article class="prose"><span id="tuto-live-5--exposition-publique-et-zero-trust-cloudflare" class="anchor-alias"></span><span id="🚀-tuto-live-5--exposition-publique-et-zero-trust-cloudflare" class="anchor-alias"></span><h1 id="-tuto-live-5--exposition-publique-et-zero-trust-cloudflare">🚀 Tuto Live 5 : Exposition Publique et Zero Trust (Cloudflare)<a href="#-tuto-live-5--exposition-publique-et-zero-trust-cloudflare" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
+<p><strong>Objectif :</strong> Rendre accessible <code>sentinel.kpihx-labs.com</code> (et d'autres) depuis n'importe quel navigateur dans le monde, sans ouvrir de port sur le pare‑feu de l'école, et en sécurisant l'accès via votre compte Google.</p>
+<p><strong>IMPORTANT :</strong> Il faudra avoir acheté le nom de domaine chez Cloudflare (<code>kpihx-labs.com</code> dans notre cas).</p>
+<hr>
+<span id="-️-phase-1--linfrastructure-le-tunnel" class="anchor-alias"></span><span id="☁️-phase-1--linfrastructure-le-tunnel" class="anchor-alias"></span><h2 id="️-phase-1--linfrastructure-le-tunnel">☁️ PHASE 1 : L'INFRASTRUCTURE (LE TUNNEL)<a href="#️-phase-1--linfrastructure-le-tunnel" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Le "Tunnel" est un câble virtuel qui relie votre serveur à Cloudflare. Il traverse le pare‑feu de l'X comme si de rien n'était.</p>
+<span id="-1-création-du-tunnel-interface-cloudflare" class="anchor-alias"></span><h3 id="1-création-du-tunnel-interface-cloudflare">1. Création du Tunnel (Interface Cloudflare)<a href="#1-création-du-tunnel-interface-cloudflare" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ol>
+<li>Va sur <a href="https://one.dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="external-link">one.dash.cloudflare.com</a>.</li>
+<li>Menu de gauche : <strong>Networks</strong> > <strong>Tunnels</strong>.</li>
+<li>Clique sur <strong>Create a Tunnel</strong>.</li>
+<li>Choisis <strong>Cloudflared</strong>.</li>
+<li>Nomme-le : <code>kpihx-labs</code>.</li>
+<li><strong>Sauvegarde le Token</strong> (C'est la longue chaîne de caractères qui commence par <code>ey...</code>). <strong>Ne lance pas la commande</strong>, on va utiliser Docker.</li>
+</ol>
+<span id="-2-déploiement-du-conteneur-docker-composeyml" class="anchor-alias"></span><h3 id="2-déploiement-du-conteneur-docker-composeyml">2. Déploiement du Conteneur (<code>docker-compose.yml</code>)<a href="#2-déploiement-du-conteneur-docker-composeyml" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<p>On crée une stack dédiée dans Portainer nommée <strong><code>ingress</code></strong>.</p>
+<p>⚠️ <strong>Points Critiques :</strong></p>
+<ul>
+<li><strong>Proxy :</strong> Indispensable pour que le tunnel sorte vers Cloudflare.</li>
+<li><strong>NO_PROXY :</strong> Indispensable pour que le tunnel puisse parler à Traefik en local.</li>
+</ul>
+<p><strong>✅ La Solution :</strong>
+Récupérez le <strong>Template :</strong> <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/tutos_live/templates/cloudflared.yaml" target="_blank" rel="noopener noreferrer" class="external-link">cloudflared.yaml</a> et déployez-le via Portainer.</p>
+<p><em>Déploie la stack. Si le statut passe à "Healthy" sur le site Cloudflare, la route est ouverte.</em></p>
+<hr>
+<span id="phase-2--lidentité-google-oauth" class="anchor-alias"></span><span id="🔑-phase-2--lidentité-google-oauth" class="anchor-alias"></span><h2 id="-phase-2--lidentité-google-oauth">🔑 PHASE 2 : L'IDENTITÉ (GOOGLE OAUTH)<a href="#-phase-2--lidentité-google-oauth" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>On veut que tu puisses te connecter avec ton compte Google. C'est l'étape la plus "bureaucratique" entre Google et Cloudflare.</p>
+<span id="-1-préparer-cloudflare" class="anchor-alias"></span><h3 id="1-préparer-cloudflare">1. Préparer Cloudflare<a href="#1-préparer-cloudflare" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+<ol>
+<li>Dans <strong>Zero Trust</strong>, va dans <strong>Integrations/Identity providers</strong>.</li>
+<li>Dans la carte "Login methods", clique sur <strong>Add new</strong>.</li>
+<li>Choisis <strong>Google</strong>.</li>
+<li>Suivez la procédure donnée par Cloudflare (création d'un projet Google Cloud et d'un ID Client OAuth).</li>
+</ol>
+<p><em>Test : Cliquez sur le bouton "Test" à côté de la ligne Google dans Cloudflare. Si ça vous dit "Success", c'est bon.</em></p>
+<hr>
+<span id="-️-phase-3--la-sécurité-policies" class="anchor-alias"></span><span id="🛡️-phase-3--la-sécurité-policies" class="anchor-alias"></span><h2 id="️-phase-3--la-sécurité-policies">🛡️ PHASE 3 : LA SÉCURITÉ (POLICIES)<a href="#️-phase-3--la-sécurité-policies" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>On définit qui a le droit d'entrer.</p>
+<ol>
+<li>Dans <strong>Zero Trust</strong>, va dans <strong>Access</strong> > <strong>Applications</strong>.</li>
+<li>Clique sur <strong>Add an application</strong> > <strong>Self‑hosted</strong>.</li>
+<li><strong>Application Configuration :</strong>
+<ul>
+<li><strong>Application name :</strong> <code>Sentinel</code></li>
+<li><strong>Session Duration :</strong> <code>1 Month</code> (Pour ne pas se reconnecter tous les jours).</li>
+<li><strong>Subdomain :</strong> <code>sentinel</code></li>
+<li><strong>Domain :</strong> <code>kpihx-labs.com</code>.</li>
+</ul>
+</li>
+<li>Clique sur <strong>Next</strong>.</li>
+<li><strong>Policy Configuration :</strong>
+<ul>
+<li><strong>Policy Name :</strong> <code>Admin Access</code>.</li>
+<li><strong>Action :</strong> <code>Allow</code>.</li>
+<li><strong>Configure rules :</strong>
+<ul>
+<li>Selector : <strong>Email</strong>.</li>
+<li>Value : <code>votre.email@gmail.com</code>.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Clique sur <strong>Next</strong> > <strong>Add application</strong>.</li>
+</ol>
+<hr>
+<span id="phase-4--le-routeur-public-published-application-routes" class="anchor-alias"></span><span id="🚦-phase-4--le-routeur-public-published-application-routes" class="anchor-alias"></span><h2 id="-phase-4--le-routeur-public-published-application-routes">🚦 PHASE 4 : LE ROUTEUR PUBLIC (PUBLISHED APPLICATION ROUTES)<a href="#-phase-4--le-routeur-public-published-application-routes" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Maintenant, on dit au Tunnel où envoyer le trafic.</p>
+<p><strong>⚠️ Mise à jour importante de l'interface Cloudflare :</strong>
+L'ancien wording <strong>"Public Hostname"</strong> a été progressivement absorbé dans la nouvelle UI sous le nom :</p>
+<pre><code class="hljs language-text">Published application routes
+</code></pre>
+<p>L'idée reste la même, mais l'interface pousse désormais un objet un peu plus riche :</p>
+<ul>
+<li>hostname,</li>
+<li>path optionnel,</li>
+<li>type de service,</li>
+<li>URL d'origine.</li>
+</ul>
+<ol>
+<li>Va dans <strong>Networks</strong> > <strong>Tunnels</strong>.</li>
+<li>Clique sur ton tunnel > <strong>Configure</strong>.</li>
+<li>Onglet <strong>Published application routes</strong> > <strong>Add a published application route</strong>.</li>
+</ol>
+<p><strong>Configuration :</strong></p>
+<ul>
+<li><strong>Subdomain :</strong> <code>sentinel</code></li>
+<li><strong>Domain :</strong> <code>kpihx-labs.com</code></li>
+<li><strong>Path :</strong> laisser vide</li>
+<li><strong>Service :</strong>
+<ul>
+<li>Type : <strong><code>HTTPS</code></strong> (Car ton Traefik force le HTTPS en interne).</li>
+<li>URL : <strong><code>traefik:443</code></strong></li>
+</ul>
+</li>
+</ul>
+<p><strong>⚠️ Le Détail Vital (TLS Verify) :</strong>
+Traefik utilise un certificat "maison" (auto-signé). Cloudflare va le rejeter par défaut. Il faut désactiver cette vérification.</p>
+<ol>
+<li>Clique sur <strong>Additional application settings</strong>.</li>
+<li>Clique sur <strong>TLS</strong>.</li>
+<li>Active <strong>No TLS Verify</strong>.</li>
+<li>Clique sur <strong>Save route</strong> (ou l'équivalent proposé par l'UI du moment).</li>
+</ol>
+<p><strong>💡 Cas machine-only (webhooks) :</strong>
+Pour un service exposant des webhooks à des tiers machines (Telegram, WhatsApp, etc.), la logique est la même mais <strong>sans Cloudflare Access</strong> devant, car ces services ne savent pas passer un écran Google OAuth.</p>
+<p><strong>Capture — nouvelle UI Cloudflare :</strong></p>
+<p><img src="assets/n8n/cloudflare-add-published-route.png" alt="Cloudflare Published Application Routes"></p>
+<hr>
+<span id="-️-phase-5--ajustement-final-docker" class="anchor-alias"></span><span id="🏗️-phase-5--ajustement-final-docker" class="anchor-alias"></span><h2 id="️-phase-5--ajustement-final-docker">🏗️ PHASE 5 : AJUSTEMENT FINAL (DOCKER)<a href="#️-phase-5--ajustement-final-docker" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Il faut dire à Traefik (sur ton serveur) d'accepter ce nouveau nom de domaine public.</p>
+<ol>
+<li>Va dans Portainer > Stack <strong><code>sentinel</code></strong>.</li>
+<li>Modifie les Labels :</li>
+</ol>
+<pre><code class="hljs language-yaml">    <span class="hljs-attr">labels:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"traefik.enable=true"</span>
+      
+      <span class="hljs-comment"># --- ROUTAGE HYBRIDE ---</span>
+      <span class="hljs-comment"># On accepte soit le nom local (pve), soit le nom public (kpihx-labs.com)</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"traefik.http.routers.sentinel.rule=Host(`sentinel.pve`) || Host(`sentinel.kpihx-labs.com`)"</span>
+      
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"traefik.http.routers.sentinel.entrypoints=websecure"</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"traefik.http.routers.sentinel.tls=true"</span>
+      
+      <span class="hljs-comment"># --- SÉCURITÉ OPTIMISÉE ---</span>
+      <span class="hljs-comment"># Pour l'interne (.pve), on garde le mot de passe Traefik (car pas de Cloudflare Access)</span>
+      <span class="hljs-comment"># Pour l'externe (.com), Cloudflare Access protège déjà.</span>
+      <span class="hljs-comment"># MAIS Traefik ne sait pas distinguer la source facilement dans la même règle.</span>
+      <span class="hljs-comment"># Solution simple : On garde le mot de passe partout (Double Sécu)</span>
+      <span class="hljs-comment"># Solution confort : On enlève le mot de passe Traefik (On fait confiance au VPN et à Cloudflare)</span>
+      
+      <span class="hljs-comment"># - "traefik.http.routers.sentinel.middlewares=auth" </span>
+</code></pre>
+<ol start="3">
+<li><strong>Update the stack</strong>.</li>
+</ol>
+<hr>
+<span id="test-final" class="anchor-alias"></span><span id="🧪-test-final" class="anchor-alias"></span><h2 id="-test-final">🧪 TEST FINAL<a href="#-test-final" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<ol>
+<li>Désactivez le Wifi de votre téléphone (4G).</li>
+<li>Désactivez Tailscale (pour être sûr d'être "Public").</li>
+<li>Allez sur <strong><code>https://sentinel.kpihx-labs.com</code></strong>.</li>
+<li><strong>Écran Cloudflare :</strong> Cliquez sur "Sign in with Google".</li>
+<li>Connectez-vous.</li>
+<li><strong>Succès :</strong> Vous voyez votre Dashboard Sentinel.</li>
+</ol>
+<p>Tu as maintenant une exposition publique de niveau entreprise, protégée par Google, sans aucun port ouvert chez toi. 🛡️✨⚓</p></article><nav class="pager"><a class="pager-card prev" href="../tutos_live/4-reseau-overlay-tailscale.html"><span class="pager-label">← Précédent</span><span class="pager-title">4. Réseau Overlay Tailscale &amp; DNS</span></a><a class="pager-card next" href="../tutos_live/6-souverainete-secrets-certification-dns01.html"><span class="pager-label">Suivant →</span><span class="pager-title">6. Certification SSL DNS-01</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#️-phase-1--linfrastructure-le-tunnel">☁️ PHASE 1 : L&#39;INFRASTRUCTURE (LE TUNNEL)</a></li><li class="toc-depth-3"><a href="#1-création-du-tunnel-interface-cloudflare">1. Création du Tunnel (Interface Cloudflare)</a></li><li class="toc-depth-3"><a href="#2-déploiement-du-conteneur-docker-composeyml">2. Déploiement du Conteneur (docker-compose.yml)</a></li><li class="toc-depth-2"><a href="#-phase-2--lidentité-google-oauth">🔑 PHASE 2 : L&#39;IDENTITÉ (GOOGLE OAUTH)</a></li><li class="toc-depth-3"><a href="#1-préparer-cloudflare">1. Préparer Cloudflare</a></li><li class="toc-depth-2"><a href="#️-phase-3--la-sécurité-policies">🛡️ PHASE 3 : LA SÉCURITÉ (POLICIES)</a></li><li class="toc-depth-2"><a href="#-phase-4--le-routeur-public-published-application-routes">🚦 PHASE 4 : LE ROUTEUR PUBLIC (PUBLISHED APPLICATION ROUTES)</a></li><li class="toc-depth-2"><a href="#️-phase-5--ajustement-final-docker">🏗️ PHASE 5 : AJUSTEMENT FINAL (DOCKER)</a></li><li class="toc-depth-2"><a href="#-test-final">🧪 TEST FINAL</a></li></ul></nav>
+    </div>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <script type="module" src="../assets/site.js"></script>
+</body>
+</html>
