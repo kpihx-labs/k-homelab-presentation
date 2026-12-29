@@ -297,12 +297,13 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix })
   const socialLinks = socials
     .map(([label, href, glyph]) => `<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">${icon(glyph, 16)}</a>`)
     .join('');
+  const cleanTitle = title.replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\s]+/u, '').trim() || 'K-Homelab';
   return `<!DOCTYPE html>
 <html lang="fr" data-theme="dark" data-default-theme="dark" data-base="${escapeHtml(prefix)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(title)} - K-Homelab</title>
+  <title>${escapeHtml(cleanTitle)} - K-Homelab</title>
   <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs, un homelab centralisé vers un cloud personnel zero-trust.">
   <meta property="og:image" content="${prefix}assets/og-kpihx-labs.png">
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg">
