@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🔭 Vision : L&#39;ADN de KpihX Labs — K-Homelab</title>
-  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — un homelab centralisé (déc. 2025 → avr. 2026) vers un cloud personnel zero-trust.">
   <link rel="icon" href="assets/k-homelab-logo.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
   <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -18,8 +18,7 @@
       <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
     </div>
     <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="index.html">🏠 Accueil</a>
-<a class="nav-link" href="GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
-<a class="nav-link" href="GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="GEN1.html">🧱 Le Socle Centralisé</a>
 <a class="nav-link" href="HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="VISION.html">🔭 Vision : l&#39;ADN</a>
 <a class="nav-link" href="STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
@@ -27,7 +26,7 @@
 <a class="nav-link" href="PORTABILITY.html">🚜 Portabilité</a>
 <a class="nav-link" href="IDEAS.html">💡 Ideas</a>
 <a class="nav-link" href="CHANGELOG.html">📋 Changelog</a></div></details>
-<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📘 Index des Tutos Live</a>
+<details class="nav-group" open><summary class="nav-group-title">📘 Tutos Live (12 guides)</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📖 Index des Tutos Live</a>
 <a class="nav-link" href="tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
 <a class="nav-link" href="tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
 <a class="nav-link" href="tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
@@ -43,10 +42,6 @@
 <a class="nav-link" href="tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/templates/index.html">Index des 26 Templates</a>
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
-<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
 <a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
@@ -54,7 +49,6 @@
     <div class="sidebar-foot">
       <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
-      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
       <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
     </div>
   </aside>
@@ -64,8 +58,8 @@
       <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
       <div class="breadcrumb"><a href="index.html">Accueil</a><span class="crumb-sep">/</span><span>Vision</span></div>
       <div class="topbar-actions">
-        <a class="icon-btn topbar-link" href="GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
-        <a class="icon-btn topbar-link" href="GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="GEN1.html" title="Le Socle Centralisé — Architecture & Tutos">Socle</a>
+        <a class="icon-btn topbar-link" href="tutos_live/index.html" title="Index des 12 Tutos Live">Tutos</a>
         <a class="icon-btn topbar-link" href="HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
       </div>
@@ -115,25 +109,20 @@
 <span id="kpihxlabs--une-plateforme-née-dun-besoin-de-transmettre" class="anchor-alias"></span><span id="📘-kpihxlabs--une-plateforme-née-dun-besoin-de-transmettre" class="anchor-alias"></span><h2 id="-kpihxlabs--une-plateforme-née-dun-besoin-de-transmettre">📘 kpihx‑labs : une plateforme née d’un besoin de transmettre<a href="#-kpihxlabs--une-plateforme-née-dun-besoin-de-transmettre" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <p>La première vision qui s’est imposée, naturellement, c’était la <strong>Vision 0 : une documentation vivante</strong>, narrative, transparente, qui raconte le processus avant de montrer la solution. Une documentation qui ne cache rien, qui montre les problèmes avant les réponses, les pourquoi avant les comment. Une documentation qui donne envie de refaire le chemin, pas juste de copier-coller des commandes.</p>
 <p>Puis, en prolongeant cette logique, la <strong>Vision 1</strong> s’est dessinée : si j’ai réussi à industrialiser mes déploiements, pourquoi ne pas offrir à d’autres un moyen simple, propre, transparent de déployer leurs propres services ? (Voir <a href="tutos_live/3-industrialisation-devops.html">Tuto 3 : Industrialisation, Sécurité et DevOps</a>). Un PaaS artisanal mais robuste, où l’utilisateur n’a pas besoin de comprendre Docker, Traefik ou GitLab CI pour déployer quelque chose. Une plateforme où la complexité est assumée, mais encapsulée.</p>
-<p>Et naturellement, la <strong>Vision 2</strong> a suivi : un Cloud OS, un espace de travail complet dans le cloud — drive, codespace, cloudspace — où quelqu’un peut coder, stocker, exécuter, expérimenter, sans dépendre de services opaques ou fragiles. (Voir <a href="tutos_live/2-mise-en-place-homelab.html">Tuto 2 : Mise sur pied du Homelab et Routage Intelligent</a> et <a href="tutos_live/4-reseau-overlay-tailscale.html">Tuto 4 : Réseau Overlay et DNS Privé (Tailscale &#x26; AdGuard)</a>). Un environnement cohérent, contrôlé, extensible, mais toujours transparent.</p>
+<p>Et naturellement, la <strong>Vision 2</strong> a suivi : la <strong>continuité et la portabilité</strong>. Un serveur qui tombe quand un câble bouge, ce n’est pas un serveur souverain. C’est de là que sont nés le <a href="tutos_live/annexes/1-network-watchdog-v3.html">Network Watchdog V3</a>, la règle de sauvegarde 3‑2‑1, la maintenance hebdomadaire et le guide de <a href="PORTABILITY.html">Portabilité</a>. (Voir aussi <a href="tutos_live/2-mise-en-place-homelab.html">Tuto 2 : Mise sur pied du Homelab et Routage Intelligent</a> et <a href="tutos_live/4-reseau-overlay-tailscale.html">Tuto 4 : Réseau Overlay et DNS Privé (Tailscale &#x26; AdGuard)</a>). Un environnement cohérent, contrôlé, extensible, mais toujours transparent.</p>
 <p>Ces trois visions formaient déjà un tout : transmettre, simplifier, outiller.</p>
-<span id="le-réveil-de-la-simplification--lia-comme-prolongement-naturel" class="anchor-alias"></span><span id="🤖-le-réveil-de-la-simplification--lia-comme-prolongement-naturel" class="anchor-alias"></span><h2 id="-le-réveil-de-la-simplification--lia-comme-prolongement-naturel">🤖 Le réveil de la simplification : l’IA comme prolongement naturel<a href="#-le-réveil-de-la-simplification--lia-comme-prolongement-naturel" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
-<p>Mais il y avait encore quelque chose qui bouillonnait en moi. Depuis toujours, j’ai cette obsession de simplifier sans sacrifier la robustesse, de rendre les choses accessibles sans les rendre opaques. Et plus j’avançais dans mon pve, plus je sentais que cette obsession trouvait un écho dans un domaine particulier : l’intelligence artificielle.</p>
-<p>L’IA, dans ma vision, n’est pas un gadget. C’est un moyen de rendre la complexité lisible, navigable, humaine.</p>
-<p>C’est là que l’idée du copilot pour mon pve est née. Un assistant proactif, fusionné avec mon infrastructure, capable de :</p>
+<span id="le-réveil-de-la-simplification--lautomatisation-comme-prolongement-naturel" class="anchor-alias"></span><span id="🤖-le-réveil-de-la-simplification--lautomatisation-comme-prolongement-naturel" class="anchor-alias"></span><h2 id="-le-réveil-de-la-simplification--lautomatisation-comme-prolongement-naturel">🤖 Le réveil de la simplification : l’automatisation comme prolongement naturel<a href="#-le-réveil-de-la-simplification--lautomatisation-comme-prolongement-naturel" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Mais il y avait encore quelque chose qui bouillonnait en moi. Depuis toujours, j’ai cette obsession de simplifier sans sacrifier la robustesse, de rendre les choses accessibles sans les rendre opaques. Plus j’avançais dans mon pve, plus je sentais que cette obsession trouvait un écho concret dans l’automatisation du quotidien.</p>
+<p>L’automatisation, dans ma vision, n’est pas un gadget. C’est un moyen de rendre la complexité lisible, robuste et humaine.</p>
+<p>C’est là que l’idée d’un <strong>cerveau d’orchestration privé</strong> est née, matérialisée par <a href="tutos_live/n8n/1-deploiement-n8n-prive.html">n8n</a> et par les routines du lab, capable de :</p>
 <ul>
-<li>comprendre l’architecture,</li>
-<li>lire les logs,</li>
-<li>détecter les anomalies,</li>
-<li>me prévenir sur Telegram,</li>
-<li>me proposer des actions,</li>
-<li>attendre mon feu vert,</li>
-<li>exécuter proprement,</li>
-<li>documenter ce qu’il fait.</li>
+<li>surveiller l’état du serveur (Sentinel, disque, charge, certificats),</li>
+<li>prévenir sur Telegram dès qu’une action de réparation est nécessaire,</li>
+<li>enchaîner sauvegardes, maintenance et mises à jour Watchtower,</li>
+<li>garder une trace documentée de chaque intervention.</li>
 </ul>
-<p>Un assistant qui ne remplace pas l’humain, mais qui augmente l’humain. Un assistant qui me libère de la charge mentale des chemins de logs, des commandes, des vérifications. Un assistant qui me parle en langage naturel, comme un collègue.</p>
-<p>Et naturellement, si ce copilot existe pour mon pve, il doit aussi exister dans la vitrine kpihx‑labs, sous la forme d’un assistant transversal, capable d’aider l’utilisateur à naviguer, comprendre, agir, sans jamais cacher la logique.</p>
-<p>C’est dans cette dynamique que la <strong>Vision 3</strong> de kpihx‑labs s’est imposée : un Lab IA, un espace où l’on peut manipuler des modèles, configurer des paramètres, créer des branches de conversation, utiliser une API, expérimenter comme dans Google AI Studio mais en auto‑hébergé, transparent, contrôlé.</p>
+<p>Une automatisation qui ne remplace pas l’humain, mais qui le libère de la charge mentale des chemins de logs, des commandes et des vérifications répétitives — tout en laissant la main sur les décisions qui comptent.</p>
+<p>C’est dans cette dynamique que la <strong>Vision 3</strong> de kpihx‑labs s’est imposée : une automatisation utile et souveraine, hébergée sur le homelab, transparente et contrôlée, au service du serveur et de ceux qui l’utilisent.</p>
 <span id="quand-la-technique-rencontre-lhumain--lidée-dune-équipe" class="anchor-alias"></span><span id="🤝-quand-la-technique-rencontre-lhumain--lidée-dune-équipe" class="anchor-alias"></span><h2 id="-quand-la-technique-rencontre-lhumain--lidée-dune-équipe">🤝 Quand la technique rencontre l’humain : l’idée d’une équipe<a href="#-quand-la-technique-rencontre-lhumain--lidée-dune-équipe" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <p>À ce stade, quelque chose s’est éclairci. Je me suis rendu compte que ce projet n’était pas seulement un défi personnel. Il avait une dimension humaine beaucoup plus large.</p>
 <p>Je me suis souvenu de ce que c’est que d’être passionné dans un monde qui ne comprend pas toujours cette passion. Je me suis souvenu de ce que c’est que de chercher quelqu’un qui partage la même intensité, la même curiosité, la même envie de comprendre. Et j’ai compris que kpihx‑labs ne pouvait pas rester un projet solitaire.</p>
@@ -150,14 +139,13 @@
 <p>De ces trois visions méta naissent deux grands axes pragmatiques :</p>
 <span id="-a-les-visions-techniques" class="anchor-alias"></span><h3 id="a-les-visions-techniques">A. Les visions techniques<a href="#a-les-visions-techniques" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
 <ul>
-<li><strong>Homelab + Copilot :</strong> l’infrastructure vivante, auto‑réparatrice, augmentée par l’IA.</li>
+<li><strong>Homelab centralisé :</strong> l’infrastructure vivante, auto‑réparatrice et entièrement transparente.</li>
 <li><strong>kpihx‑labs :</strong>
 <ul>
 <li><strong>Vision 0 :</strong> documentation vivante</li>
 <li><strong>Vision 1 :</strong> déploiement transparent</li>
-<li><strong>Vision 2 :</strong> Cloud OS</li>
-<li><strong>Vision 3 :</strong> Lab IA</li>
-<li>l’assistant transversal</li>
+<li><strong>Vision 2 :</strong> continuité &#x26; portabilité</li>
+<li><strong>Vision 3 :</strong> automatisation utile (n8n, supervision, routines)</li>
 </ul>
 </li>
 </ul>
@@ -171,14 +159,14 @@
 <p>Aujourd’hui, ce qui avait commencé comme un simple besoin de comprendre le réseau est devenu :</p>
 <ul>
 <li>un laboratoire d’ingénierie,</li>
-<li>une plateforme en construction,</li>
-<li>un futur système agentique, un copilote pour manager l'infrastructure,</li>
-<li>une vision IA,</li>
+<li>une plateforme de transmission en construction,</li>
+<li>une automatisation utile au service de l’infrastructure (n8n, Watchdog, Sentinel),</li>
+<li>une culture de la souveraineté et de la transparence,</li>
 <li>un projet humain,</li>
 <li>une aventure collective en devenir.</li>
 </ul>
 <p>Et tout cela repose sur une idée simple : rendre visible ce qui est caché, rendre simple ce qui est complexe, rendre humain ce qui est technique.</p></article><nav class="pager"><a class="pager-card prev" href="HORIZON.html"><span class="pager-label">← Précédent</span><span class="pager-title">🔭 Horizon — KpihX-Labs</span></a><a class="pager-card next" href="STATE_OF_THE_ART.html"><span class="pager-label">Suivant →</span><span class="pager-title">🏗️ État de l&#39;Art</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
-      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-de-lîle-du-local-à-la-presquîle-du-cloud--naissance-du-pve">🌊 De l’île du local à la presqu’île du cloud : naissance du pve</a></li><li class="toc-depth-2"><a href="#️-premiers-fondements--un-pve-sur-un-terrain-instable">🏗️ Premiers fondements : un pve sur un terrain instable</a></li><li class="toc-depth-2"><a href="#-stabiliser-linstable--création-du-watchdog-réseau">🔧 Stabiliser l’instable : création du watchdog réseau</a></li><li class="toc-depth-2"><a href="#-hygiène-du-système--sauvegardes-maintenance-docker">💾 Hygiène du système : sauvegardes, maintenance, Docker</a></li><li class="toc-depth-2"><a href="#-sentinel--donner-des-yeux-au-serveur">📊 Sentinel : donner des yeux au serveur</a></li><li class="toc-depth-2"><a href="#️-industrialisation--gitlab-cicd--github">🛠️ Industrialisation : GitLab CI/CD + GitHub</a></li><li class="toc-depth-2"><a href="#-simplifier-laccès-interne--tailscale-et-le-réseau-privé-overlay">🌐 Simplifier l’accès interne : Tailscale et le réseau privé overlay</a></li><li class="toc-depth-2"><a href="#️-exposition-publique--cloudflare-tunnel-et-domaine-kpihx-labscom">☁️ Exposition publique : Cloudflare Tunnel et domaine kpihx-labs.com</a></li><li class="toc-depth-2"><a href="#-quand-la-technique-ne-suffisait-plus--naissance-de-la-dimension-humaine">🌱 Quand la technique ne suffisait plus : naissance de la dimension humaine</a></li><li class="toc-depth-2"><a href="#-kpihxlabs--une-plateforme-née-dun-besoin-de-transmettre">📘 kpihx‑labs : une plateforme née d’un besoin de transmettre</a></li><li class="toc-depth-2"><a href="#-le-réveil-de-la-simplification--lia-comme-prolongement-naturel">🤖 Le réveil de la simplification : l’IA comme prolongement naturel</a></li><li class="toc-depth-2"><a href="#-quand-la-technique-rencontre-lhumain--lidée-dune-équipe">🤝 Quand la technique rencontre l’humain : l’idée d’une équipe</a></li><li class="toc-depth-2"><a href="#-la-vision-méta--trois-forces-qui-guident-tout">🌐 La vision méta : trois forces qui guident tout</a></li><li class="toc-depth-2"><a href="#-les-visions-pragmatiques-qui-en-découlent">🧭 Les visions pragmatiques qui en découlent</a></li><li class="toc-depth-3"><a href="#a-les-visions-techniques">A. Les visions techniques</a></li><li class="toc-depth-3"><a href="#b-les-visions-humaines">B. Les visions humaines</a></li><li class="toc-depth-2"><a href="#-état-actuel--un-projet-qui-a-trouvé-son-identité">🎯 État actuel : un projet qui a trouvé son identité</a></li></ul></nav>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-de-lîle-du-local-à-la-presquîle-du-cloud--naissance-du-pve">🌊 De l’île du local à la presqu’île du cloud : naissance du pve</a></li><li class="toc-depth-2"><a href="#️-premiers-fondements--un-pve-sur-un-terrain-instable">🏗️ Premiers fondements : un pve sur un terrain instable</a></li><li class="toc-depth-2"><a href="#-stabiliser-linstable--création-du-watchdog-réseau">🔧 Stabiliser l’instable : création du watchdog réseau</a></li><li class="toc-depth-2"><a href="#-hygiène-du-système--sauvegardes-maintenance-docker">💾 Hygiène du système : sauvegardes, maintenance, Docker</a></li><li class="toc-depth-2"><a href="#-sentinel--donner-des-yeux-au-serveur">📊 Sentinel : donner des yeux au serveur</a></li><li class="toc-depth-2"><a href="#️-industrialisation--gitlab-cicd--github">🛠️ Industrialisation : GitLab CI/CD + GitHub</a></li><li class="toc-depth-2"><a href="#-simplifier-laccès-interne--tailscale-et-le-réseau-privé-overlay">🌐 Simplifier l’accès interne : Tailscale et le réseau privé overlay</a></li><li class="toc-depth-2"><a href="#️-exposition-publique--cloudflare-tunnel-et-domaine-kpihx-labscom">☁️ Exposition publique : Cloudflare Tunnel et domaine kpihx-labs.com</a></li><li class="toc-depth-2"><a href="#-quand-la-technique-ne-suffisait-plus--naissance-de-la-dimension-humaine">🌱 Quand la technique ne suffisait plus : naissance de la dimension humaine</a></li><li class="toc-depth-2"><a href="#-kpihxlabs--une-plateforme-née-dun-besoin-de-transmettre">📘 kpihx‑labs : une plateforme née d’un besoin de transmettre</a></li><li class="toc-depth-2"><a href="#-le-réveil-de-la-simplification--lautomatisation-comme-prolongement-naturel">🤖 Le réveil de la simplification : l’automatisation comme prolongement naturel</a></li><li class="toc-depth-2"><a href="#-quand-la-technique-rencontre-lhumain--lidée-dune-équipe">🤝 Quand la technique rencontre l’humain : l’idée d’une équipe</a></li><li class="toc-depth-2"><a href="#-la-vision-méta--trois-forces-qui-guident-tout">🌐 La vision méta : trois forces qui guident tout</a></li><li class="toc-depth-2"><a href="#-les-visions-pragmatiques-qui-en-découlent">🧭 Les visions pragmatiques qui en découlent</a></li><li class="toc-depth-3"><a href="#a-les-visions-techniques">A. Les visions techniques</a></li><li class="toc-depth-3"><a href="#b-les-visions-humaines">B. Les visions humaines</a></li><li class="toc-depth-2"><a href="#-état-actuel--un-projet-qui-a-trouvé-son-identité">🎯 État actuel : un projet qui a trouvé son identité</a></li></ul></nav>
     </div>
   </div>
   <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">

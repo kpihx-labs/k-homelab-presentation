@@ -1,21 +1,29 @@
-# 💡 Ideas : Roadmap & Perspectives Futures
+# 💡 Ideas : Prochaines Ouvertures du Homelab
 
-Ce document recense les axes d'évolution concrets pour transformer ce dépôt en une infrastructure de connaissance active et augmentée.
+Ce document recense les évolutions concrètes et réalistes qui prolongent l'aventure **décembre 2025 → avril 2026** : un homelab centralisé sur Proxmox VE 8 et un unique Docker-Host, déjà stable, sécurisé et documenté. Chaque piste part d'un besoin observé sur le terrain — pas d'une mode.
 
-## 🧠 Intelligence Artificielle & RAG
-- [ ] **RAG Local (Retrieval-Augmented Generation) :** Implémenter un système d'indexation locale de toute la documentation Markdown.
-    - *Pourquoi :* Éviter de consommer des tokens inutilement en faisant lire l'intégralité des fichiers à l'agent à chaque session.
-    - *Objectif :* Permettre une exploration sémantique efficiente alors que le dépôt devient une véritable bibliothèque vivante.
-- [ ] **Copilot Proactif :** Fusionner Sentinel et l'IA pour permettre des diagnostics et auto-réparations en temps réel via API.
-- [ ] **Lab IA Souverain :** Déployer une interface d'expérimentation multi-modèles (ex: Open WebUI) sur Ollama.
+## 🛡️ Résilience & Continuité
+- [ ] **Test de restauration complète (PRA) sur machine neuve :** rejouer `restore_docker_host.sh` / `restore_vault.sh` et la dérivation GPG `hsh` depuis une installation Proxmox vierge, puis chronométrer le temps de reprise.
+    - *Pourquoi :* une sauvegarde 3-2-1 n'est fiable qu'une fois restaurée ; le scénario doit être reproductible, pas seulement documenté.
+- [ ] **Vérification automatique des sauvegardes :** contrôle d'intégrité des archives locales / SSD externe / Google Drive et alerte Telegram si une copie manque ou expire.
+- [ ] **Durcissement du bouclier SSH :** durée d'inactivité, journalisation des tentatives et revue périodique des `authorized_keys` de tous les appareils.
 
-## 🏗️ Infrastructure & Services
-- [ ] **Monitoring Sentinel V2 :** Passer d'un simple dashboard à un système d'alerte agentique intelligent.
-- [ ] **Cloud OS Complet :** Intégrer un espace de travail unifié (Codespace/Drive) accessible via kpihx-labs.com.
-- [ ] **Souveraineté des Secrets :** Finaliser la migration totale vers Vaultwarden avec certificats officiels.
+## 📊 Supervision & Exploitation
+- [ ] **Alertes Sentinel affinées :** seuils CPU / RAM / disque / charge par service, déduplication des notifications Telegram et historicalisation légère pour repérer les dérives.
+- [ ] **Healthchecks applicatifs :** sonde HTTP/TCP des services exposés via Traefik et du tunnel `cloudflared`, avec remontée claire dans Sentinel plutôt qu'une découverte manuelle.
+- [ ] **Journal de maintenance centralisé :** regrouper les logs du Network Watchdog, de la maintenance du samedi, de Watchtower et des pipelines CI/CD dans une vue chronologique unique.
 
-## 📘 Documentation & Expérience
-- [ ] **Showcase Vidéo :** Intégrer des démos interactives ou des liens vers des explications narratives en vidéo.
-- [ ] **Graphique d'Architecture Dynamique :** Utiliser Mermaid.js ou un outil équivalent pour visualiser les flux réseau en temps réel.
+## 🤖 Automatisation privée avec n8n
+- [ ] **Workflows de vigilance :** résumé quotidien de l'état du lab (sauvegardes, certificats DNS-01, mises à jour Watchtower) envoyé sur Telegram.
+- [ ] **Orchestration des tâches récurrentes :** déclenchement contrôlé de la maintenance hebdomadaire et vérification du renouvellement du wildcard Let's Encrypt.
+- [ ] **Séparation stricte des accès :** maintenir le double chemin privé `n8n.kpihx-labs.com` / `n8n.pve` et des identifiants dédiés par workflow.
 
+## 🚜 Portabilité & Transmission
+- [ ] **Répétition de la migration réseau :** valider la check-list de [PORTABILITY.md](PORTABILITY.md) sur une box standard (DHCP, sans 802.1X ni proxy de l'X) pour garantir que le lab survit à un déménagement.
+- [ ] **Showcase vidéo du parcours réel :** capturer les moments charnières (802.1X, Subnet Routing Tailscale, OAuth Cloudflare, DNS-01) en démonstrations narratives courtes.
+- [ ] **Schémas d'architecture commentés :** enrichir les diagrammes Mermaid existants d'une vue « flux d'une requête » du client Android jusqu'au conteneur, en passant par Termux, Tailscale et Traefik.
+- [ ] **Indexation locale de la documentation :** rendre les 12 tutos et les 26 templates plus faciles à retrouver par recherche plein texte / sémantique locale, sans dépendre d'un service externe opaque.
 
+---
+
+> **À suivre — vers une orchestration distribuée / décentralisée en cours de conception :** une réflexion embryonnaire pour la suite du voyage, sans incidence sur l'architecture centralisée documentée dans ce dépôt. Voir [HORIZON.md](HORIZON.md).

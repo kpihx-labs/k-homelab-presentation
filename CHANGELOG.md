@@ -2,9 +2,8 @@
 
 ## [K-Homelab Refonte] - 2026
 ### Added
-- **Récit en trois générations :** `GEN1.md` (Le Noyau Fondateur), `GEN2.md` (La Révolution Souveraine), `HORIZON.md` (KpihX-Labs), avec [README.md](README.md) comme porte d'entrée narrative.
+- **Récit récentré sur le Homelab Centralisé (déc. 2025 → avr. 2026) :** `GEN1.md` (Le Socle Centralisé), `HORIZON.md` (KpihX-Labs) et [IDEAS.md](IDEAS.md) (ouvertures concrètes), avec [README.md](README.md) comme porte d'entrée narrative.
 - **Site statique haute fidélité (`site/`) :** Vite + remark/rehype, `_sidebar.md` comme source de navigation, recherche plein texte `Ctrl K`, thème sombre/clair, fil d'Ariane, sommaire de page, pager, Mermaid, liens relatifs multi-niveaux, `.nojekyll`.
-- **Archives Gen 2 documentées :** Sovereign Agent Kernel (`.agents/` + OpenCode V2 + skills), Fluid P2P meta-placement, `kpihx-bw`, `kk`, `vm-lab`, proxies souverains, `opencode-*`.
 
 ### Changed
 - **Rename complet :** `kpihx-labs/presentation` ➔ `kpihx-labs/k-homelab-presentation` (local, GitLab ID 79774010, GitHub), remotes SSH propres, pages `https://kpihx-labs.github.io/k-homelab-presentation/`.

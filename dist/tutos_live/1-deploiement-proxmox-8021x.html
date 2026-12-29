@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🚀 Tuto Live 1 : Déploiement Proxmox sur Réseau Sécurisé (802.1X Filaire) — K-Homelab</title>
-  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — un homelab centralisé (déc. 2025 → avr. 2026) vers un cloud personnel zero-trust.">
   <link rel="icon" href="../assets/k-homelab-logo.png" type="image/png">
   <link rel="stylesheet" href="../assets/site.css">
   <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -18,8 +18,7 @@
       <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
     </div>
     <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../index.html">🏠 Accueil</a>
-<a class="nav-link" href="../GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
-<a class="nav-link" href="../GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="../GEN1.html">🧱 Le Socle Centralisé</a>
 <a class="nav-link" href="../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../VISION.html">🔭 Vision : l&#39;ADN</a>
 <a class="nav-link" href="../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
@@ -27,7 +26,7 @@
 <a class="nav-link" href="../PORTABILITY.html">🚜 Portabilité</a>
 <a class="nav-link" href="../IDEAS.html">💡 Ideas</a>
 <a class="nav-link" href="../CHANGELOG.html">📋 Changelog</a></div></details>
-<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/index.html">📘 Index des Tutos Live</a>
+<details class="nav-group" open><summary class="nav-group-title">📘 Tutos Live (12 guides)</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/index.html">📖 Index des Tutos Live</a>
 <a class="nav-link" href="../tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
 <a class="nav-link" href="../tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
 <a class="nav-link" href="../tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
@@ -43,10 +42,6 @@
 <a class="nav-link" href="../tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="../tutos_live/templates/index.html">Index des 26 Templates</a>
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
-<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
 <a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
@@ -54,7 +49,6 @@
     <div class="sidebar-foot">
       <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
-      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
       <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
     </div>
   </aside>
@@ -62,10 +56,10 @@
   <div class="page-shell">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
-      <div class="breadcrumb"><a href="../index.html">Accueil</a><span class="crumb-sep">/</span><span>Gen 1 · Tutos Live</span><span class="crumb-sep">/</span><span>1 Deploiement Proxmox 8021x</span></div>
+      <div class="breadcrumb"><a href="../index.html">Accueil</a><span class="crumb-sep">/</span><span>Tutos Live</span><span class="crumb-sep">/</span><span>1 Deploiement Proxmox 8021x</span></div>
       <div class="topbar-actions">
-        <a class="icon-btn topbar-link" href="../GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
-        <a class="icon-btn topbar-link" href="../GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="../GEN1.html" title="Le Socle Centralisé — Architecture & Tutos">Socle</a>
+        <a class="icon-btn topbar-link" href="../tutos_live/index.html" title="Index des 12 Tutos Live">Tutos</a>
         <a class="icon-btn topbar-link" href="../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
       </div>
@@ -285,7 +279,7 @@ Si vous ne faites pas cela, vos <code>apt update</code> tourneront dans le vide.
 </code></pre>
 <p><em>(Bon à savoir : La résolution des noms de domaine (DNS) est gérée par le fichier <code>/etc/resolv.conf</code>, qui doit pointer vers les serveurs de l'école ou <code>127.0.0.53</code> avec systemd-resolved).</em></p>
 <p><strong>✅ Le Test Ultime (PHASE 8) :</strong>
-Exécutez <code>apt update</code>. Si la liste des dépôts défile sans erreur "Timeout", félicitations ! Votre serveur est officiellement sorti de sa quarantaine et est prêt pour la production. Prochaine étape : ouvrir des ports et créer la première usine Docker.</p></article><nav class="pager"><a class="pager-card prev" href="../tutos_live/index.html"><span class="pager-label">← Précédent</span><span class="pager-title">📘 Index des Tutos Live</span></a><a class="pager-card next" href="../tutos_live/2-mise-en-place-homelab.html"><span class="pager-label">Suivant →</span><span class="pager-title">2. Docker-Host &amp; Routage Traefik</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+Exécutez <code>apt update</code>. Si la liste des dépôts défile sans erreur "Timeout", félicitations ! Votre serveur est officiellement sorti de sa quarantaine et est prêt pour la production. Prochaine étape : ouvrir des ports et créer la première usine Docker.</p></article><nav class="pager"><a class="pager-card prev" href="../tutos_live/index.html"><span class="pager-label">← Précédent</span><span class="pager-title">📖 Index des Tutos Live</span></a><a class="pager-card next" href="../tutos_live/2-mise-en-place-homelab.html"><span class="pager-label">Suivant →</span><span class="pager-title">2. Docker-Host &amp; Routage Traefik</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
       <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-phase-0--préparation-et-compréhension-du-problème">🛑 PHASE 0 : PRÉPARATION ET COMPRÉHENSION DU PROBLÈME</a></li><li class="toc-depth-2"><a href="#-phase-1--le-hack-openssl-critique-sur-debian-12--proxmox-8">🔓 PHASE 1 : LE &quot;HACK&quot; OPENSSL (CRITIQUE SUR DEBIAN 12 / PROXMOX 8)</a></li><li class="toc-depth-2"><a href="#-phase-2--configuration-de-wpa_supplicant-lauthentification">🔑 PHASE 2 : CONFIGURATION DE WPA_SUPPLICANT (L&#39;AUTHENTIFICATION)</a></li><li class="toc-depth-2"><a href="#️-phase-3--le-test-manuel-debugging-avant-automatisation">🛠️ PHASE 3 : LE TEST MANUEL (DEBUGGING AVANT AUTOMATISATION)</a></li><li class="toc-depth-3"><a href="#-cas-de-débogage-debug-lors-du-test-">🩺 CAS DE DÉBOGAGE (DEBUG) LORS DU TEST :</a></li><li class="toc-depth-2"><a href="#️-phase-4--configuration-réseau-définitive-interfaces">🏗️ PHASE 4 : CONFIGURATION RÉSEAU DÉFINITIVE (INTERFACES)</a></li><li class="toc-depth-2"><a href="#-phase-5--dépannage-post-reboot-ip-et-routage">🚨 PHASE 5 : DÉPANNAGE POST-REBOOT (IP ET ROUTAGE)</a></li><li class="toc-depth-3"><a href="#-cas-de-débogage-1--la-schizophrénie-double-ip">🩺 CAS DE DÉBOGAGE 1 : La Schizophrénie (Double IP)</a></li><li class="toc-depth-3"><a href="#-cas-de-débogage-2--le-désert-pas-dip-du-tout">🩺 CAS DE DÉBOGAGE 2 : Le Désert (Pas d&#39;IP du tout)</a></li><li class="toc-depth-2"><a href="#-phase-6--optimisation--identité-statique-du-cluster">🔒 PHASE 6 : OPTIMISATION — IDENTITÉ STATIQUE DU CLUSTER</a></li><li class="toc-depth-2"><a href="#-phase-7--accès-internet-et-proxy-système">🌐 PHASE 7 : ACCÈS INTERNET ET PROXY SYSTÈME</a></li></ul></nav>
     </div>
   </div>

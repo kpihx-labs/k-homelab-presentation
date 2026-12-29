@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🏛️ K-Homelab — L&#39;Odyssée Souveraine — K-Homelab</title>
-  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — un homelab centralisé (déc. 2025 → avr. 2026) vers un cloud personnel zero-trust.">
   <link rel="icon" href="assets/k-homelab-logo.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
   <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -18,8 +18,7 @@
       <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
     </div>
     <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="index.html">🏠 Accueil</a>
-<a class="nav-link" href="GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
-<a class="nav-link" href="GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="GEN1.html">🧱 Le Socle Centralisé</a>
 <a class="nav-link" href="HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="VISION.html">🔭 Vision : l&#39;ADN</a>
 <a class="nav-link" href="STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
@@ -27,7 +26,7 @@
 <a class="nav-link" href="PORTABILITY.html">🚜 Portabilité</a>
 <a class="nav-link" href="IDEAS.html">💡 Ideas</a>
 <a class="nav-link" href="CHANGELOG.html">📋 Changelog</a></div></details>
-<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📘 Index des Tutos Live</a>
+<details class="nav-group" open><summary class="nav-group-title">📘 Tutos Live (12 guides)</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📖 Index des Tutos Live</a>
 <a class="nav-link" href="tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
 <a class="nav-link" href="tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
 <a class="nav-link" href="tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
@@ -43,10 +42,6 @@
 <a class="nav-link" href="tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/templates/index.html">Index des 26 Templates</a>
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
-<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
 <a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
@@ -54,7 +49,6 @@
     <div class="sidebar-foot">
       <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
-      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
       <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
     </div>
   </aside>
@@ -64,8 +58,8 @@
       <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
       <div class="breadcrumb"><a href="index.html">Accueil</a></div>
       <div class="topbar-actions">
-        <a class="icon-btn topbar-link" href="GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
-        <a class="icon-btn topbar-link" href="GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="GEN1.html" title="Le Socle Centralisé — Architecture & Tutos">Socle</a>
+        <a class="icon-btn topbar-link" href="tutos_live/index.html" title="Index des 12 Tutos Live">Tutos</a>
         <a class="icon-btn topbar-link" href="HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
       </div>
@@ -73,42 +67,42 @@
     <div class="content-grid home-grid">
       <main id="content"><article class="prose"><span id="-️-k-homelab--lodyssée-souveraine" class="anchor-alias"></span><span id="🏛️-k-homelab--lodyssée-souveraine" class="anchor-alias"></span><h1 id="️-k-homelab--lodyssée-souveraine">🏛️ K-Homelab — L'Odyssée Souveraine<a href="#️-k-homelab--lodyssée-souveraine" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
 <div class="kh-hero" style="background-image: linear-gradient(135deg, rgba(78,201,176,.16), rgba(56,189,248,.08) 55%, transparent), url(&#x27;assets/k-homelab-bg.png&#x27;); background-size: cover; background-position: center;">
-  <p class="kh-eyebrow">KπX Labs · Infrastructure Souveraine · 2025 → 2026</p>
+  <p class="kh-eyebrow">KπX Labs · Infrastructure Souveraine · Décembre 2025 → Avril 2026</p>
   <span id="-du-vieux-laptop-sur-eduroam-au-cloud-personnel-zero-trust" class="anchor-alias"></span><h1 id="du-vieux-laptop-sur-eduroam-au-cloud-personnel-zero-trust">Du vieux laptop sur eduroam au cloud personnel zero-trust<a href="#du-vieux-laptop-sur-eduroam-au-cloud-personnel-zero-trust" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
-  <p class="kh-lead">K-Homelab est la « Boîte Noire » vivante de KpihX Labs : une infrastructure qui n'a jamais été achetée clé en main, mais forgée problème après problème. Trois générations, une seule exigence — <strong>0 Trust · 100 % Control · 0 Magic · 100 % Transparence</strong>.</p>
+  <p class="kh-lead">K-Homelab est la « Boîte Noire » vivante de KpihX Labs : un homelab centralisé, jamais acheté clé en main, forgé problème après problème. Une seule exigence, du premier câble jusqu'au dernier certificat — <strong>0 Trust · 100 % Control · 0 Magic · 100 % Transparence</strong>.</p>
   <div class="kh-chips">
-    <span class="kh-chip gen1">🧱 Gen 1 · Le Noyau Fondateur</span>
-    <span class="kh-chip gen2">⚡ Gen 2 · La Révolution Souveraine</span>
-    <span class="kh-chip horizon">🔭 Horizon · KpihX-Labs</span>
+    <span class="kh-chip core">🧱 Le Socle Centralisé</span>
+    <span class="kh-chip horizon">📖 Tutos Live</span>
+    <span class="kh-chip horizon">🔭 Horizon</span>
   </div>
 </div>
 <div class="kh-stat-row">
-  <div class="kh-stat"><b>3</b><span>générations d'architecture</span></div>
-  <div class="kh-stat"><b>15</b><span>documents &#x26; tutos live</span></div>
+  <div class="kh-stat"><b>1</b><span>Docker-Host centralisé</span></div>
+  <div class="kh-stat"><b>12</b><span>tutos live documentés</span></div>
   <div class="kh-stat"><b>26</b><span>templates immuables</span></div>
   <div class="kh-stat"><b>100 %</b><span>transparence documentaire</span></div>
 </div>
-<span id="le-fil-rouge--trois-générations-une-seule-trajectoire" class="anchor-alias"></span><span id="🧭-le-fil-rouge--trois-générations-une-seule-trajectoire" class="anchor-alias"></span><h2 id="-le-fil-rouge--trois-générations-une-seule-trajectoire">🧭 Le fil rouge : trois générations, une seule trajectoire<a href="#-le-fil-rouge--trois-générations-une-seule-trajectoire" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="le-fil-rouge--un-seul-serveur-une-maîtrise-complète" class="anchor-alias"></span><span id="🧭-le-fil-rouge--un-seul-serveur-une-maîtrise-complète" class="anchor-alias"></span><h2 id="-le-fil-rouge--un-seul-serveur-une-maîtrise-complète">🧭 Le fil rouge : un seul serveur, une maîtrise complète<a href="#-le-fil-rouge--un-seul-serveur-une-maîtrise-complète" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <div class="kh-grid">
   <div class="kh-card">
-    <span class="kh-chip gen1">Gen 1</span>
-    <span id="le-noyau-fondateur" class="anchor-alias"></span><span id="🧱-le-noyau-fondateur" class="anchor-alias"></span><h3 id="-le-noyau-fondateur">🧱 Le Noyau Fondateur<a href="#-le-noyau-fondateur" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
-    <p>Un laptop AMD à l'écran brisé, branché derrière le réseau 802.1X de l'X. Proxmox, Docker-Host, Traefik, Tailscale, AdGuard, Cloudflare Zero Trust, DNS-01, n8n, sauvegardes 3-2-1, Watchdog, Termux.</p>
-    <p><strong>Leçons :</strong> rendre l'instable stable, et documenter chaque « pourquoi » avant chaque commande.</p>
-    <a class="kh-card-link" href="GEN1.html">Explorer Gen 1 →</a>
+    <span class="kh-chip core">Architecture</span>
+    <span id="le-socle-centralisé" class="anchor-alias"></span><span id="🧱-le-socle-centralisé" class="anchor-alias"></span><h3 id="-le-socle-centralisé">🧱 Le Socle Centralisé<a href="#-le-socle-centralisé" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+    <p>Un laptop AMD à l'écran brisé, branché derrière le réseau 802.1X de l'X. Proxmox VE 8, un LXC Docker-Host, Traefik, AdGuard Home, Tailscale, Cloudflare Zero Trust, DNS-01, n8n, sauvegardes 3-2-1, Watchtower, Network Watchdog et Termux.</p>
+    <p><strong>Leçons :</strong> rendre l'instable stable, puis rendre la stabilité reproductible et documenter chaque « pourquoi » avant chaque commande.</p>
+    <a class="kh-card-link" href="GEN1.html">Explorer l'architecture →</a>
   </div>
   <div class="kh-card">
-    <span class="kh-chip gen2">Gen 2</span>
-    <span id="la-révolution-souveraine" class="anchor-alias"></span><span id="⚡-la-révolution-souveraine" class="anchor-alias"></span><h3 id="-la-révolution-souveraine">⚡ La Révolution Souveraine<a href="#-la-révolution-souveraine" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
-    <p>Le monolithe « un seul Docker-Host » cède la place au <strong>meta-placement P2P Fluid</strong> ; le savoir devient un <strong>Sovereign Agent Kernel</strong> (<code>.agents/</code>, OpenCode V2, skills) ; les proxies et outils souverains prennent le relais.</p>
-    <p><strong>Leçons :</strong> l'infrastructure devient mobile, reproductible et augmentée par des agents.</p>
-    <a class="kh-card-link" href="GEN2.html">Explorer Gen 2 →</a>
+    <span class="kh-chip core">Tutos</span>
+    <span id="douze-tutos-live-zéro-raccourci" class="anchor-alias"></span><span id="📖-douze-tutos-live-zéro-raccourci" class="anchor-alias"></span><h3 id="-douze-tutos-live-zéro-raccourci">📖 Douze tutos live, zéro raccourci<a href="#-douze-tutos-live-zéro-raccourci" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+    <p>De <code>wpa_supplicant</code> au wildcard Let's Encrypt en DNS-01 : chaque étape est écrite « Problème ➔ Pourquoi ➔ Solution », avec ses templates versionnés et ses post-mortems (boucle DNS circulaire, NAT <code>vmbr1</code>, ProxyJump).</p>
+    <p><strong>Leçons :</strong> la reproductibilité naît de la transparence, pas de la magie.</p>
+    <a class="kh-card-link" href="tutos_live/index.html">Ouvrir l'index des tutos →</a>
   </div>
   <div class="kh-card">
     <span class="kh-chip horizon">Horizon</span>
-    <span id="kpihx-labs" class="anchor-alias"></span><span id="🔭-kpihx-labs" class="anchor-alias"></span><h3 id="-kpihx-labs">🔭 KpihX-Labs<a href="#-kpihx-labs" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
-    <p>Un cloud personnel zero-trust, une vision ambiante de l'IA au service de l'humain : transmettre, simplifier, outiller — sans jamais sacrifier la transparence.</p>
-    <p><strong>Direction :</strong> documentation vivante → PaaS artisanal → Cloud OS → Lab IA.</p>
+    <span id="la-suite-du-voyage" class="anchor-alias"></span><span id="🔭-la-suite-du-voyage" class="anchor-alias"></span><h3 id="-la-suite-du-voyage">🔭 La suite du voyage<a href="#-la-suite-du-voyage" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h3>
+    <p>Consolider ce cloud personnel zero-trust : supervision plus fine, automatisation de la restauration, documentation vivante et transmission. Une piste distribuée / décentralisée reste à l'état d'embryon de réflexion.</p>
+    <p><strong>Direction :</strong> rendre visible ce qui est caché, simple ce qui est complexe, humain ce qui est technique.</p>
     <a class="kh-card-link" href="HORIZON.html">Explorer l'Horizon →</a>
   </div>
 </div>
@@ -122,16 +116,12 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a></td>
-<td>Le socle historique et l'index complet des 15 tutos live, groupés par couche (hyperviseur, routage, réseau, exposition, données, sécurité, annexes).</td>
-</tr>
-<tr>
-<td><a href="GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a></td>
-<td><code>.agents/</code> + OpenCode V2 + skills, Fluid (P2P meta-placement), proxies souverains, <code>kpihx-bw</code>, <code>kk</code>, <code>vm-lab</code>, <code>opencode-*</code>.</td>
+<td><a href="GEN1.html">🧱 Le Socle Centralisé</a></td>
+<td>L'architecture réelle (déc. 2025 → avr. 2026) et l'index complet des 12 tutos live, groupés par couche (hyperviseur, routage, réseau, exposition, données, sécurité, annexes).</td>
 </tr>
 <tr>
 <td><a href="HORIZON.html">🔭 Horizon — KpihX-Labs</a></td>
-<td>Le cloud personnel zero-trust, l'ambient AI, les Visions 0→3 et la feuille de route.</td>
+<td>Le cloud personnel zero-trust, les Forces et Visions 0→3 réalignées sur le lab, et les ouvertures à venir.</td>
 </tr>
 <tr>
 <td><a href="VISION.html">🔭 Vision : l'ADN</a></td>
@@ -139,11 +129,11 @@
 </tr>
 <tr>
 <td><a href="STATE_OF_THE_ART.html">🏗️ État de l'Art</a></td>
-<td>La cartographie technique détaillée du Noyau Fondateur (14 services, split DNS, DNS-01, OAuth).</td>
+<td>La cartographie technique détaillée du Noyau Centralisé (14 services, split DNS, DNS-01, OAuth).</td>
 </tr>
 <tr>
 <td><a href="EVOLUTION.html">🕒 Évolution</a></td>
-<td>Le journal chronologique, de Proxmox VE 8 à Phoenix v3.1 et à la Gen 2.</td>
+<td>Le journal chronologique, de Proxmox VE 8 à Phoenix v3.1.</td>
 </tr>
 <tr>
 <td><a href="PORTABILITY.html">🚜 Portabilité</a></td>
@@ -151,7 +141,11 @@
 </tr>
 <tr>
 <td><a href="IDEAS.html">💡 Ideas</a></td>
-<td>RAG local, Sentinel V2, Cloud OS, Lab IA souverain.</td>
+<td>Les ouvertures concrètes et cohérentes alignées sur ce homelab.</td>
+</tr>
+<tr>
+<td><a href="CHANGELOG.html">📋 Changelog</a></td>
+<td>L'historique des versions du site et de la documentation.</td>
 </tr>
 </tbody>
 </table>
@@ -177,10 +171,6 @@
 <td><a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer" class="external-link">gitlab.com/kpihx-labs/k-homelab-presentation</a></td>
 </tr>
 <tr>
-<td>⚡ Fluid — meta-placement P2P</td>
-<td><a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer" class="external-link">github.com/kpihx-labs/fluid</a></td>
-</tr>
-<tr>
 <td>🔬 ScienCurious (site sœur)</td>
 <td><a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer" class="external-link">kpihx-labs.github.io/sciencurious</a></td>
 </tr>
@@ -190,15 +180,15 @@
 <p><strong>Règle de transparence :</strong> chaque tutoriel est écrit « Problème ➔ Pourquoi ➔ Solution », avec les templates immuables qui l'accompagnent dans <a href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer" class="external-link"><code>tutos_live/templates/</code></a>. Rien n'est compressé, rien n'est caché.</p>
 </blockquote>
 <span id="-️-construction-du-site" class="anchor-alias"></span><span id="🛠️-construction-du-site" class="anchor-alias"></span><h2 id="️-construction-du-site">🛠️ Construction du site<a href="#️-construction-du-site" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
-<p>Ce site statique est compilé par <code>site/</code> (Vite + remark/rehype, architecture/modelé sur ScienCurious) : navigation latérale persistante, recherche plein texte <code>Ctrl K</code>, thème sombre/clair, fil d'Ariane, sommaire de page, pager précédent/suivant, diagrammes Mermaid et colorisation du code.</p>
+<p>Ce site statique est compilé par <code>site/</code> (Vite + remark/rehype, architecture modelée sur ScienCurious) : navigation latérale persistante, recherche plein texte <code>Ctrl K</code>, thème sombre/clair, fil d'Ariane, sommaire de page, pager précédent/suivant, diagrammes Mermaid et colorisation du code.</p>
 <pre><code class="hljs language-bash">npm --prefix site install   <span class="hljs-comment"># une fois</span>
 make build                  <span class="hljs-comment"># compile les .md + assets -> dist/</span>
 make check                  <span class="hljs-comment"># audits liens, templates et tutos</span>
 make serve                  <span class="hljs-comment"># aperçu local de dist/</span>
 </code></pre>
 <span id="-️-auteur" class="anchor-alias"></span><span id="✍️-auteur" class="anchor-alias"></span><h2 id="️-auteur">✍️ Auteur<a href="#️-auteur" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
-<p><strong>KpihX</strong> — École Polytechnique X24 · Applied Math &#x26; CS · souveraineté, transparence, ingénierie vivante.</p></article><nav class="pager"><a class="pager-card next" href="GEN1.html"><span class="pager-label">Suivant →</span><span class="pager-title">🧱 Gen 1 — Le Noyau Fondateur</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
-      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-le-fil-rouge--trois-générations-une-seule-trajectoire">🧭 Le fil rouge : trois générations, une seule trajectoire</a></li><li class="toc-depth-3"><a href="#-le-noyau-fondateur">🧱 Le Noyau Fondateur</a></li><li class="toc-depth-3"><a href="#-la-révolution-souveraine">⚡ La Révolution Souveraine</a></li><li class="toc-depth-3"><a href="#-kpihx-labs">🔭 KpihX-Labs</a></li><li class="toc-depth-2"><a href="#️-carte-de-la-documentation">🗺️ Carte de la documentation</a></li><li class="toc-depth-2"><a href="#-surfaces-live--dépôts">🔗 Surfaces live &amp; dépôts</a></li><li class="toc-depth-2"><a href="#️-construction-du-site">🛠️ Construction du site</a></li><li class="toc-depth-2"><a href="#️-auteur">✍️ Auteur</a></li></ul></nav>
+<p><strong>KpihX</strong> — École Polytechnique X24 · Applied Math &#x26; CS · souveraineté, transparence, ingénierie vivante.</p></article><nav class="pager"><a class="pager-card next" href="GEN1.html"><span class="pager-label">Suivant →</span><span class="pager-title">🧱 Le Socle Centralisé</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-le-fil-rouge--un-seul-serveur-une-maîtrise-complète">🧭 Le fil rouge : un seul serveur, une maîtrise complète</a></li><li class="toc-depth-3"><a href="#-le-socle-centralisé">🧱 Le Socle Centralisé</a></li><li class="toc-depth-3"><a href="#-douze-tutos-live-zéro-raccourci">📖 Douze tutos live, zéro raccourci</a></li><li class="toc-depth-3"><a href="#-la-suite-du-voyage">🔭 La suite du voyage</a></li><li class="toc-depth-2"><a href="#️-carte-de-la-documentation">🗺️ Carte de la documentation</a></li><li class="toc-depth-2"><a href="#-surfaces-live--dépôts">🔗 Surfaces live &amp; dépôts</a></li><li class="toc-depth-2"><a href="#️-construction-du-site">🛠️ Construction du site</a></li><li class="toc-depth-2"><a href="#️-auteur">✍️ Auteur</a></li></ul></nav>
     </div>
   </div>
   <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">

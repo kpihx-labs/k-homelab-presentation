@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🔭 Horizon — KpihX-Labs — K-Homelab</title>
-  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — un homelab centralisé (déc. 2025 → avr. 2026) vers un cloud personnel zero-trust.">
   <link rel="icon" href="assets/k-homelab-logo.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
   <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -18,8 +18,7 @@
       <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
     </div>
     <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="index.html">🏠 Accueil</a>
-<a class="nav-link" href="GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
-<a class="nav-link" href="GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="GEN1.html">🧱 Le Socle Centralisé</a>
 <a class="nav-link" href="HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="VISION.html">🔭 Vision : l&#39;ADN</a>
 <a class="nav-link" href="STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
@@ -27,7 +26,7 @@
 <a class="nav-link" href="PORTABILITY.html">🚜 Portabilité</a>
 <a class="nav-link" href="IDEAS.html">💡 Ideas</a>
 <a class="nav-link" href="CHANGELOG.html">📋 Changelog</a></div></details>
-<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📘 Index des Tutos Live</a>
+<details class="nav-group" open><summary class="nav-group-title">📘 Tutos Live (12 guides)</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📖 Index des Tutos Live</a>
 <a class="nav-link" href="tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
 <a class="nav-link" href="tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
 <a class="nav-link" href="tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
@@ -43,10 +42,6 @@
 <a class="nav-link" href="tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/templates/index.html">Index des 26 Templates</a>
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
-<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
 <a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
@@ -54,7 +49,6 @@
     <div class="sidebar-foot">
       <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
-      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
       <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
     </div>
   </aside>
@@ -64,8 +58,8 @@
       <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
       <div class="breadcrumb"><a href="index.html">Accueil</a><span class="crumb-sep">/</span><span>Horizon</span></div>
       <div class="topbar-actions">
-        <a class="icon-btn topbar-link" href="GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
-        <a class="icon-btn topbar-link" href="GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="GEN1.html" title="Le Socle Centralisé — Architecture & Tutos">Socle</a>
+        <a class="icon-btn topbar-link" href="tutos_live/index.html" title="Index des 12 Tutos Live">Tutos</a>
         <a class="icon-btn topbar-link" href="HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
       </div>
@@ -73,31 +67,32 @@
     <div class="content-grid">
       <main id="content"><article class="prose"><span id="horizon--kpihx-labs" class="anchor-alias"></span><span id="🔭-horizon--kpihx-labs" class="anchor-alias"></span><h1 id="-horizon--kpihx-labs">🔭 Horizon — KpihX-Labs<a href="#-horizon--kpihx-labs" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h1>
 <blockquote>
-<p><strong>Direction :</strong> cloud personnel zero-trust &#x26; vision ambiante de l'IA.
-L'Horizon n'est pas une promesse de produit : c'est la trajectoire logique de <a href="GEN1.html">Gen 1</a> (maîtriser l'infrastructure) et de <a href="GEN2.html">Gen 2</a> (rendre l'infrastructure mobile et agentique).</p>
+<p><strong>Direction :</strong> approfondir et transmettre un cloud personnel zero-trust, né du <a href="GEN1.html">Socle Centralisé</a>.
+L'Horizon n'est pas une promesse de produit : c'est la trajectoire logique d'un homelab réel, construit de décembre 2025 à avril 2026 sur un seul serveur, et qui continue de mûrir sans jamais sacrifier la transparence.</p>
 </blockquote>
 <span id="le-cap--récupérer-sa-souveraineté-numérique" class="anchor-alias"></span><span id="🎯-le-cap--récupérer-sa-souveraineté-numérique" class="anchor-alias"></span><h2 id="-le-cap--récupérer-sa-souveraineté-numérique">🎯 Le cap : récupérer sa souveraineté numérique<a href="#-le-cap--récupérer-sa-souveraineté-numérique" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <p>KpihX-Labs est la transition de <strong>l'« île du local »</strong> vers la <strong>« presqu'île du cloud »</strong> — sans jamais confier la clé à un tiers opaque. Le principe n'a pas changé depuis le premier laptop sur eduroam :</p>
 <ul>
-<li><strong>0 Trust · 100 % Control</strong> : identité vérifiée à chaque saut (Tailscale, Cloudflare Access, OAuth, tokens scopés), aucun port ouvert par défaut.</li>
+<li><strong>0 Trust · 100 % Control</strong> : identité vérifiée à chaque saut (Tailscale, Cloudflare Access, OAuth Google, clés SSH uniquement), aucun port entrant ouvert par défaut.</li>
 <li><strong>0 Magic · 100 % Transparence</strong> : chaque « pourquoi » est écrit avant chaque « comment » ; les templates sont versionnés, jamais écrasés.</li>
-<li><strong>0 Hardcoding · 100 % Flexibilité</strong> : <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer" class="external-link"><code>Fluid</code></a> place les stacks, <code>~/.config/*.jsonc</code> porte la configuration, <code>.agents/</code> porte le savoir.</li>
+<li><strong>0 Hardcoding · 100 % Portabilité</strong> : les réglages propres à l'X sont isolés et documentés dans <a href="PORTABILITY.html">PORTABILITY.md</a> pour rebrancher le lab sur n'importe quel réseau.</li>
 </ul>
 <pre class="mermaid">flowchart LR
   subgraph TRUST["Zero-Trust Personnel"]
-    ID["Identité · Bitwarden / kpihx-bw"] --> MESH["Tailscale Mesh + Split DNS"]
-    MESH --> ACCESS["Cloudflare Access · OAuth"]
-    ACCESS --> GATE["Traefik + AI Gateway"]
+    ID["Identité · Bitwarden / clés SSH"] --> MESH["Tailscale Mesh + Split DNS"]
+    MESH --> ACCESS["Cloudflare Access · OAuth Google"]
+    ACCESS --> GATE["Traefik · DNS-01 · Cloudflare Tunnel"]
   end
-  subgraph AMBIENT["Vision Ambiante de l'IA"]
-    KERNEL[".agents/ · skills · OpenCode V2"] --> CTX["Contexte vivant · QMD / RAG local"]
-    CTX --> MODELS["Backends souverains · OpenVINO / Colibri / Ollaya / k-ais"]
-    MODELS --> HUMAN["Assistant proactif · Telegram / Web / Voix"]
+  subgraph LAB["Homelab Centralisé"]
+    CORE["Proxmox VE 8 · Docker-Host"] --> SVC["AdGuard · n8n · Vaultwarden · Sentinel"]
+    CORE --> RES["Sauvegardes 3-2-1 · Watchtower"]
+    CORE --> WATCH["Network Watchdog · Bouclier SSH"]
+    CORE --> MOBILE["Termux · accès mobile sans root"]
   end
-  GATE --> AMBIENT
-  HUMAN -->|"propose → feu vert → exécute → documente"| TRUST
+  GATE --> CORE
+  MESH --> CORE
 </pre>
-<span id="les-quatre-visions" class="anchor-alias"></span><span id="🧭-les-quatre-visions" class="anchor-alias"></span><h2 id="-les-quatre-visions">🧭 Les quatre Visions<a href="#-les-quatre-visions" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<span id="les-quatre-visions-ancrées-dans-le-réel" class="anchor-alias"></span><span id="🧭-les-quatre-visions-ancrées-dans-le-réel" class="anchor-alias"></span><h2 id="-les-quatre-visions-ancrées-dans-le-réel">🧭 Les quatre Visions, ancrées dans le réel<a href="#-les-quatre-visions-ancrées-dans-le-réel" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <p>Récit complet dans <a href="VISION.html">VISION.md</a>. En résumé :</p>
 <table>
 <thead>
@@ -111,57 +106,58 @@ L'Horizon n'est pas une promesse de produit : c'est la trajectoire logique de <a
 <tr>
 <td><strong>Vision 0 — Documentation vivante</strong></td>
 <td>Raconter le processus avant la solution, sans rien cacher</td>
-<td>🟢 Réalisée (ce site, <a href="GEN1.html">Gen 1</a>, <a href="GEN2.html">Gen 2</a>)</td>
+<td>🟢 Réalisée (ce site, <a href="GEN1.html">GEN1.md</a>, 12 tutos live)</td>
 </tr>
 <tr>
 <td><strong>Vision 1 — Déploiement transparent</strong></td>
-<td>Offrir un PaaS artisanal où la complexité est encapsulée, pas masquée</td>
-<td>🟢 En productivité (<code>fluid place</code>, CI, templates)</td>
+<td>Une usine logicielle lisible : GitLab CI/CD, Runner local, templates versionnés</td>
+<td>🟢 En productivité (<code>deploy</code> + <code>sync</code>, 26 templates)</td>
 </tr>
 <tr>
-<td><strong>Vision 2 — Cloud OS</strong></td>
-<td>Un espace de travail unifié : drive, codespace, cloudspace</td>
-<td>🟡 En construction (Nextcloud durci, Fluid carriers)</td>
+<td><strong>Vision 2 — Continuité &#x26; portabilité</strong></td>
+<td>Résister aux pannes réseau et aux déménagements : Watchdog V3, 3-2-1, Phoenix v3.1</td>
+<td>🟢 En production (<a href="PORTABILITY.html">PORTABILITY.md</a>)</td>
 </tr>
 <tr>
-<td><strong>Vision 3 — Lab IA</strong></td>
-<td>Expérimentation multi-modèles auto-hébergée, transparente, contrôlée</td>
-<td>🟢 AI Gateway + Studio v4.2 + QMD + backends souverains</td>
+<td><strong>Vision 3 — Automatisation utile</strong></td>
+<td>n8n privé, supervision Sentinel, alertes Telegram, mises à jour Watchtower</td>
+<td>🟢 En service, à approfondir (<a href="IDEAS.html">IDEAS.md</a>)</td>
 </tr>
 </tbody>
 </table>
-<span id="lia-comme-vision-ambiante-pas-comme-gadget" class="anchor-alias"></span><span id="✨-lia-comme-vision-ambiante-pas-comme-gadget" class="anchor-alias"></span><h2 id="-lia-comme-vision-ambiante-pas-comme-gadget">✨ L'IA comme vision ambiante, pas comme gadget<a href="#-lia-comme-vision-ambiante-pas-comme-gadget" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
-<p>L'IA n'est pas un chat de plus posé à côté du serveur. C'est le moyen de <strong>rendre la complexité lisible, navigable et humaine</strong> :</p>
+<span id="une-automation-au-service-de-lhumain" class="anchor-alias"></span><span id="✨-une-automation-au-service-de-lhumain" class="anchor-alias"></span><h2 id="-une-automation-au-service-de-lhumain">✨ Une automation au service de l'humain<a href="#-une-automation-au-service-de-lhumain" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>L'automatisation n'est pas un gadget posé à côté du serveur. C'est le moyen de <strong>rendre la complexité lisible, robuste et transmissible</strong> :</p>
 <ul>
-<li><strong>Comprendre l'architecture</strong> : le kernel (<code>.agents/</code> + skills + QMD/RAG local) porte le contexte, sans faire relire toute la documentation à chaque session.</li>
-<li><strong>Observer &#x26; diagnostiquer</strong> : Sentinel, Watchdog, logs, alertes Telegram, télémétrie SSE de l'AI Gateway.</li>
-<li><strong>Proposer avant d'agir</strong> : un copilote proactif qui suggère une réparation, attend le feu vert humain, exécute proprement puis documente.</li>
-<li><strong>Rester souverain</strong> : backends locaux (OpenVINO sur iGPU Intel Arc, Colibri, Ollaya, k-ais), tokens scopés, audit complet, zéro dépendance à un API gate opaque.</li>
+<li><strong>Comprendre l'architecture</strong> : un récit unique, des schémas Mermaid et des templates commentés, sans rien laisser dans l'ombre.</li>
+<li><strong>Observer &#x26; réparer</strong> : Network Watchdog V3, Sentinel, bouclier d'inactivité SSH, alertes Telegram et rapports de maintenance hebdomadaire.</li>
+<li><strong>Protéger</strong> : règle 3-2-1 (local, SSD externe, Google Drive), <code>hsh</code>, restauration déterministe et mises à jour contrôlées par Watchtower.</li>
+<li><strong>Rester souverain</strong> : <code>*.kpihx-labs.com</code> certifié en DNS-01, double accès privé <code>n8n.kpihx-labs.com</code> / <code>n8n.pve</code>, zéro dépendance à une API gate opaque.</li>
 </ul>
 <blockquote>
-<p><em>« Un assistant qui ne remplace pas l'humain, mais qui augmente l'humain. »</em> — <a href="VISION.html">VISION.md</a></p>
+<p><em>« Un serveur qui ne cache rien, qui se répare seul et que l'on peut reconstruire à partir de zéro. »</em> — <a href="VISION.html">VISION.md</a></p>
 </blockquote>
 <span id="trois-forces-qui-guident-tout" class="anchor-alias"></span><span id="🌐-trois-forces-qui-guident-tout" class="anchor-alias"></span><h2 id="-trois-forces-qui-guident-tout">🌐 Trois forces qui guident tout<a href="#-trois-forces-qui-guident-tout" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <ol>
 <li><strong>Curiosité (stimuli)</strong> — la force originelle qui a fait quitter l'île du local.</li>
-<li><strong>Simplification / transparence (IA)</strong> — rendre le complexe navigateable sans le rendre opaque.</li>
+<li><strong>Simplification / transparence</strong> — rendre le complexe navigable sans le rendre opaque.</li>
 <li><strong>Humain / partage (équipe &#x26; monde)</strong> — transmettre vivant, raconter les erreurs autant que les victoires.</li>
 </ol>
 <span id="-️-prochaines-étapes-concrètes" class="anchor-alias"></span><span id="🗺️-prochaines-étapes-concrètes" class="anchor-alias"></span><h2 id="️-prochaines-étapes-concrètes">🗺️ Prochaines étapes concrètes<a href="#️-prochaines-étapes-concrètes" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <p>Feuille de route détaillée dans <a href="IDEAS.html">IDEAS.md</a> :</p>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" disabled> RAG local sur l'ensemble de la documentation Markdown (indexation QMD / retrieval augmenté) ;</li>
-<li class="task-list-item"><input type="checkbox" disabled> Sentinel V2 : du tableau de bord à l'alerte agentique ;</li>
-<li class="task-list-item"><input type="checkbox" disabled> Copilote proactif fusionnant Sentinel + le kernel agentique ;</li>
-<li class="task-list-item"><input type="checkbox" disabled> Lab IA souverain multi-modèles (interface type Google AI Studio, auto-hébergée) ;</li>
-<li class="task-list-item"><input type="checkbox" disabled> Cloud OS complet (Codespace / Drive / Cloudspace) ;</li>
-<li class="task-list-item"><input type="checkbox" disabled> Showcase vidéo &#x26; schémas d'architecture dynamiques.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Durcir la supervision et les alertes autour de Sentinel, du Watchdog et de l'espace disque ;</li>
+<li class="task-list-item"><input type="checkbox" disabled> Documenter et tester la restauration complète (PRA) sur une machine neuve ;</li>
+<li class="task-list-item"><input type="checkbox" disabled> Étoffer les scénarios n8n privés pour la maintenance et la veille du lab ;</li>
+<li class="task-list-item"><input type="checkbox" disabled> Produire des schémas d'architecture et des démonstrations vidéo du parcours réel ;</li>
+<li class="task-list-item"><input type="checkbox" disabled> Éprouver la portabilité du lab sur un réseau domestique classique.</li>
 </ul>
 <span id="dimension-humaine" class="anchor-alias"></span><span id="🤝-dimension-humaine" class="anchor-alias"></span><h2 id="-dimension-humaine">🤝 Dimension humaine<a href="#-dimension-humaine" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <p>KpihX-Labs n'est pas un projet solitaire. Il est pensé comme un espace où d'autres passionnés peuvent rejoindre l'aventure, et où le reste du monde peut apprendre, s'inspirer et revivre le chemin — par les tutos, les récits, les vidéos et l'ouverture progressive des dépôts sous <a href="https://github.com/kpihx-labs" target="_blank" rel="noopener noreferrer" class="external-link"><code>kpihx-labs</code></a>.</p>
 <hr>
-<p><strong>Fil de lecture recommandé :</strong> <a href="index.html">Accueil</a> → <a href="GEN1.html">Gen 1</a> → <a href="GEN2.html">Gen 2</a> → <a href="HORIZON.html">Horizon</a> → <a href="VISION.html">Vision</a> → <a href="EVOLUTION.html">Évolution</a>.</p></article><nav class="pager"><a class="pager-card prev" href="GEN2.html"><span class="pager-label">← Précédent</span><span class="pager-title">⚡ Gen 2 — La Révolution Souveraine</span></a><a class="pager-card next" href="VISION.html"><span class="pager-label">Suivant →</span><span class="pager-title">🔭 Vision : l&#39;ADN</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
-      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-le-cap--récupérer-sa-souveraineté-numérique">🎯 Le cap : récupérer sa souveraineté numérique</a></li><li class="toc-depth-2"><a href="#-les-quatre-visions">🧭 Les quatre Visions</a></li><li class="toc-depth-2"><a href="#-lia-comme-vision-ambiante-pas-comme-gadget">✨ L&#39;IA comme vision ambiante, pas comme gadget</a></li><li class="toc-depth-2"><a href="#-trois-forces-qui-guident-tout">🌐 Trois forces qui guident tout</a></li><li class="toc-depth-2"><a href="#️-prochaines-étapes-concrètes">🗺️ Prochaines étapes concrètes</a></li><li class="toc-depth-2"><a href="#-dimension-humaine">🤝 Dimension humaine</a></li></ul></nav>
+<span id="à-suivre--vers-une-orchestration-distribuée--décentralisée-en-cours-de-conception" class="anchor-alias"></span><span id="🔭-à-suivre--vers-une-orchestration-distribuée--décentralisée-en-cours-de-conception" class="anchor-alias"></span><h2 id="-à-suivre--vers-une-orchestration-distribuée--décentralisée-en-cours-de-conception">🔭 À suivre — vers une orchestration distribuée / décentralisée en cours de conception<a href="#-à-suivre--vers-une-orchestration-distribuée--décentralisée-en-cours-de-conception" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+<p>Ce récit s'achève sur l'état réel d'un homelab centralisé. Une piste embryonnaire, <em>Fluid</em>, est aujourd'hui en réflexion pour explorer une orchestration distribuée / décentralisée : elle n'est ni déployée ni documentée ici, et n'engage en rien l'architecture décrite plus haut. À suivre, quand le besoin se fera réellement sentir.</p>
+<p><strong>Fil de lecture recommandé :</strong> <a href="index.html">Accueil</a> → <a href="GEN1.html">Socle Centralisé</a> → <a href="HORIZON.html">Horizon</a> → <a href="VISION.html">Vision</a> → <a href="EVOLUTION.html">Évolution</a> → <a href="IDEAS.html">Ideas</a>.</p></article><nav class="pager"><a class="pager-card prev" href="GEN1.html"><span class="pager-label">← Précédent</span><span class="pager-title">🧱 Le Socle Centralisé</span></a><a class="pager-card next" href="VISION.html"><span class="pager-label">Suivant →</span><span class="pager-title">🔭 Vision : l&#39;ADN</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-le-cap--récupérer-sa-souveraineté-numérique">🎯 Le cap : récupérer sa souveraineté numérique</a></li><li class="toc-depth-2"><a href="#-les-quatre-visions-ancrées-dans-le-réel">🧭 Les quatre Visions, ancrées dans le réel</a></li><li class="toc-depth-2"><a href="#-une-automation-au-service-de-lhumain">✨ Une automation au service de l&#39;humain</a></li><li class="toc-depth-2"><a href="#-trois-forces-qui-guident-tout">🌐 Trois forces qui guident tout</a></li><li class="toc-depth-2"><a href="#️-prochaines-étapes-concrètes">🗺️ Prochaines étapes concrètes</a></li><li class="toc-depth-2"><a href="#-dimension-humaine">🤝 Dimension humaine</a></li><li class="toc-depth-2"><a href="#-à-suivre--vers-une-orchestration-distribuée--décentralisée-en-cours-de-conception">🔭 À suivre — vers une orchestration distribuée / décentralisée en cours de conception</a></li></ul></nav>
     </div>
   </div>
   <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">

@@ -30,7 +30,6 @@ const DIST = path.join(ROOT, 'dist');
 const ROOT_DOCS = [
   'README.md',
   'GEN1.md',
-  'GEN2.md',
   'HORIZON.md',
   'VISION.md',
   'STATE_OF_THE_ART.md',
@@ -290,7 +289,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix, i
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)} — K-Homelab</title>
-  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — un homelab centralisé (déc. 2025 → avr. 2026) vers un cloud personnel zero-trust.">
   <link rel="icon" href="${prefix}assets/k-homelab-logo.png" type="image/png">
   <link rel="stylesheet" href="${prefix}assets/site.css">
   <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -307,7 +306,6 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix, i
     <div class="sidebar-foot">
       <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
-      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
       <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
     </div>
   </aside>
@@ -317,8 +315,8 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix, i
       <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
       <div class="breadcrumb">${breadcrumb}</div>
       <div class="topbar-actions">
-        <a class="icon-btn topbar-link" href="${prefix}GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
-        <a class="icon-btn topbar-link" href="${prefix}GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="${prefix}GEN1.html" title="Le Socle Centralisé — Architecture & Tutos">Socle</a>
+        <a class="icon-btn topbar-link" href="${prefix}tutos_live/index.html" title="Index des 12 Tutos Live">Tutos</a>
         <a class="icon-btn topbar-link" href="${prefix}HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
       </div>
@@ -343,8 +341,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix, i
 }
 
 const BREADCRUMB_LABELS = {
-  GEN1: 'Gen 1 · Noyau Fondateur',
-  GEN2: 'Gen 2 · Révolution Souveraine',
+  GEN1: 'Socle Centralisé',
   HORIZON: 'Horizon',
   VISION: 'Vision',
   STATE_OF_THE_ART: 'État de l’Art',
@@ -352,7 +349,7 @@ const BREADCRUMB_LABELS = {
   PORTABILITY: 'Portabilité',
   IDEAS: 'Ideas',
   CHANGELOG: 'Changelog',
-  tutos_live: 'Gen 1 · Tutos Live',
+  tutos_live: 'Tutos Live',
   n8n: 'n8n',
   security: 'Sécurité',
   annexes: 'Annexes',

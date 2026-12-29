@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EVOLUTION — K-Homelab</title>
-  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — du Noyau Fondateur à la Révolution Souveraine, vers un cloud personnel zero-trust.">
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — un homelab centralisé (déc. 2025 → avr. 2026) vers un cloud personnel zero-trust.">
   <link rel="icon" href="assets/k-homelab-logo.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
   <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -18,8 +18,7 @@
       <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
     </div>
     <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="index.html">🏠 Accueil</a>
-<a class="nav-link" href="GEN1.html">🧱 Gen 1 — Le Noyau Fondateur</a>
-<a class="nav-link" href="GEN2.html">⚡ Gen 2 — La Révolution Souveraine</a>
+<a class="nav-link" href="GEN1.html">🧱 Le Socle Centralisé</a>
 <a class="nav-link" href="HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="VISION.html">🔭 Vision : l&#39;ADN</a>
 <a class="nav-link" href="STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
@@ -27,7 +26,7 @@
 <a class="nav-link" href="PORTABILITY.html">🚜 Portabilité</a>
 <a class="nav-link" href="IDEAS.html">💡 Ideas</a>
 <a class="nav-link" href="CHANGELOG.html">📋 Changelog</a></div></details>
-<details class="nav-group" open><summary class="nav-group-title">🧱 Gen 1 · Tutos Fondateurs</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📘 Index des Tutos Live</a>
+<details class="nav-group" open><summary class="nav-group-title">📘 Tutos Live (12 guides)</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/index.html">📖 Index des Tutos Live</a>
 <a class="nav-link" href="tutos_live/1-deploiement-proxmox-8021x.html">1. Déploiement Proxmox 802.1X</a>
 <a class="nav-link" href="tutos_live/2-mise-en-place-homelab.html">2. Docker-Host &amp; Routage Traefik</a>
 <a class="nav-link" href="tutos_live/3-industrialisation-devops.html">3. Industrialisation CI/CD DevOps</a>
@@ -43,10 +42,6 @@
 <a class="nav-link" href="tutos_live/annexes/2-termux-ssh-toolkit.html">2. Termux SSH Homelab Toolkit</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">🧩 Templates</summary><div class="nav-group-body"><a class="nav-link" href="tutos_live/templates/index.html">Index des 26 Templates</a>
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates" target="_blank" rel="noopener noreferrer">Tous les templates sur GitHub</a></div></details></div></details>
-<details class="nav-group" open><summary class="nav-group-title">⚡ Gen 2 · Écosystème Souverain</summary><div class="nav-group-body"><a class="nav-link" href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Dépôt Fluid (P2P meta-placement)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer">kpihx-bw (CLI secrets)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer">kk (K&amp;K)</a>
-<a class="nav-link" href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer">vm-lab (KVM déclaratif)</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">🔗 Surfaces</summary><div class="nav-group-body"><a class="nav-link" href="https://kpihx-labs.github.io/k-homelab-presentation/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages</a>
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
 <a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
@@ -54,7 +49,6 @@
     <div class="sidebar-foot">
       <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
-      <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer">Fluid</a>
       <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
     </div>
   </aside>
@@ -64,19 +58,17 @@
       <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
       <div class="breadcrumb"><a href="index.html">Accueil</a><span class="crumb-sep">/</span><span>ÉVolution</span></div>
       <div class="topbar-actions">
-        <a class="icon-btn topbar-link" href="GEN1.html" title="Gen 1 — Noyau Fondateur">Gen 1</a>
-        <a class="icon-btn topbar-link" href="GEN2.html" title="Gen 2 — Révolution Souveraine">Gen 2</a>
+        <a class="icon-btn topbar-link" href="GEN1.html" title="Le Socle Centralisé — Architecture & Tutos">Socle</a>
+        <a class="icon-btn topbar-link" href="tutos_live/index.html" title="Index des 12 Tutos Live">Tutos</a>
         <a class="icon-btn topbar-link" href="HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
       </div>
     </header>
     <div class="content-grid">
-      <main id="content"><article class="prose"><span id="-2026--gen-2--la-révolution-souveraine" class="anchor-alias"></span><h2 id="2026--gen-2--la-révolution-souveraine">[2026] : Gen 2 — La Révolution Souveraine<a href="#2026--gen-2--la-révolution-souveraine" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
+      <main id="content"><article class="prose"><span id="-avril-2026--site-statique--transmission" class="anchor-alias"></span><h2 id="avril-2026--site-statique--transmission">[Avril 2026] : Site statique &#x26; transmission<a href="#avril-2026--site-statique--transmission" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <ul>
-<li><strong>Sovereign Agent Kernel :</strong> <code>.agents/</code> devient un vrai dépôt noyau (<code>kpihx-labs/agents</code>), pivoté par <code>~/.agents</code>, avec skills, règles, hooks et <code>AGENTS.md</code> symlinkés sur chaque infra ; <strong>OpenCode V2</strong> et la suite <code>opencode-*</code> (hooks, collab, tmux, task, worker, web-lens/voice/stream) font du savoir une infrastructure exécutable. (Voir <a href="GEN2.html">GEN2.md</a>).</li>
-<li><strong>Meta-placement P2P <code>Fluid</code> :</strong> le monolithe « un seul Docker-Host » de la Gen 1 est remplacé par <a href="https://github.com/kpihx-labs/fluid" target="_blank" rel="noopener noreferrer" class="external-link">kpihx-labs/fluid</a> — cluster 2 nœuds (<code>kpihx-pve-debian</code> ↔ <code>kpihx-ubuntu</code>), <code>fluid place / where / status</code>, leases, snapshots, backups chiffrés, <code>fluid-board</code>, AI Gateway v2.5 et stack <code>find</code>.</li>
-<li><strong>Sovereign Proxies &#x26; Tools :</strong> consolidation de <a href="https://github.com/kpihx-labs/kpihx-bw" target="_blank" rel="noopener noreferrer" class="external-link"><code>kpihx-bw</code></a> (CLI <code>k-bw</code> + MCP), <a href="https://github.com/kpihx-labs/kk" target="_blank" rel="noopener noreferrer" class="external-link"><code>kk</code></a>, <a href="https://github.com/kpihx-labs/vm-lab" target="_blank" rel="noopener noreferrer" class="external-link"><code>vm-lab</code></a> et des proxies souverains (<code>browser</code>, <code>desk</code>, <code>link</code>, <code>mail</code>, <code>proxy-gateway</code>, <code>tg</code>, <code>tick</code>, <code>ts</code>, <code>whats</code>).</li>
-<li><strong>Refonte documentaire &#x26; rename :</strong> <code>kpihx-labs/presentation</code> ➔ <code>kpihx-labs/k-homelab-presentation</code> ; construction d'un site statique haute fidélité (Vite + remark/rehype, navigation latérale, recherche plein texte, thème sombre/clair, Mermaid) sur GitHub Pages ; récit réorganisé en <strong>Gen 1 / Gen 2 / Horizon</strong> avec conservation intégrale des 15 tutos live. (Voir <a href="index.html">README.md</a>, <a href="GEN1.html">GEN1.md</a>, <a href="HORIZON.html">HORIZON.md</a>).</li>
+<li><strong>Refonte documentaire &#x26; rename :</strong> <code>kpihx-labs/presentation</code> ➔ <code>kpihx-labs/k-homelab-presentation</code> ; construction d'un site statique haute fidélité (Vite + remark/rehype, navigation latérale, recherche plein texte <code>Ctrl K</code>, thème sombre/clair, Mermaid) publié sur GitHub Pages.</li>
+<li><strong>Récit récentré :</strong> <a href="index.html">README.md</a>, <a href="GEN1.html">GEN1.md</a> (Le Socle Centralisé), <a href="HORIZON.html">HORIZON.md</a> et <a href="IDEAS.html">IDEAS.md</a> relatent uniquement l'aventure réelle du homelab centralisé (déc. 2025 → avr. 2026), avec conservation intégrale des <strong>12 tutos live</strong> et des <strong>26 templates immuables</strong>.</li>
 </ul>
 <span id="-avril-2026--stabilisation-phoenix-v31" class="anchor-alias"></span><h2 id="avril-2026--stabilisation-phoenix-v31">[Avril 2026] : Stabilisation "Phoenix v3.1"<a href="#avril-2026--stabilisation-phoenix-v31" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <ul>
@@ -98,7 +90,6 @@
 <li><strong>Standardisation du Versioning :</strong> Adoption de la règle d'immutabilité des templates (<code>xxxx.yaml</code> ➔ <code>xxxx.2.yaml</code>) pour préserver l'historique narratif.</li>
 <li><strong>Usine de Validation :</strong> Mise en place de scripts de tests full-verbose (<a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_links.sh" target="_blank" rel="noopener noreferrer" class="external-link">check_links.sh</a>, <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_templates.sh" target="_blank" rel="noopener noreferrer" class="external-link">check_templates.sh</a>, <a href="https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_tutos.sh" target="_blank" rel="noopener noreferrer" class="external-link">check_tutos.sh</a>) pour garantir l'intégrité du maillage technique.</li>
 <li><strong>Intelligence Documentaire :</strong> Intégration d'un moteur de recherche full-text et d'un thème sombre dynamique.</li>
-<li><strong>Consolidation du Mandat Agent :</strong> Inscription de la philosophie de reproductibilité par scripts et de proactivité dans <a href="GEN2.html">GEN2 : La Révolution Souveraine</a>.</li>
 </ul>
 <span id="-décembre-2025--transparence-et-accès-public" class="anchor-alias"></span><h2 id="décembre-2025--transparence-et-accès-public">[Décembre 2025] : Transparence et Accès Public<a href="#décembre-2025--transparence-et-accès-public" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <ul>
@@ -139,7 +130,7 @@
 <li>Hack de l'auth 802.1X via <code>wpa_supplicant</code> et OpenSSL <code>SECLEVEL=0</code>. (Voir <a href="tutos_live/1-deploiement-proxmox-8021x.html">Tuto 1</a>)</li>
 <li>Première sécurisation SSH (Port 2222, clés uniquement). (Voir <a href="tutos_live/security/3-bouclier-inactivite-ssh.html">Sécurité 3 : Le Bouclier d'Inactivité (Auto-Logout &#x26; SSH Timeout)</a>)</li>
 </ul></article><nav class="pager"><a class="pager-card prev" href="STATE_OF_THE_ART.html"><span class="pager-label">← Précédent</span><span class="pager-title">🏗️ État de l&#39;Art</span></a><a class="pager-card next" href="PORTABILITY.html"><span class="pager-label">Suivant →</span><span class="pager-title">🚜 Portabilité</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
-      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#2026--gen-2--la-révolution-souveraine">[2026] : Gen 2 — La Révolution Souveraine</a></li><li class="toc-depth-2"><a href="#avril-2026--stabilisation-phoenix-v31">[Avril 2026] : Stabilisation &quot;Phoenix v3.1&quot;</a></li><li class="toc-depth-2"><a href="#février-2026--lère-de-lauto-validation-et-de-lexpérience-web">[Février 2026] : L&#39;Ère de l&#39;Auto-Validation et de l&#39;Expérience Web</a></li><li class="toc-depth-2"><a href="#décembre-2025--transparence-et-accès-public">[Décembre 2025] : Transparence et Accès Public</a></li><li class="toc-depth-2"><a href="#décembre-2025--lusine-logicielle">[Décembre 2025] : L&#39;Usine Logicielle</a></li><li class="toc-depth-2"><a href="#décembre-2025--le-réseau-invisible">[Décembre 2025] : Le Réseau Invisible</a></li><li class="toc-depth-2"><a href="#décembre-2025--stabilisation--hardware">[Décembre 2025] : Stabilisation &amp; Hardware</a></li><li class="toc-depth-2"><a href="#décembre-2025--fondation--survie">[Décembre 2025] : Fondation &amp; Survie</a></li></ul></nav>
+      <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#avril-2026--site-statique--transmission">[Avril 2026] : Site statique &amp; transmission</a></li><li class="toc-depth-2"><a href="#avril-2026--stabilisation-phoenix-v31">[Avril 2026] : Stabilisation &quot;Phoenix v3.1&quot;</a></li><li class="toc-depth-2"><a href="#février-2026--lère-de-lauto-validation-et-de-lexpérience-web">[Février 2026] : L&#39;Ère de l&#39;Auto-Validation et de l&#39;Expérience Web</a></li><li class="toc-depth-2"><a href="#décembre-2025--transparence-et-accès-public">[Décembre 2025] : Transparence et Accès Public</a></li><li class="toc-depth-2"><a href="#décembre-2025--lusine-logicielle">[Décembre 2025] : L&#39;Usine Logicielle</a></li><li class="toc-depth-2"><a href="#décembre-2025--le-réseau-invisible">[Décembre 2025] : Le Réseau Invisible</a></li><li class="toc-depth-2"><a href="#décembre-2025--stabilisation--hardware">[Décembre 2025] : Stabilisation &amp; Hardware</a></li><li class="toc-depth-2"><a href="#décembre-2025--fondation--survie">[Décembre 2025] : Fondation &amp; Survie</a></li></ul></nav>
     </div>
   </div>
   <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">

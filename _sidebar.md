@@ -2,8 +2,7 @@
 
 - **🧭 L'Odyssée**
   - [🏠 Accueil](README.md)
-  - [🧱 Gen 1 — Le Noyau Fondateur](GEN1.md)
-  - [⚡ Gen 2 — La Révolution Souveraine](GEN2.md)
+  - [🧱 Le Socle Centralisé](GEN1.md)
   - [🔭 Horizon — KpihX-Labs](HORIZON.md)
 
 - **📖 Récit & Cartographie**
@@ -14,8 +13,8 @@
   - [💡 Ideas](IDEAS.md)
   - [📋 Changelog](CHANGELOG.md)
 
-- **🧱 Gen 1 · Tutos Fondateurs**
-  - [📘 Index des Tutos Live](tutos_live/README.md)
+- **📘 Tutos Live (12 guides)**
+  - [📖 Index des Tutos Live](tutos_live/README.md)
   - [1. Déploiement Proxmox 802.1X](tutos_live/1-deploiement-proxmox-8021x.md)
   - [2. Docker-Host & Routage Traefik](tutos_live/2-mise-en-place-homelab.md)
   - [3. Industrialisation CI/CD DevOps](tutos_live/3-industrialisation-devops.md)
@@ -35,12 +34,6 @@
   - **🧩 Templates**
     - [Index des 26 Templates](tutos_live/templates/README.md)
     - [Tous les templates sur GitHub](https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates)
-
-- **⚡ Gen 2 · Écosystème Souverain**
-  - [Dépôt Fluid (P2P meta-placement)](https://github.com/kpihx-labs/fluid)
-  - [kpihx-bw (CLI secrets)](https://github.com/kpihx-labs/kpihx-bw)
-  - [kk (K&K)](https://github.com/kpihx-labs/kk)
-  - [vm-lab (KVM déclaratif)](https://github.com/kpihx-labs/vm-lab)
 
 - **🔗 Surfaces**
   - [🌐 GitHub Pages](https://kpihx-labs.github.io/k-homelab-presentation/)

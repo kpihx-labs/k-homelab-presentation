@@ -1,8 +1,6 @@
-## [2026] : Gen 2 — La Révolution Souveraine
-- **Sovereign Agent Kernel :** `.agents/` devient un vrai dépôt noyau (`kpihx-labs/agents`), pivoté par `~/.agents`, avec skills, règles, hooks et `AGENTS.md` symlinkés sur chaque infra ; **OpenCode V2** et la suite `opencode-*` (hooks, collab, tmux, task, worker, web-lens/voice/stream) font du savoir une infrastructure exécutable. (Voir [GEN2.md](GEN2.md)).
-- **Meta-placement P2P `Fluid` :** le monolithe « un seul Docker-Host » de la Gen 1 est remplacé par [kpihx-labs/fluid](https://github.com/kpihx-labs/fluid) — cluster 2 nœuds (`kpihx-pve-debian` ↔ `kpihx-ubuntu`), `fluid place / where / status`, leases, snapshots, backups chiffrés, `fluid-board`, AI Gateway v2.5 et stack `find`.
-- **Sovereign Proxies & Tools :** consolidation de [`kpihx-bw`](https://github.com/kpihx-labs/kpihx-bw) (CLI `k-bw` + MCP), [`kk`](https://github.com/kpihx-labs/kk), [`vm-lab`](https://github.com/kpihx-labs/vm-lab) et des proxies souverains (`browser`, `desk`, `link`, `mail`, `proxy-gateway`, `tg`, `tick`, `ts`, `whats`).
-- **Refonte documentaire & rename :** `kpihx-labs/presentation` ➔ `kpihx-labs/k-homelab-presentation` ; construction d'un site statique haute fidélité (Vite + remark/rehype, navigation latérale, recherche plein texte, thème sombre/clair, Mermaid) sur GitHub Pages ; récit réorganisé en **Gen 1 / Gen 2 / Horizon** avec conservation intégrale des 15 tutos live. (Voir [README.md](README.md), [GEN1.md](GEN1.md), [HORIZON.md](HORIZON.md)).
+## [Avril 2026] : Site statique & transmission
+- **Refonte documentaire & rename :** `kpihx-labs/presentation` ➔ `kpihx-labs/k-homelab-presentation` ; construction d'un site statique haute fidélité (Vite + remark/rehype, navigation latérale, recherche plein texte `Ctrl K`, thème sombre/clair, Mermaid) publié sur GitHub Pages.
+- **Récit récentré :** [README.md](README.md), [GEN1.md](GEN1.md) (Le Socle Centralisé), [HORIZON.md](HORIZON.md) et [IDEAS.md](IDEAS.md) relatent uniquement l'aventure réelle du homelab centralisé (déc. 2025 → avr. 2026), avec conservation intégrale des **12 tutos live** et des **26 templates immuables**.
 
 ## [Avril 2026] : Stabilisation "Phoenix v3.1"
 - **Modularisation Complète de l'Infrastructure :** Migration vers une architecture en deux nœuds indépendants (`proxmox/` et `docker_host/`). Tous les scripts utilisent désormais des chemins relatifs et `$HOME`.
@@ -22,7 +20,6 @@
 - **Standardisation du Versioning :** Adoption de la règle d'immutabilité des templates (`xxxx.yaml` ➔ `xxxx.2.yaml`) pour préserver l'historique narratif.
 - **Usine de Validation :** Mise en place de scripts de tests full-verbose ([check_links.sh](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_links.sh), [check_templates.sh](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_templates.sh), [check_tutos.sh](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_tutos.sh)) pour garantir l'intégrité du maillage technique.
 - **Intelligence Documentaire :** Intégration d'un moteur de recherche full-text et d'un thème sombre dynamique.
-- **Consolidation du Mandat Agent :** Inscription de la philosophie de reproductibilité par scripts et de proactivité dans [GEN2 : La Révolution Souveraine](GEN2.md).
 
 ## [Décembre 2025] : Transparence et Accès Public
 - Achat du domaine `kpihx-labs.com`.

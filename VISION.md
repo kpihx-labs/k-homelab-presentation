@@ -86,31 +86,25 @@ La première vision qui s’est imposée, naturellement, c’était la **Vision 
 
 Puis, en prolongeant cette logique, la **Vision 1** s’est dessinée : si j’ai réussi à industrialiser mes déploiements, pourquoi ne pas offrir à d’autres un moyen simple, propre, transparent de déployer leurs propres services ? (Voir [Tuto 3 : Industrialisation, Sécurité et DevOps](tutos_live/3-industrialisation-devops.md)). Un PaaS artisanal mais robuste, où l’utilisateur n’a pas besoin de comprendre Docker, Traefik ou GitLab CI pour déployer quelque chose. Une plateforme où la complexité est assumée, mais encapsulée.
 
-Et naturellement, la **Vision 2** a suivi : un Cloud OS, un espace de travail complet dans le cloud — drive, codespace, cloudspace — où quelqu’un peut coder, stocker, exécuter, expérimenter, sans dépendre de services opaques ou fragiles. (Voir [Tuto 2 : Mise sur pied du Homelab et Routage Intelligent](tutos_live/2-mise-en-place-homelab.md) et [Tuto 4 : Réseau Overlay et DNS Privé (Tailscale & AdGuard)](tutos_live/4-reseau-overlay-tailscale.md)). Un environnement cohérent, contrôlé, extensible, mais toujours transparent.
+Et naturellement, la **Vision 2** a suivi : la **continuité et la portabilité**. Un serveur qui tombe quand un câble bouge, ce n’est pas un serveur souverain. C’est de là que sont nés le [Network Watchdog V3](tutos_live/annexes/1-network-watchdog-v3.md), la règle de sauvegarde 3‑2‑1, la maintenance hebdomadaire et le guide de [Portabilité](PORTABILITY.md). (Voir aussi [Tuto 2 : Mise sur pied du Homelab et Routage Intelligent](tutos_live/2-mise-en-place-homelab.md) et [Tuto 4 : Réseau Overlay et DNS Privé (Tailscale & AdGuard)](tutos_live/4-reseau-overlay-tailscale.md)). Un environnement cohérent, contrôlé, extensible, mais toujours transparent.
 
 Ces trois visions formaient déjà un tout : transmettre, simplifier, outiller.
 
-## 🤖 Le réveil de la simplification : l’IA comme prolongement naturel
+## 🤖 Le réveil de la simplification : l’automatisation comme prolongement naturel
 
-Mais il y avait encore quelque chose qui bouillonnait en moi. Depuis toujours, j’ai cette obsession de simplifier sans sacrifier la robustesse, de rendre les choses accessibles sans les rendre opaques. Et plus j’avançais dans mon pve, plus je sentais que cette obsession trouvait un écho dans un domaine particulier : l’intelligence artificielle.
+Mais il y avait encore quelque chose qui bouillonnait en moi. Depuis toujours, j’ai cette obsession de simplifier sans sacrifier la robustesse, de rendre les choses accessibles sans les rendre opaques. Plus j’avançais dans mon pve, plus je sentais que cette obsession trouvait un écho concret dans l’automatisation du quotidien.
 
-L’IA, dans ma vision, n’est pas un gadget. C’est un moyen de rendre la complexité lisible, navigable, humaine.
+L’automatisation, dans ma vision, n’est pas un gadget. C’est un moyen de rendre la complexité lisible, robuste et humaine.
 
-C’est là que l’idée du copilot pour mon pve est née. Un assistant proactif, fusionné avec mon infrastructure, capable de :
-- comprendre l’architecture,
-- lire les logs,
-- détecter les anomalies,
-- me prévenir sur Telegram,
-- me proposer des actions,
-- attendre mon feu vert,
-- exécuter proprement,
-- documenter ce qu’il fait.
+C’est là que l’idée d’un **cerveau d’orchestration privé** est née, matérialisée par [n8n](tutos_live/n8n/1-deploiement-n8n-prive.md) et par les routines du lab, capable de :
+- surveiller l’état du serveur (Sentinel, disque, charge, certificats),
+- prévenir sur Telegram dès qu’une action de réparation est nécessaire,
+- enchaîner sauvegardes, maintenance et mises à jour Watchtower,
+- garder une trace documentée de chaque intervention.
 
-Un assistant qui ne remplace pas l’humain, mais qui augmente l’humain. Un assistant qui me libère de la charge mentale des chemins de logs, des commandes, des vérifications. Un assistant qui me parle en langage naturel, comme un collègue.
+Une automatisation qui ne remplace pas l’humain, mais qui le libère de la charge mentale des chemins de logs, des commandes et des vérifications répétitives — tout en laissant la main sur les décisions qui comptent.
 
-Et naturellement, si ce copilot existe pour mon pve, il doit aussi exister dans la vitrine kpihx‑labs, sous la forme d’un assistant transversal, capable d’aider l’utilisateur à naviguer, comprendre, agir, sans jamais cacher la logique.
-
-C’est dans cette dynamique que la **Vision 3** de kpihx‑labs s’est imposée : un Lab IA, un espace où l’on peut manipuler des modèles, configurer des paramètres, créer des branches de conversation, utiliser une API, expérimenter comme dans Google AI Studio mais en auto‑hébergé, transparent, contrôlé.
+C’est dans cette dynamique que la **Vision 3** de kpihx‑labs s’est imposée : une automatisation utile et souveraine, hébergée sur le homelab, transparente et contrôlée, au service du serveur et de ceux qui l’utilisent.
 
 ## 🤝 Quand la technique rencontre l’humain : l’idée d’une équipe
 
@@ -135,13 +129,12 @@ En prenant du recul, j’ai réalisé que tout ce projet — pve, copilot, kpihx
 De ces trois visions méta naissent deux grands axes pragmatiques :
 
 ### A. Les visions techniques
-- **Homelab + Copilot :** l’infrastructure vivante, auto‑réparatrice, augmentée par l’IA.
+- **Homelab centralisé :** l’infrastructure vivante, auto‑réparatrice et entièrement transparente.
 - **kpihx‑labs :**
     - **Vision 0 :** documentation vivante
     - **Vision 1 :** déploiement transparent
-    - **Vision 2 :** Cloud OS
-    - **Vision 3 :** Lab IA
-    - l’assistant transversal
+    - **Vision 2 :** continuité & portabilité
+    - **Vision 3 :** automatisation utile (n8n, supervision, routines)
 
 ### B. Les visions humaines
 - **L’équipe :** un groupe de passionnés qui rejoindront l’aventure une fois la Vision 1 stabilisée.
@@ -153,9 +146,9 @@ Tout cela se fera progressivement, naturellement, sans précipitation, mais avec
 
 Aujourd’hui, ce qui avait commencé comme un simple besoin de comprendre le réseau est devenu :
 - un laboratoire d’ingénierie,
-- une plateforme en construction,
-- un futur système agentique, un copilote pour manager l'infrastructure,
-- une vision IA,
+- une plateforme de transmission en construction,
+- une automatisation utile au service de l’infrastructure (n8n, Watchdog, Sentinel),
+- une culture de la souveraineté et de la transparence,
 - un projet humain,
 - une aventure collective en devenir.
 
