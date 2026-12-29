@@ -6,7 +6,7 @@ J’ai toujours été très à l’aise en local. J’ai testé presque tous les
 
 Le mieux que je faisais, c’était de déployer des frontends statiques sur GitHub Pages ou Vercel, mais sans jamais comprendre ce qui se passait derrière. Et surtout, je n’avais aucun contrôle : Vercel ne permettait pas de backends, GitHub Pages encore moins. Résultat : la plupart de mes projets restaient à l’état statique, jamais déployés en fullstack, jamais dockerisés, jamais réellement vivants. Pour faire un projet complet gratuitement, il fallait jongler entre trop de plateformes : Google Studio pour la base de données, Vercel pour le front, un autre service pour le back… et tout pouvait disparaître du jour au lendemain. Pire encore : tout était opaque. On cliquait sur des boutons, on obtenait un résultat, mais on ne comprenait rien de ce qui se passait en arrière‑plan.
 
-J’ai fini par comprendre que je vivais sur une île, celle du local. Et que si je voulais devenir complet, il fallait que je quitte cette île, que je plonge dans l’océan du réseau, que je traverse ses courants, ses pièges, ses zones d’ombre. J’ai donc pris mon vieux PC, celui avec l’écran presque mort, et j’ai décidé d’en faire mon premier vrai serveur. Je l’ai branché derrière le réseau de l’X, j’ai bricolé des tunnels, j’ai commencé à toucher Docker, GitLab CI, la gestion d’IP, les noms de domaine… Je devais m’aventurer hors de mon confort, quitter mon île, traverser la mer, et atteindre — si tout se passait bien — la presqu’île qu’est le cloud.
+J’ai fini par comprendre que je vivais sur une île, celle du local. Et que si je voulais devenir complet, il fallait que je quitte cette île, que je plonge dans l’océan du réseau, que je traverse ses courants, ses pièges, ses zones d’ombre. J’ai donc pris mon vieux PC, celui avec l’écran presque mort, et j’ai décidé d’en faire mon premier vrai serveur. Je l’ai branché derrière le réseau de l’X, j’ai bricolé des tunnels, j’ai commencé à toucher Docker, GitLab CI, la gestion d’IP, les noms de domaine… Je devais m’aventurer hors de mon confort, quitter mon île, traverser la mer, et atteindre, si tout se passait bien, la presqu’île qu’est le cloud.
 
 C’est comme ça que tout a commencé.
 
@@ -66,7 +66,7 @@ Pour exposer certains services au public, j’ai d’abord envisagé Tailscale F
 
 Cloudflare gère les certificats publics, Traefik gère les certificats internes, et tout passe proprement par le tunnel. J’ai testé l’accès on-host (authentification par email), puis j’ai mis en place OAuth Google pour un service de test : `whoami.kpihx-labs.com`. Google me renvoie un token contenant l’email, Cloudflare vérifie l’autorisation, et Traefik route vers le conteneur whoami. Le même service existe en local (`whoami.pve`) pour tester la cohérence interne/externe.
 
-Ce test OAuth a été la validation finale : toute la chaîne — local, proxy, DNS interne, DNS public, tunnel, certificats, authentification — fonctionnait parfaitement.
+Ce test OAuth a été la validation finale : toute la chaîne (local, proxy, DNS interne, DNS public, tunnel, certificats, authentification) fonctionnait parfaitement.
 
 ---
 
@@ -102,7 +102,7 @@ C’est là que l’idée d’un **cerveau d’orchestration privé** est née, 
 - enchaîner sauvegardes, maintenance et mises à jour Watchtower,
 - garder une trace documentée de chaque intervention.
 
-Une automatisation qui ne remplace pas l’humain, mais qui le libère de la charge mentale des chemins de logs, des commandes et des vérifications répétitives — tout en laissant la main sur les décisions qui comptent.
+Une automatisation qui ne remplace pas l’humain, mais qui le libère de la charge mentale des chemins de logs, des commandes et des vérifications répétitives, tout en laissant la main sur les décisions qui comptent.
 
 C’est dans cette dynamique que la **Vision 3** de kpihx‑labs s’est imposée : une automatisation utile et souveraine, hébergée sur le homelab, transparente et contrôlée, au service du serveur et de ceux qui l’utilisent.
 
@@ -118,7 +118,7 @@ Et au-delà de l’équipe, il y a le reste du monde : ceux qui ne feront pas pa
 
 ## 🌐 La vision méta : trois forces qui guident tout
 
-En prenant du recul, j’ai réalisé que tout ce projet — pve, copilot, kpihx‑labs — repose sur trois forces fondamentales :
+En prenant du recul, j’ai réalisé que tout ce projet (pve, copilot, kpihx‑labs) repose sur trois forces fondamentales :
 
 1.  **La vision méta “stimuli” : la curiosité.** C’est la force originelle, celle qui m’a poussé à quitter l’île du local pour plonger dans l’océan du réseau.
 2.  **La vision méta “simplification/transparence” : l’IA.** L’IA comme moyen de rendre la complexité lisible, de guider, d’expliquer, de proposer.

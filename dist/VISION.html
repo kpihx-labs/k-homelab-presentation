@@ -1,25 +1,45 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark" data-base="">
+<html lang="fr" data-theme="dark" data-default-theme="dark" data-base="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🔭 Vision : L&#39;ADN de KpihX Labs — K-Homelab</title>
-  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — un homelab centralisé (déc. 2025 → avr. 2026) vers un cloud personnel zero-trust.">
-  <link rel="icon" href="assets/k-homelab-logo.png" type="image/png">
+  <title>🔭 Vision : L&#39;ADN de KpihX Labs - K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs, un homelab centralisé vers un cloud personnel zero-trust.">
+  <meta property="og:image" content="assets/og-kpihx-labs.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/site.css">
-  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
+  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="text:KπX-Labs" data-pi-cycle="text:KπX-Labs,shape:homelab,shape:pi,text:Homelab" aria-hidden="true"></canvas>
   <a class="skip-link" href="#content">Aller au contenu</a>
   <div class="scroll-progress" id="scroll-progress"></div>
   <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
     <div class="sidebar-head">
-      <a class="brand" href="index.html"><img src="assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
-      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+      <div class="sidebar-brand-row">
+        <a class="brand" href="index.html" data-pi="shape:homelab"><span class="k-brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Homelab / Sentinel: Sovereign 3-tier server rack + status LEDs (2-token adaptive SVG) -->
+  <g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="11" width="40" height="12" rx="2.5"/>
+    <rect x="12" y="26" width="40" height="12" rx="2.5"/>
+    <rect x="12" y="41" width="40" height="12" rx="2.5"/>
+    <path d="M34 17h12M34 32h12M34 47h12"/>
+  </g>
+  <!-- Active status indicators in surgical accent -->
+  <g fill="var(--logo-accent, #d4a15e)">
+    <circle cx="19" cy="17" r="2.2"/>
+    <circle cx="19" cy="32" r="2.2"/>
+    <circle cx="19" cy="47" r="2.2"/>
+  </g>
+</svg>
+</span><span>K-Homelab</span></a>
+        <button class="k-icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer la navigation"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <button class="search-trigger" id="search-trigger" type="button"><span>Explorer la documentation</span><kbd>Ctrl K</kbd></button>
     </div>
     <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="index.html">🏠 Accueil</a>
 <a class="nav-link" href="GEN1.html">🧱 Le Socle Centralisé</a>
-<a class="nav-link" href="HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<a class="nav-link" href="HORIZON.html">🔭 Horizon : KpihX-Labs</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="VISION.html">🔭 Vision : l&#39;ADN</a>
 <a class="nav-link" href="STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
 <a class="nav-link" href="EVOLUTION.html">🕒 Évolution</a>
@@ -46,22 +66,26 @@
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
 <a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
 <a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
-    <div class="sidebar-foot">
-      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
-      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
-    </div>
+    <div class="sidebar-foot"><a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.4-6.3-3m12.6 6v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C5.9 2.1 4.8 2.5 4.8 2.5a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 3.3 9.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V22"/></svg></a><a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 13.3-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2H7.3l-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2a1.3 1.3 0 0 0 .5 1.5L12 21.5l9.5-6.7a1.3 1.3 0 0 0 .5-1.5Z"/></svg></a><a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer" aria-label="ScienCurious" title="ScienCurious"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a></div>
   </aside>
-  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" data-open="false"></div>
   <div class="page-shell">
-    <header class="topbar">
-      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
-      <div class="breadcrumb"><a href="index.html">Accueil</a><span class="crumb-sep">/</span><span>Vision</span></div>
-      <div class="topbar-actions">
-        <a class="icon-btn topbar-link" href="GEN1.html" title="Le Socle Centralisé — Architecture & Tutos">Socle</a>
-        <a class="icon-btn topbar-link" href="tutos_live/index.html" title="Index des 12 Tutos Live">Tutos</a>
-        <a class="icon-btn topbar-link" href="HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+    <header class="k-header">
+      <div class="k-header-inner">
+        <button class="k-icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="breadcrumb"><a href="index.html">Accueil</a><span class="crumb-sep">/</span><span>Vision</span></div>
+        <div class="k-header-right">
+          <nav class="k-nav" aria-label="Accès rapide">
+            <a href="GEN1.html" title="Le Socle Centralisé">Socle</a>
+            <a href="tutos_live/index.html" title="Index des tutos live">Tutos</a>
+            <a href="HORIZON.html" title="Horizon">Horizon</a>
+            <button class="k-nav-btn" id="header-search" type="button" title="Rechercher (Ctrl K)">Rechercher</button>
+          </nav>
+          <button class="k-icon-btn" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème">
+            <span class="k-icon-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></span>
+            <span class="k-icon-moon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"/></svg></span>
+          </button>
+        </div>
       </div>
     </header>
     <div class="content-grid">
@@ -69,7 +93,7 @@
 <span id="de-lîle-du-local-à-la-presquîle-du-cloud--naissance-du-pve" class="anchor-alias"></span><span id="🌊-de-lîle-du-local-à-la-presquîle-du-cloud--naissance-du-pve" class="anchor-alias"></span><h2 id="-de-lîle-du-local-à-la-presquîle-du-cloud--naissance-du-pve">🌊 De l’île du local à la presqu’île du cloud : naissance du pve<a href="#-de-lîle-du-local-à-la-presquîle-du-cloud--naissance-du-pve" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <p>J’ai toujours été très à l’aise en local. J’ai testé presque tous les Windows, une bonne partie des distributions Linux, je me suis senti chez moi aussi bien en GUI qu’en ligne de commande. Je comprenais le système, je savais comment il respirait, comment il réagissait. Mais malgré cette aisance, je sentais qu’il me manquait quelque chose. Une partie entière du monde informatique m’échappait : le réseau, le cloud, le déploiement. Tout cela me semblait mystérieux, opaque, presque magique.</p>
 <p>Le mieux que je faisais, c’était de déployer des frontends statiques sur GitHub Pages ou Vercel, mais sans jamais comprendre ce qui se passait derrière. Et surtout, je n’avais aucun contrôle : Vercel ne permettait pas de backends, GitHub Pages encore moins. Résultat : la plupart de mes projets restaient à l’état statique, jamais déployés en fullstack, jamais dockerisés, jamais réellement vivants. Pour faire un projet complet gratuitement, il fallait jongler entre trop de plateformes : Google Studio pour la base de données, Vercel pour le front, un autre service pour le back… et tout pouvait disparaître du jour au lendemain. Pire encore : tout était opaque. On cliquait sur des boutons, on obtenait un résultat, mais on ne comprenait rien de ce qui se passait en arrière‑plan.</p>
-<p>J’ai fini par comprendre que je vivais sur une île, celle du local. Et que si je voulais devenir complet, il fallait que je quitte cette île, que je plonge dans l’océan du réseau, que je traverse ses courants, ses pièges, ses zones d’ombre. J’ai donc pris mon vieux PC, celui avec l’écran presque mort, et j’ai décidé d’en faire mon premier vrai serveur. Je l’ai branché derrière le réseau de l’X, j’ai bricolé des tunnels, j’ai commencé à toucher Docker, GitLab CI, la gestion d’IP, les noms de domaine… Je devais m’aventurer hors de mon confort, quitter mon île, traverser la mer, et atteindre — si tout se passait bien — la presqu’île qu’est le cloud.</p>
+<p>J’ai fini par comprendre que je vivais sur une île, celle du local. Et que si je voulais devenir complet, il fallait que je quitte cette île, que je plonge dans l’océan du réseau, que je traverse ses courants, ses pièges, ses zones d’ombre. J’ai donc pris mon vieux PC, celui avec l’écran presque mort, et j’ai décidé d’en faire mon premier vrai serveur. Je l’ai branché derrière le réseau de l’X, j’ai bricolé des tunnels, j’ai commencé à toucher Docker, GitLab CI, la gestion d’IP, les noms de domaine… Je devais m’aventurer hors de mon confort, quitter mon île, traverser la mer, et atteindre, si tout se passait bien, la presqu’île qu’est le cloud.</p>
 <p>C’est comme ça que tout a commencé.</p>
 <hr>
 <span id="-️-premiers-fondements--un-pve-sur-un-terrain-instable" class="anchor-alias"></span><span id="🏗️-premiers-fondements--un-pve-sur-un-terrain-instable" class="anchor-alias"></span><h2 id="️-premiers-fondements--un-pve-sur-un-terrain-instable">🏗️ Premiers fondements : un pve sur un terrain instable<a href="#️-premiers-fondements--un-pve-sur-un-terrain-instable" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
@@ -99,7 +123,7 @@
 <span id="-️-exposition-publique--cloudflare-tunnel-et-domaine-kpihx-labscom" class="anchor-alias"></span><span id="☁️-exposition-publique--cloudflare-tunnel-et-domaine-kpihx-labscom" class="anchor-alias"></span><h2 id="️-exposition-publique--cloudflare-tunnel-et-domaine-kpihx-labscom">☁️ Exposition publique : Cloudflare Tunnel et domaine kpihx-labs.com<a href="#️-exposition-publique--cloudflare-tunnel-et-domaine-kpihx-labscom" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <p>Pour exposer certains services au public, j’ai d’abord envisagé Tailscale Funnel, mais c’était trop lourd : un port par service, modifications du docker-compose, URLs non intuitives. J’ai donc opté pour Cloudflare. J’ai acheté le domaine <code>kpihx-labs.com</code>, déployé un conteneur Cloudflare Tunnel dans homelab, et configuré Zero Trust pour gérer les DNS publics.</p>
 <p>Cloudflare gère les certificats publics, Traefik gère les certificats internes, et tout passe proprement par le tunnel. J’ai testé l’accès on-host (authentification par email), puis j’ai mis en place OAuth Google pour un service de test : <code>whoami.kpihx-labs.com</code>. Google me renvoie un token contenant l’email, Cloudflare vérifie l’autorisation, et Traefik route vers le conteneur whoami. Le même service existe en local (<code>whoami.pve</code>) pour tester la cohérence interne/externe.</p>
-<p>Ce test OAuth a été la validation finale : toute la chaîne — local, proxy, DNS interne, DNS public, tunnel, certificats, authentification — fonctionnait parfaitement.</p>
+<p>Ce test OAuth a été la validation finale : toute la chaîne (local, proxy, DNS interne, DNS public, tunnel, certificats, authentification) fonctionnait parfaitement.</p>
 <hr>
 <span id="quand-la-technique-ne-suffisait-plus--naissance-de-la-dimension-humaine" class="anchor-alias"></span><span id="🌱-quand-la-technique-ne-suffisait-plus--naissance-de-la-dimension-humaine" class="anchor-alias"></span><h2 id="-quand-la-technique-ne-suffisait-plus--naissance-de-la-dimension-humaine">🌱 Quand la technique ne suffisait plus : naissance de la dimension humaine<a href="#-quand-la-technique-ne-suffisait-plus--naissance-de-la-dimension-humaine" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <p>À mesure que mon pve prenait forme, quelque chose d’autre a commencé à émerger en moi. Au départ, tout était guidé par la curiosité brute, le besoin presque vital de comprendre ce qui m’avait toujours échappé : le réseau, le cloud, le déploiement. Mais plus j’avançais, plus je réalisais que ce voyage n’était pas seulement un défi intellectuel. Il y avait une autre force, plus profonde, qui se réveillait.</p>
@@ -121,7 +145,7 @@
 <li>enchaîner sauvegardes, maintenance et mises à jour Watchtower,</li>
 <li>garder une trace documentée de chaque intervention.</li>
 </ul>
-<p>Une automatisation qui ne remplace pas l’humain, mais qui le libère de la charge mentale des chemins de logs, des commandes et des vérifications répétitives — tout en laissant la main sur les décisions qui comptent.</p>
+<p>Une automatisation qui ne remplace pas l’humain, mais qui le libère de la charge mentale des chemins de logs, des commandes et des vérifications répétitives, tout en laissant la main sur les décisions qui comptent.</p>
 <p>C’est dans cette dynamique que la <strong>Vision 3</strong> de kpihx‑labs s’est imposée : une automatisation utile et souveraine, hébergée sur le homelab, transparente et contrôlée, au service du serveur et de ceux qui l’utilisent.</p>
 <span id="quand-la-technique-rencontre-lhumain--lidée-dune-équipe" class="anchor-alias"></span><span id="🤝-quand-la-technique-rencontre-lhumain--lidée-dune-équipe" class="anchor-alias"></span><h2 id="-quand-la-technique-rencontre-lhumain--lidée-dune-équipe">🤝 Quand la technique rencontre l’humain : l’idée d’une équipe<a href="#-quand-la-technique-rencontre-lhumain--lidée-dune-équipe" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
 <p>À ce stade, quelque chose s’est éclairci. Je me suis rendu compte que ce projet n’était pas seulement un défi personnel. Il avait une dimension humaine beaucoup plus large.</p>
@@ -129,7 +153,7 @@
 <p>Il devait devenir un espace d’équipe, un lieu où d’autres passionnés pourraient rejoindre l’aventure, apporter leur vision, leur énergie, leur sensibilité. Un espace où la technique et l’humain avancent ensemble.</p>
 <p>Et au-delà de l’équipe, il y a le reste du monde : ceux qui ne feront pas partie du projet, mais qui pourront en bénéficier, apprendre, s’inspirer, suivre le processus, lire les récits, regarder les vidéos, comprendre les choix.</p>
 <span id="la-vision-méta--trois-forces-qui-guident-tout" class="anchor-alias"></span><span id="🌐-la-vision-méta--trois-forces-qui-guident-tout" class="anchor-alias"></span><h2 id="-la-vision-méta--trois-forces-qui-guident-tout">🌐 La vision méta : trois forces qui guident tout<a href="#-la-vision-méta--trois-forces-qui-guident-tout" class="heading-anchor" aria-label="Lien vers cette section" title="Lien vers cette section">#</a></h2>
-<p>En prenant du recul, j’ai réalisé que tout ce projet — pve, copilot, kpihx‑labs — repose sur trois forces fondamentales :</p>
+<p>En prenant du recul, j’ai réalisé que tout ce projet (pve, copilot, kpihx‑labs) repose sur trois forces fondamentales :</p>
 <ol>
 <li><strong>La vision méta “stimuli” : la curiosité.</strong> C’est la force originelle, celle qui m’a poussé à quitter l’île du local pour plonger dans l’océan du réseau.</li>
 <li><strong>La vision méta “simplification/transparence” : l’IA.</strong> L’IA comme moyen de rendre la complexité lisible, de guider, d’expliquer, de proposer.</li>
@@ -165,18 +189,18 @@
 <li>un projet humain,</li>
 <li>une aventure collective en devenir.</li>
 </ul>
-<p>Et tout cela repose sur une idée simple : rendre visible ce qui est caché, rendre simple ce qui est complexe, rendre humain ce qui est technique.</p></article><nav class="pager"><a class="pager-card prev" href="HORIZON.html"><span class="pager-label">← Précédent</span><span class="pager-title">🔭 Horizon — KpihX-Labs</span></a><a class="pager-card next" href="STATE_OF_THE_ART.html"><span class="pager-label">Suivant →</span><span class="pager-title">🏗️ État de l&#39;Art</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+<p>Et tout cela repose sur une idée simple : rendre visible ce qui est caché, rendre simple ce qui est complexe, rendre humain ce qui est technique.</p></article><nav class="pager"><a class="pager-card prev" href="HORIZON.html"><span class="pager-label">← Précédent</span><span class="pager-title">🔭 Horizon : KpihX-Labs</span></a><a class="pager-card next" href="STATE_OF_THE_ART.html"><span class="pager-label">Suivant →</span><span class="pager-title">🏗️ État de l&#39;Art</span></a></nav><footer class="site-footer k-footer"><span>K-Homelab</span><div class="k-footer-links"><a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.4-6.3-3m12.6 6v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C5.9 2.1 4.8 2.5 4.8 2.5a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 3.3 9.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V22"/></svg></a><a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 13.3-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2H7.3l-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2a1.3 1.3 0 0 0 .5 1.5L12 21.5l9.5-6.7a1.3 1.3 0 0 0 .5-1.5Z"/></svg></a><a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer" aria-label="ScienCurious" title="ScienCurious"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a></div></footer></main>
       <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#-de-lîle-du-local-à-la-presquîle-du-cloud--naissance-du-pve">🌊 De l’île du local à la presqu’île du cloud : naissance du pve</a></li><li class="toc-depth-2"><a href="#️-premiers-fondements--un-pve-sur-un-terrain-instable">🏗️ Premiers fondements : un pve sur un terrain instable</a></li><li class="toc-depth-2"><a href="#-stabiliser-linstable--création-du-watchdog-réseau">🔧 Stabiliser l’instable : création du watchdog réseau</a></li><li class="toc-depth-2"><a href="#-hygiène-du-système--sauvegardes-maintenance-docker">💾 Hygiène du système : sauvegardes, maintenance, Docker</a></li><li class="toc-depth-2"><a href="#-sentinel--donner-des-yeux-au-serveur">📊 Sentinel : donner des yeux au serveur</a></li><li class="toc-depth-2"><a href="#️-industrialisation--gitlab-cicd--github">🛠️ Industrialisation : GitLab CI/CD + GitHub</a></li><li class="toc-depth-2"><a href="#-simplifier-laccès-interne--tailscale-et-le-réseau-privé-overlay">🌐 Simplifier l’accès interne : Tailscale et le réseau privé overlay</a></li><li class="toc-depth-2"><a href="#️-exposition-publique--cloudflare-tunnel-et-domaine-kpihx-labscom">☁️ Exposition publique : Cloudflare Tunnel et domaine kpihx-labs.com</a></li><li class="toc-depth-2"><a href="#-quand-la-technique-ne-suffisait-plus--naissance-de-la-dimension-humaine">🌱 Quand la technique ne suffisait plus : naissance de la dimension humaine</a></li><li class="toc-depth-2"><a href="#-kpihxlabs--une-plateforme-née-dun-besoin-de-transmettre">📘 kpihx‑labs : une plateforme née d’un besoin de transmettre</a></li><li class="toc-depth-2"><a href="#-le-réveil-de-la-simplification--lautomatisation-comme-prolongement-naturel">🤖 Le réveil de la simplification : l’automatisation comme prolongement naturel</a></li><li class="toc-depth-2"><a href="#-quand-la-technique-rencontre-lhumain--lidée-dune-équipe">🤝 Quand la technique rencontre l’humain : l’idée d’une équipe</a></li><li class="toc-depth-2"><a href="#-la-vision-méta--trois-forces-qui-guident-tout">🌐 La vision méta : trois forces qui guident tout</a></li><li class="toc-depth-2"><a href="#-les-visions-pragmatiques-qui-en-découlent">🧭 Les visions pragmatiques qui en découlent</a></li><li class="toc-depth-3"><a href="#a-les-visions-techniques">A. Les visions techniques</a></li><li class="toc-depth-3"><a href="#b-les-visions-humaines">B. Les visions humaines</a></li><li class="toc-depth-2"><a href="#-état-actuel--un-projet-qui-a-trouvé-son-identité">🎯 État actuel : un projet qui a trouvé son identité</a></li></ul></nav>
     </div>
   </div>
   <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
     <div class="search-box">
-      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
-      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+      <input id="search-input" type="search" placeholder="Rechercher tutos, services, architecture" autocomplete="off" spellcheck="false">
+      <button class="k-icon-btn" id="search-close" type="button" aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="search-results" id="search-results"></div>
   </div>
-  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="k-icon-btn" id="lightbox-close" type="button" aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <script type="module" src="assets/site.js"></script>
 </body>
 </html>

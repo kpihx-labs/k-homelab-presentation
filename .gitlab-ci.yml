@@ -1,4 +1,4 @@
-# KpihX Labs — K-Homelab Presentation CI
+# KpihX Labs : K-Homelab Presentation CI
 # Build + audit the static GitHub Pages site; no force-push to GitHub.
 stages:
   - verify

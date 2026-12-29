@@ -1,5 +1,5 @@
 ## [Avril 2026] : Site statique & transmission
-- **Refonte documentaire & rename :** `kpihx-labs/presentation` ➔ `kpihx-labs/k-homelab-presentation` ; construction d'un site statique haute fidélité (Vite + remark/rehype, navigation latérale, recherche plein texte `Ctrl K`, thème sombre/clair, Mermaid) publié sur GitHub Pages.
+- **Refonte documentaire & rename :** `kpihx-labs/presentation` ➔ `kpihx-labs/k-homelab-presentation` ; publication de la documentation complète sur GitHub Pages, avec navigation structurée, recherche plein texte et schémas d'architecture.
 - **Récit récentré :** [README.md](README.md), [GEN1.md](GEN1.md) (Le Socle Centralisé), [HORIZON.md](HORIZON.md) et [IDEAS.md](IDEAS.md) relatent uniquement l'aventure réelle du homelab centralisé (déc. 2025 → avr. 2026), avec conservation intégrale des **12 tutos live** et des **26 templates immuables**.
 
 ## [Avril 2026] : Stabilisation "Phoenix v3.1"
@@ -19,7 +19,7 @@
 - **Pivot Architectural (Réseau) :** Post-mortem sur le conflit DNS circulaire causé par la conteneurisation de Tailscale. Transition vers le **Subnet Routing** exclusif sur l'hôte PVE pour une robustesse absolue. (Voir le Post-Mortem dans le [Tuto 4](tutos_live/4-reseau-overlay-tailscale.md)).
 - **Standardisation du Versioning :** Adoption de la règle d'immutabilité des templates (`xxxx.yaml` ➔ `xxxx.2.yaml`) pour préserver l'historique narratif.
 - **Usine de Validation :** Mise en place de scripts de tests full-verbose ([check_links.sh](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_links.sh), [check_templates.sh](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_templates.sh), [check_tutos.sh](https://github.com/kpihx-labs/k-homelab-presentation/blob/main/scripts/check_tutos.sh)) pour garantir l'intégrité du maillage technique.
-- **Intelligence Documentaire :** Intégration d'un moteur de recherche full-text et d'un thème sombre dynamique.
+- **Intelligence Documentaire :** documentation structurée et recherchable, pensée pour retraçer chaque décision.
 
 ## [Décembre 2025] : Transparence et Accès Public
 - Achat du domaine `kpihx-labs.com`.

@@ -14,7 +14,7 @@ Dans un environnement réseau sécurisé (type École Polytechnique) utilisant u
 
 **La solution :** Un script "Watchdog" automatisé qui vérifie l'état du réseau toutes les **4 minutes** et applique des mesures correctives graduelles.
 
-> **Architecture Phoenix v3.1 :** Le script est déployé dans `/root/proxmox/network/` — plus de fichiers éparpillés dans `/root/` directement.
+> **Architecture Phoenix v3.1 :** Le script est déployé dans `/root/proxmox/network/` : plus de fichiers éparpillés dans `/root/` directement.
 
 ---
 

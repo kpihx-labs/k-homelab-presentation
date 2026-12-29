@@ -3,7 +3,7 @@
 - **🧭 L'Odyssée**
   - [🏠 Accueil](README.md)
   - [🧱 Le Socle Centralisé](GEN1.md)
-  - [🔭 Horizon — KpihX-Labs](HORIZON.md)
+  - [🔭 Horizon : KpihX-Labs](HORIZON.md)
 
 - **📖 Récit & Cartographie**
   - [🔭 Vision : l'ADN](VISION.md)

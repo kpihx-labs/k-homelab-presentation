@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Static site builder for K-Homelab — KpihX sovereign infrastructure (Vite + remark/rehype + KaTeX + Mermaid)",
+  "description": "Static site builder for K-Homelab : KpihX sovereign infrastructure (Vite + remark/rehype + KaTeX + Mermaid)",
   "scripts": {
     "build": "node scripts/generate.mjs && vite build --config vite.config.js",
     "dev": "node scripts/generate.mjs && vite --config vite.config.js",

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * K-Homelab static site generator — inspired by ScienCurious (site/scripts/generate.mjs).
+ * K-Homelab static site generator : inspired by ScienCurious (site/scripts/generate.mjs).
  *
  * Compiles every Markdown source (root narrative docs + tutos_live/**) into static
  * HTML under dist/, using _sidebar.md as the navigation source of truth.
@@ -27,6 +27,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, '..');
 const ROOT = path.resolve(SITE, '..');
 const DIST = path.join(ROOT, 'dist');
+
+/* k-ui curated icons & adaptive 2-token brand mark (source of truth: k-ui) */
+let ICONS = { viewBox: '0 0 24 24', strokeWidth: 1.5, icons: {} };
+let BRAND_ICON = '';
+const icon = (name, size = 16) =>
+  `<svg width="${size}" height="${size}" viewBox="${ICONS.viewBox}" fill="none" stroke="currentColor" stroke-width="${ICONS.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS.icons[name] || ''}</svg>`;
 const ROOT_DOCS = [
   'README.md',
   'GEN1.md',
@@ -168,7 +174,7 @@ function rehypeAnchors(tocCollector, idsCollector) {
         shift = aliasesBefore.length;
       }
       if (!idsCollector.has(id)) idsCollector.add(id);
-      if (/^h[2-4]$/.test(node.tagName)) tocCollector.push({ depth: Number(node.tagName[1]), id, label });
+      if (/^h[2-4]$/.test(node.tagName)) tocCollector.push({ depth: Number(node.tagName[1]), id, label: label.replace(/\u2014/g, '-') });
       node.children = node.children || [];
       node.children.push({
         type: 'element',
@@ -283,57 +289,74 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix, i
     .filter(Boolean)
     .map((p) => `<a class="pager-card ${p.kind}" href="${escapeHtml(rel(p.href, prefix))}"><span class="pager-label">${p.kind === 'prev' ? '← Précédent' : 'Suivant →'}</span><span class="pager-title">${escapeHtml(p.label)}</span></a>`)
     .join('');
+  const socials = [
+    ['GitHub', 'https://github.com/kpihx-labs/k-homelab-presentation', 'github'],
+    ['GitLab', 'https://gitlab.com/kpihx-labs/k-homelab-presentation', 'gitlab'],
+    ['ScienCurious', 'https://kpihx-labs.github.io/sciencurious/', 'globe'],
+  ];
+  const socialLinks = socials
+    .map(([label, href, glyph]) => `<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">${icon(glyph, 16)}</a>`)
+    .join('');
   return `<!DOCTYPE html>
-<html lang="fr" data-theme="dark" data-base="${escapeHtml(prefix)}">
+<html lang="fr" data-theme="dark" data-default-theme="dark" data-base="${escapeHtml(prefix)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(title)} — K-Homelab</title>
-  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — un homelab centralisé (déc. 2025 → avr. 2026) vers un cloud personnel zero-trust.">
-  <link rel="icon" href="${prefix}assets/k-homelab-logo.png" type="image/png">
+  <title>${escapeHtml(title)} - K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs, un homelab centralisé vers un cloud personnel zero-trust.">
+  <meta property="og:image" content="${prefix}assets/og-kpihx-labs.png">
+  <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg">
   <link rel="stylesheet" href="${prefix}assets/site.css">
-  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
+  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="text:KπX-Labs" data-pi-cycle="text:KπX-Labs,shape:homelab,shape:pi,text:Homelab" aria-hidden="true"></canvas>
   <a class="skip-link" href="#content">Aller au contenu</a>
   <div class="scroll-progress" id="scroll-progress"></div>
   <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
     <div class="sidebar-head">
-      <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
-      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+      <div class="sidebar-brand-row">
+        <a class="brand" href="${prefix}index.html" data-pi="shape:homelab"><span class="k-brand-icon">${BRAND_ICON}</span><span>K-Homelab</span></a>
+        <button class="k-icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer la navigation">${icon('close', 17)}</button>
+      </div>
+      <button class="search-trigger" id="search-trigger" type="button"><span>Explorer la documentation</span><kbd>Ctrl K</kbd></button>
     </div>
     <nav class="sidebar-nav">${navHtml}</nav>
-    <div class="sidebar-foot">
-      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
-      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
-    </div>
+    <div class="sidebar-foot">${socialLinks}</div>
   </aside>
-  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" data-open="false"></div>
   <div class="page-shell">
-    <header class="topbar">
-      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
-      <div class="breadcrumb">${breadcrumb}</div>
-      <div class="topbar-actions">
-        <a class="icon-btn topbar-link" href="${prefix}GEN1.html" title="Le Socle Centralisé — Architecture & Tutos">Socle</a>
-        <a class="icon-btn topbar-link" href="${prefix}tutos_live/index.html" title="Index des 12 Tutos Live">Tutos</a>
-        <a class="icon-btn topbar-link" href="${prefix}HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+    <header class="k-header">
+      <div class="k-header-inner">
+        <button class="k-icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation" aria-expanded="false">${icon('menu', 17)}</button>
+        <div class="breadcrumb">${breadcrumb}</div>
+        <div class="k-header-right">
+          <nav class="k-nav" aria-label="Accès rapide">
+            <a href="${prefix}GEN1.html" title="Le Socle Centralisé">Socle</a>
+            <a href="${prefix}tutos_live/index.html" title="Index des tutos live">Tutos</a>
+            <a href="${prefix}HORIZON.html" title="Horizon">Horizon</a>
+            <button class="k-nav-btn" id="header-search" type="button" title="Rechercher (Ctrl K)">Rechercher</button>
+          </nav>
+          <button class="k-icon-btn" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème">
+            <span class="k-icon-sun">${icon('sun', 16)}</span>
+            <span class="k-icon-moon">${icon('moon', 16)}</span>
+          </button>
+        </div>
       </div>
     </header>
     <div class="content-grid${isHome ? ' home-grid' : ''}">
-      <main id="content"><article class="prose">${body}</article>${pager ? `<nav class="pager">${pager}</nav>` : ''}<footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+      <main id="content"><article class="prose">${body}</article>${pager ? `<nav class="pager">${pager}</nav>` : ''}<footer class="site-footer k-footer"><span>K-Homelab</span><div class="k-footer-links">${socialLinks}</div></footer></main>
       ${tocHtml}
     </div>
   </div>
   <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
     <div class="search-box">
-      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
-      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+      <input id="search-input" type="search" placeholder="Rechercher tutos, services, architecture" autocomplete="off" spellcheck="false">
+      <button class="k-icon-btn" id="search-close" type="button" aria-label="Fermer">${icon('close', 16)}</button>
     </div>
     <div class="search-results" id="search-results"></div>
   </div>
-  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="k-icon-btn" id="lightbox-close" type="button" aria-label="Fermer">${icon('close', 16)}</button></div>
   <script type="module" src="${prefix}assets/site.js"></script>
 </body>
 </html>
@@ -395,6 +418,8 @@ async function copyNonMd(src, dest) {
 
 async function main() {
   console.log('K-Homelab static site generator');
+  ICONS = JSON.parse(await fs.readFile(path.join(SITE, 'src', 'k-ui', 'icons.json'), 'utf8'));
+  BRAND_ICON = await fs.readFile(path.join(ROOT, 'assets', 'homelab.svg'), 'utf8');
   await fs.rm(DIST, { recursive: true, force: true });
   await fs.mkdir(DIST, { recursive: true });
 
@@ -441,8 +466,13 @@ async function main() {
   const searchIndex = [];
   let renderWarnings = 0;
   for (const src of sources) {
-    const md = await fs.readFile(path.join(ROOT, src.rel), 'utf8');
-    const title = extractTitle(md, path.basename(src.rel, '.md').replace(/-/g, ' '));
+    const rawMd = await fs.readFile(path.join(ROOT, src.rel), 'utf8');
+    // Developer-only sections stay in the source README but never leak into the live page.
+    const md = src.rel === 'README.md'
+      ? rawMd.replace(/<!-- DEV-DOCS:START -->[\s\S]*?<!-- DEV-DOCS:END -->/g, '')
+      : rawMd;
+    // k-ui law: zero em-dash anywhere in rendered UI or content.
+    const title = extractTitle(md, path.basename(src.rel, '.md').replace(/-/g, ' ')).replace(/\u2014/g, '-');
     const depth = src.out.split('/').length - 1;
     const prefix = depth ? '../'.repeat(depth) : '';
     const navHtml = renderSidebar(await parseSidebar(prefix));
@@ -456,6 +486,7 @@ async function main() {
       renderWarnings++;
       body = `<pre>${escapeHtml(md)}</pre>`;
     }
+    body = body.replace(/\u2014/g, '-');
     const outFile = path.join(DIST, src.out);
     await fs.mkdir(path.dirname(outFile), { recursive: true });
     const url = `/${src.out}`;

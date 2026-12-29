@@ -1,13 +1,13 @@
-# CHANGELOG — K-Homelab Presentation
+# CHANGELOG : K-Homelab Presentation
 
 ## [K-Homelab Refonte] - 2026
 ### Added
 - **Récit récentré sur le Homelab Centralisé (déc. 2025 → avr. 2026) :** `GEN1.md` (Le Socle Centralisé), `HORIZON.md` (KpihX-Labs) et [IDEAS.md](IDEAS.md) (ouvertures concrètes), avec [README.md](README.md) comme porte d'entrée narrative.
-- **Site statique haute fidélité (`site/`) :** Vite + remark/rehype, `_sidebar.md` comme source de navigation, recherche plein texte `Ctrl K`, thème sombre/clair, fil d'Ariane, sommaire de page, pager, Mermaid, liens relatifs multi-niveaux, `.nojekyll`.
+- **Documentation navigable :** navigation structurée, recherche plein texte, fil d'Ariane, sommaire de page, pager et diagrammes Mermaid.
 
 ### Changed
 - **Rename complet :** `kpihx-labs/presentation` ➔ `kpihx-labs/k-homelab-presentation` (local, GitLab ID 79774010, GitHub), remotes SSH propres, pages `https://kpihx-labs.github.io/k-homelab-presentation/`.
-- **Tous les liens internes** convertis en liens Markdown relatifs (source lisible sur GitHub/GitLab, compiled en `.html` relatif dans `dist/`).
+- **Tous les liens internes** sont relatifs, lisibles sur GitHub/GitLab comme sur le site publié.
 - **Tutos conservés à 100 %** : `tutos_live/1..6`, `n8n/`, `security/`, `annexes/`, `templates/` sans perte d'information.
 
 ### Removed

@@ -1,25 +1,45 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark" data-base="../">
+<html lang="fr" data-theme="dark" data-default-theme="dark" data-base="../">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🚀 Tuto Live 4 : Réseau Overlay et DNS Privé (Tailscale &amp; AdGuard) — K-Homelab</title>
-  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs — un homelab centralisé (déc. 2025 → avr. 2026) vers un cloud personnel zero-trust.">
-  <link rel="icon" href="../assets/k-homelab-logo.png" type="image/png">
+  <title>🚀 Tuto Live 4 : Réseau Overlay et DNS Privé (Tailscale &amp; AdGuard) - K-Homelab</title>
+  <meta name="description" content="K-Homelab : l'odyssée souveraine de KpihX Labs, un homelab centralisé vers un cloud personnel zero-trust.">
+  <meta property="og:image" content="../assets/og-kpihx-labs.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/site.css">
-  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
+  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="text:KπX-Labs" data-pi-cycle="text:KπX-Labs,shape:homelab,shape:pi,text:Homelab" aria-hidden="true"></canvas>
   <a class="skip-link" href="#content">Aller au contenu</a>
   <div class="scroll-progress" id="scroll-progress"></div>
   <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
     <div class="sidebar-head">
-      <a class="brand" href="../index.html"><img src="../assets/k-homelab-logo.png" alt="K-Homelab logo"><span>🏛️ K-Homelab</span></a>
-      <button class="search-trigger" id="search-trigger" type="button"><span>🔍 Explorer la documentation…</span><kbd>Ctrl K</kbd></button>
+      <div class="sidebar-brand-row">
+        <a class="brand" href="../index.html" data-pi="shape:homelab"><span class="k-brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Homelab / Sentinel: Sovereign 3-tier server rack + status LEDs (2-token adaptive SVG) -->
+  <g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="11" width="40" height="12" rx="2.5"/>
+    <rect x="12" y="26" width="40" height="12" rx="2.5"/>
+    <rect x="12" y="41" width="40" height="12" rx="2.5"/>
+    <path d="M34 17h12M34 32h12M34 47h12"/>
+  </g>
+  <!-- Active status indicators in surgical accent -->
+  <g fill="var(--logo-accent, #d4a15e)">
+    <circle cx="19" cy="17" r="2.2"/>
+    <circle cx="19" cy="32" r="2.2"/>
+    <circle cx="19" cy="47" r="2.2"/>
+  </g>
+</svg>
+</span><span>K-Homelab</span></a>
+        <button class="k-icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer la navigation"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <button class="search-trigger" id="search-trigger" type="button"><span>Explorer la documentation</span><kbd>Ctrl K</kbd></button>
     </div>
     <nav class="sidebar-nav"><details class="nav-group" open><summary class="nav-group-title">🧭 L&#39;Odyssée</summary><div class="nav-group-body"><a class="nav-link" href="../index.html">🏠 Accueil</a>
 <a class="nav-link" href="../GEN1.html">🧱 Le Socle Centralisé</a>
-<a class="nav-link" href="../HORIZON.html">🔭 Horizon — KpihX-Labs</a></div></details>
+<a class="nav-link" href="../HORIZON.html">🔭 Horizon : KpihX-Labs</a></div></details>
 <details class="nav-group" open><summary class="nav-group-title">📖 Récit &amp; Cartographie</summary><div class="nav-group-body"><a class="nav-link" href="../VISION.html">🔭 Vision : l&#39;ADN</a>
 <a class="nav-link" href="../STATE_OF_THE_ART.html">🏗️ État de l&#39;Art</a>
 <a class="nav-link" href="../EVOLUTION.html">🕒 Évolution</a>
@@ -46,22 +66,26 @@
 <a class="nav-link" href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🐙 GitHub Source</a>
 <a class="nav-link" href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">🦊 GitLab Source</a>
 <a class="nav-link" href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">🔬 ScienCurious</a></div></details></nav>
-    <div class="sidebar-foot">
-      <a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer">GitLab</a>
-      <a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer">ScienCurious</a>
-    </div>
+    <div class="sidebar-foot"><a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.4-6.3-3m12.6 6v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C5.9 2.1 4.8 2.5 4.8 2.5a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 3.3 9.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V22"/></svg></a><a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 13.3-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2H7.3l-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2a1.3 1.3 0 0 0 .5 1.5L12 21.5l9.5-6.7a1.3 1.3 0 0 0 .5-1.5Z"/></svg></a><a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer" aria-label="ScienCurious" title="ScienCurious"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a></div>
   </aside>
-  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" data-open="false"></div>
   <div class="page-shell">
-    <header class="topbar">
-      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation">☰</button>
-      <div class="breadcrumb"><a href="../index.html">Accueil</a><span class="crumb-sep">/</span><span>Tutos Live</span><span class="crumb-sep">/</span><span>4 Reseau Overlay Tailscale</span></div>
-      <div class="topbar-actions">
-        <a class="icon-btn topbar-link" href="../GEN1.html" title="Le Socle Centralisé — Architecture & Tutos">Socle</a>
-        <a class="icon-btn topbar-link" href="../tutos_live/index.html" title="Index des 12 Tutos Live">Tutos</a>
-        <a class="icon-btn topbar-link" href="../HORIZON.html" title="Horizon — KpihX-Labs">Horizon</a>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer thème sombre/clair" title="Basculer le thème">🌙</button>
+    <header class="k-header">
+      <div class="k-header-inner">
+        <button class="k-icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="breadcrumb"><a href="../index.html">Accueil</a><span class="crumb-sep">/</span><span>Tutos Live</span><span class="crumb-sep">/</span><span>4 Reseau Overlay Tailscale</span></div>
+        <div class="k-header-right">
+          <nav class="k-nav" aria-label="Accès rapide">
+            <a href="../GEN1.html" title="Le Socle Centralisé">Socle</a>
+            <a href="../tutos_live/index.html" title="Index des tutos live">Tutos</a>
+            <a href="../HORIZON.html" title="Horizon">Horizon</a>
+            <button class="k-nav-btn" id="header-search" type="button" title="Rechercher (Ctrl K)">Rechercher</button>
+          </nav>
+          <button class="k-icon-btn" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème">
+            <span class="k-icon-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></span>
+            <span class="k-icon-moon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"/></svg></span>
+          </button>
+        </div>
       </div>
     </header>
     <div class="content-grid">
@@ -211,18 +235,18 @@ Installez l'app Tailscale, activez le VPN. Accédez à <code>https://sentinel.pv
 <li>Il a <code>accept-dns=false</code> pour utiliser exclusivement les serveurs DNS infaillibles de l'école (pas de boucle locale).</li>
 <li>Le Split DNS d'AdGuard fonctionne de manière transparente pour le reste des appareils du mesh.</li>
 </ul>
-<p><strong>Leçon apprise :</strong> L'abstraction est puissante, mais elle ne doit jamais créer de dépendances circulaires entre l'hôte et ses propres conteneurs.</p></article><nav class="pager"><a class="pager-card prev" href="../tutos_live/3-industrialisation-devops.html"><span class="pager-label">← Précédent</span><span class="pager-title">3. Industrialisation CI/CD DevOps</span></a><a class="pager-card next" href="../tutos_live/5-exposition-publique-cloudflare.html"><span class="pager-label">Suivant →</span><span class="pager-title">5. Exposition Cloudflare Zero Trust</span></a></nav><footer class="site-footer">K-Homelab · <a href="https://kpihx-labs.github.io/k-homelab-presentation/">kpihx-labs.github.io/k-homelab-presentation</a> · Vite + remark/rehype · dark/light · Ctrl K search</footer></main>
+<p><strong>Leçon apprise :</strong> L'abstraction est puissante, mais elle ne doit jamais créer de dépendances circulaires entre l'hôte et ses propres conteneurs.</p></article><nav class="pager"><a class="pager-card prev" href="../tutos_live/3-industrialisation-devops.html"><span class="pager-label">← Précédent</span><span class="pager-title">3. Industrialisation CI/CD DevOps</span></a><a class="pager-card next" href="../tutos_live/5-exposition-publique-cloudflare.html"><span class="pager-label">Suivant →</span><span class="pager-title">5. Exposition Cloudflare Zero Trust</span></a></nav><footer class="site-footer k-footer"><span>K-Homelab</span><div class="k-footer-links"><a href="https://github.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.4-6.3-3m12.6 6v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C5.9 2.1 4.8 2.5 4.8 2.5a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 3.3 9.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V22"/></svg></a><a href="https://gitlab.com/kpihx-labs/k-homelab-presentation" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 13.3-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2H7.3l-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2a1.3 1.3 0 0 0 .5 1.5L12 21.5l9.5-6.7a1.3 1.3 0 0 0 .5-1.5Z"/></svg></a><a href="https://kpihx-labs.github.io/sciencurious/" target="_blank" rel="noopener noreferrer" aria-label="ScienCurious" title="ScienCurious"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a></div></footer></main>
       <nav class="page-toc" aria-label="Sur cette page"><div class="toc-title">Sur cette page</div><ul><li class="toc-depth-2"><a href="#️-phase-0--installation-sur-lhôte-proxmox-pve">🏗️ PHASE 0 : INSTALLATION SUR L&#39;HÔTE (PROXMOX PVE)</a></li><li class="toc-depth-3"><a href="#-pourquoi-faire-cela-">🤔 Pourquoi faire cela ?</a></li><li class="toc-depth-3"><a href="#-la-solution">✅ La Solution</a></li><li class="toc-depth-2"><a href="#-phase-1--labstraction-dns-magique-adguard-home">📖 PHASE 1 : L&#39;ABSTRACTION DNS MAGIQUE (ADGUARD HOME)</a></li><li class="toc-depth-3"><a href="#-pourquoi-faire-cela--1">🤔 Pourquoi faire cela ?</a></li><li class="toc-depth-2"><a href="#️-phase-2--le-tunnel-invisible-tailscale">🛡️ PHASE 2 : LE TUNNEL INVISIBLE (TAILSCALE)</a></li><li class="toc-depth-2"><a href="#-phase-3--la-plomberie-tailscale-serve">🚦 PHASE 3 : LA PLOMBERIE (TAILSCALE SERVE)</a></li><li class="toc-depth-2"><a href="#️-phase-4--le-split-dns-la-touche-finale-sur-tailscale">🛰️ PHASE 4 : LE SPLIT DNS (LA TOUCHE FINALE SUR TAILSCALE)</a></li><li class="toc-depth-2"><a href="#-phase-5--configuration-des-clients">📱 PHASE 5 : CONFIGURATION DES CLIENTS</a></li><li class="toc-depth-3"><a href="#-résumé-de-la-mécanique">🔄 RÉSUMÉ DE LA MÉCANIQUE</a></li><li class="toc-depth-2"><a href="#️-post-mortem--léchec-du-double-tailscale-pourquoi-nous-avons-changé-de-méthode">⚠️ POST-MORTEM : L&#39;Échec du &quot;Double Tailscale&quot; (Pourquoi nous avons changé de méthode)</a></li><li class="toc-depth-3"><a href="#-le-problème-rencontré--le-cercle-vicieux-du-dns">💥 Le problème rencontré : Le Cercle Vicieux du DNS</a></li><li class="toc-depth-3"><a href="#️-la-nouvelle-philosophie-subnet-routing">🛠️ La nouvelle philosophie (Subnet Routing)</a></li></ul></nav>
     </div>
   </div>
   <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
     <div class="search-box">
-      <input id="search-input" type="search" placeholder="🔍 Rechercher tutos, services, architecture…" autocomplete="off" spellcheck="false">
-      <button class="icon-btn" id="search-close" type="button" aria-label="Fermer">✕</button>
+      <input id="search-input" type="search" placeholder="Rechercher tutos, services, architecture" autocomplete="off" spellcheck="false">
+      <button class="k-icon-btn" id="search-close" type="button" aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="search-results" id="search-results"></div>
   </div>
-  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="icon-btn" id="lightbox-close" type="button" aria-label="Fermer">✕</button></div>
+  <div class="lightbox" id="lightbox" hidden><img id="lightbox-img" alt="Figure agrandie"><button class="k-icon-btn" id="lightbox-close" type="button" aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <script type="module" src="../assets/site.js"></script>
 </body>
 </html>

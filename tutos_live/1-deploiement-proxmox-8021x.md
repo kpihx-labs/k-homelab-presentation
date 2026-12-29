@@ -192,7 +192,7 @@ Une fois le serveur redémarré avec la nouvelle configuration, tapez `ip a` pou
 
 ---
 
-## 🔒 PHASE 6 : OPTIMISATION — IDENTITÉ STATIQUE DU CLUSTER
+## 🔒 PHASE 6 : OPTIMISATION, IDENTITÉ STATIQUE DU CLUSTER
 
 **🤔 Pourquoi faire cela ?**
 Par défaut, Proxmox lie son identité à l'IP de `vmbr0`. Sur un réseau DHCP (comme l'X), si votre IP change, le cluster Proxmox "perd la tête" car il ne trouve plus son nom associé à son IP dans `/etc/hosts`. Cela provoque des erreurs critiques de type `ipcc_send_rec failed`.

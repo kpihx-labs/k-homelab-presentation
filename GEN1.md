@@ -1,4 +1,4 @@
-# 🧱 Le Socle Centralisé — Architecture & Tutos Live
+# 🧱 Le Socle Centralisé : Architecture & Tutos Live
 
 > **Époque :** décembre 2025 → avril 2026 · **Mot d'ordre :** *rendre l'instable stable, puis rendre la stabilité reproductible.*
 > Ce document raconte l'architecture réelle du Homelab : un seul serveur, un seul Docker-Host, et douze tutos live écrits « Problème ➔ Pourquoi ➔ Solution ». Rien n'a été ajouté après coup : chaque service présent ici a été déployé, cassé, réparé puis documenté sur le terrain.
@@ -8,12 +8,12 @@
 Tout commence avec un vieux laptop AMD à l'écran presque mort, 1 To de SSD, branché derrière **eduroam** à l'École Polytechnique : auth **802.1X**, IP DHCP mouvante, proxy HTTP obligatoire, ports entrants bloqués. Le premier défi n'est pas d'héberger un service, c'est de **rester joignable**.
 
 <div class="kh-timeline">
-  <div><strong>1. Survivre au réseau (802.1X)</strong> — <code>wpa_supplicant</code>, whitelist MAC, <code>SECLEVEL=0</code> OpenSSL pour le RADIUS EAP-TTLS/PAP, et NAT <code>vmbr1</code> pour masquer le LXC interne.</div>
-  <div><strong>2. Industrialiser (CI/CD)</strong> — PC ➔ GitLab ➔ Homelab, Runner local, miroir GitHub, templates versionnés.</div>
-  <div><strong>3. Abstraire le réseau (Tailscale + AdGuard)</strong> — Split DNS <code>*.pve</code> / <code>*.kpihx-labs.com</code>, Subnet Routing sur l'hôte PVE.</div>
-  <div><strong>4. Exposer sans ouvrir de port (Cloudflare Tunnel)</strong> — HTTP2 au travers du proxy de l'X, Zero Trust + OAuth Google.</div>
-  <div><strong>5. Certifier sans exposer (DNS-01)</strong> — Wildcard Let's Encrypt <code>*.kpihx-labs.com</code>, « Stealth Trusted ».</div>
-  <div><strong>6. Stabiliser & orchestrer</strong> — Network Watchdog V3, sauvegardes 3-2-1, Watchtower, n8n privé, Phoenix v3.1.</div>
+  <div><strong>1. Survivre au réseau (802.1X)</strong> : <code>wpa_supplicant</code>, whitelist MAC, <code>SECLEVEL=0</code> OpenSSL pour le RADIUS EAP-TTLS/PAP, et NAT <code>vmbr1</code> pour masquer le LXC interne.</div>
+  <div><strong>2. Industrialiser (CI/CD)</strong> : PC ➔ GitLab ➔ Homelab, Runner local, miroir GitHub, templates versionnés.</div>
+  <div><strong>3. Abstraire le réseau (Tailscale + AdGuard)</strong> : Split DNS <code>*.pve</code> / <code>*.kpihx-labs.com</code>, Subnet Routing sur l'hôte PVE.</div>
+  <div><strong>4. Exposer sans ouvrir de port (Cloudflare Tunnel)</strong> : HTTP2 au travers du proxy de l'X, Zero Trust + OAuth Google.</div>
+  <div><strong>5. Certifier sans exposer (DNS-01)</strong> : Wildcard Let's Encrypt <code>*.kpihx-labs.com</code>, « Stealth Trusted ».</div>
+  <div><strong>6. Stabiliser & orchestrer</strong> : Network Watchdog V3, sauvegardes 3-2-1, Watchtower, n8n privé, Phoenix v3.1.</div>
 </div>
 
 ```mermaid
@@ -41,25 +41,25 @@ flowchart LR
 
 > L'index narratif de la série se trouve dans [tutos_live/README.md](tutos_live/README.md).
 
-## 🤖 n8n — Le cerveau d'orchestration privé
+## 🤖 n8n : Le cerveau d'orchestration privé
 
 - [Index n8n](tutos_live/n8n/README.md)
-- [1-deploiement-n8n-prive.md — Déploiement du Cerveau n8n Privé](tutos_live/n8n/1-deploiement-n8n-prive.md) : double accès privé (`n8n.kpihx-labs.com` principal, `n8n.pve` fallback), PostgreSQL dédié, templates `n8n.env.example` et `n8n.docker-compose.yaml`.
+- [1-deploiement-n8n-prive.md : Déploiement du Cerveau n8n Privé](tutos_live/n8n/1-deploiement-n8n-prive.md) : double accès privé (`n8n.kpihx-labs.com` principal, `n8n.pve` fallback), PostgreSQL dédié, templates `n8n.env.example` et `n8n.docker-compose.yaml`.
 
 ## 🛡️ Sécurité & résilience
 
 | Tuto | Rôle |
 |------|------|
-| [1-sauvegarde-maintenance-321.md — Stratégie 3-2-1](tutos_live/security/1-sauvegarde-maintenance-321.md) | Copie locale Proxmox + SSD externe + Google Drive, 3h du matin, maintenance samedi 4h, purge Docker 5h ; Phoenix v3.1 `hsh` et restauration déterministe |
-| [2-automatisation-watchtower.md — Mises à jour Automatiques](tutos_live/security/2-automatisation-watchtower.md) | Watchtower API v1.44, `watchtower.yaml` |
-| [3-bouclier-inactivite-ssh.md — Bouclier d'Inactivité SSH](tutos_live/security/3-bouclier-inactivite-ssh.md) | Auto-logout, clés uniquement, durcissement SSH |
+| [1-sauvegarde-maintenance-321.md : Stratégie 3-2-1](tutos_live/security/1-sauvegarde-maintenance-321.md) | Copie locale Proxmox + SSD externe + Google Drive, 3h du matin, maintenance samedi 4h, purge Docker 5h ; Phoenix v3.1 `hsh` et restauration déterministe |
+| [2-automatisation-watchtower.md : Mises à jour Automatiques](tutos_live/security/2-automatisation-watchtower.md) | Watchtower API v1.44, `watchtower.yaml` |
+| [3-bouclier-inactivite-ssh.md : Bouclier d'Inactivité SSH](tutos_live/security/3-bouclier-inactivite-ssh.md) | Auto-logout, clés uniquement, durcissement SSH |
 
 ## 🧰 Annexes terrain
 
 | Annexe | Rôle |
 |--------|------|
-| [1-network-watchdog-v3.md — Network Watchdog V3](tutos_live/annexes/1-network-watchdog-v3.md) | Auto-réparation graduelle (ifdown/ifup → DHCP → WPA → networking), logs `/var/log/network_watchdog.log`, alertes Telegram |
-| [2-termux-ssh-toolkit.md — Termux SSH Homelab Toolkit](tutos_live/annexes/2-termux-ssh-toolkit.md) | Scan IP dynamique + hostkey SSH + mise à jour `.ssh/config` sur Android sans root |
+| [1-network-watchdog-v3.md : Network Watchdog V3](tutos_live/annexes/1-network-watchdog-v3.md) | Auto-réparation graduelle (ifdown/ifup → DHCP → WPA → networking), logs `/var/log/network_watchdog.log`, alertes Telegram |
+| [2-termux-ssh-toolkit.md : Termux SSH Homelab Toolkit](tutos_live/annexes/2-termux-ssh-toolkit.md) | Scan IP dynamique + hostkey SSH + mise à jour `.ssh/config` sur Android sans root |
 
 ## 🧩 Templates immuables
 

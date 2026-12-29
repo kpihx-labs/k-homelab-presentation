@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# pve_finder.sh — Scan IP, match fingerprint, update SSH config, notify Telegram
+# pve_finder.sh : Scan IP, match fingerprint, update SSH config, notify Telegram
 # Description: This script compensates for the lack of mDNS/Avahi support on Android.
 # It scans a range of IPs around the last known address and matches the SSH fingerprint.
 

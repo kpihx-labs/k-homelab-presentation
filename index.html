@@ -1,24 +1,35 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="refresh" content="0; url=dist/index.html">
-  <title>K-Homelab — L'Odyssée Souveraine</title>
-  <link rel="icon" href="assets/k-homelab-logo.png" type="image/png">
+  <title>K-Homelab : L'Odyssée Souveraine</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <style>
-    html,body{margin:0;min-height:100%;background:#14171c;color:#e6ebf0;font-family:"Segoe UI",system-ui,sans-serif;display:grid;place-items:center;text-align:center}
-    main{max-width:640px;padding:2rem}
-    a{color:#7ee8d2}
-    img{max-width:180px;border-radius:14px}
-    code{background:#222933;padding:.15em .4em;border-radius:4px;color:#e4c09a}
+    :root { --k-bg-root: #040405; --k-text-primary: #ffffff; --k-text-secondary: #dcdce4; --k-accent: #d4a15e; }
+    html, body { margin: 0; min-height: 100%; background: linear-gradient(128deg, #030304 0%, #0e0e11 100%); color: var(--k-text-secondary);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; display: grid; place-items: center; text-align: center; }
+    main { max-width: 640px; padding: 2rem; }
+    .k-brand-icon { --logo-ink: var(--k-text-primary); --logo-accent: var(--k-accent); color: var(--k-text-primary); }
+    .k-brand-icon svg { width: 48px; height: 48px; display: block; margin: 0 auto 1rem; }
+    h1 { color: var(--k-text-primary); font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; }
+    a { color: var(--k-accent); font-family: ui-monospace, monospace; font-size: .875rem; text-decoration: none; }
+    a:hover { color: var(--k-text-primary); }
+    code { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 4px; padding: .15em .4em; color: var(--k-text-primary); }
   </style>
 </head>
 <body>
   <main>
-    <img src="assets/k-homelab-logo.png" alt="K-Homelab">
+    <span class="k-brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+      <g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="12" y="11" width="40" height="12" rx="2.5"/><rect x="12" y="26" width="40" height="12" rx="2.5"/><rect x="12" y="41" width="40" height="12" rx="2.5"/>
+        <path d="M34 17h12M34 32h12M34 47h12"/>
+      </g>
+      <g fill="var(--logo-accent, #d4a15e)"><circle cx="19" cy="17" r="2.2"/><circle cx="19" cy="32" r="2.2"/><circle cx="19" cy="47" r="2.2"/></g>
+    </svg></span>
     <h1>🏛️ K-Homelab</h1>
-    <p>Le site statique haute fidélité est publié depuis <code>dist/</code>.</p>
+    <p>La documentation souveraine est publiée depuis <code>dist/</code>.</p>
     <p><a href="dist/index.html">Entrer dans la documentation →</a></p>
   </main>
 </body>

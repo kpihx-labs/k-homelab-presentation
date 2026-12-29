@@ -1,5 +1,8 @@
 import 'katex/dist/katex.min.css';
+import '../k-ui/tokens.css';
+import '../k-ui/primitives.css';
 import './style.css';
+import { initPiField } from '../k-ui/pi-field';
 
 const root = document.documentElement;
 const BASE = root.dataset.base || '';
@@ -9,14 +12,18 @@ const themeToggle = document.getElementById('theme-toggle');
 const sidebar = document.getElementById('sidebar');
 const backdrop = document.getElementById('sidebar-backdrop');
 const menuToggle = document.getElementById('menu-toggle');
+const sidebarClose = document.getElementById('sidebar-close');
 const searchModal = document.getElementById('search-modal');
 const searchInput = document.getElementById('search-input');
 const searchResults = document.getElementById('search-results');
 
+/* ------------------------------- π field --------------------------------- */
+const piCanvas = document.getElementById('pi-canvas');
+if (piCanvas) initPiField({ canvas: piCanvas, shapesBaseUrl: `${BASE}assets/shapes` });
+
 /* --------------------------------- theme --------------------------------- */
 function applyTheme(theme) {
   root.dataset.theme = theme;
-  if (themeToggle) themeToggle.textContent = theme === 'dark' ? '🌙' : '☀️';
   try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
   window.dispatchEvent(new CustomEvent('k-homelab:theme', { detail: { theme } }));
 }
@@ -26,9 +33,13 @@ themeToggle?.addEventListener('click', () => applyTheme(root.dataset.theme === '
 /* ------------------------------ mobile sidebar --------------------------- */
 function setSidebar(open) {
   document.body.classList.toggle('sidebar-open', open);
+  backdrop?.setAttribute('data-open', open ? 'true' : 'false');
+  menuToggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 menuToggle?.addEventListener('click', () => setSidebar(!document.body.classList.contains('sidebar-open')));
+sidebarClose?.addEventListener('click', () => setSidebar(false));
 backdrop?.addEventListener('click', () => setSidebar(false));
+sidebar?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setSidebar(false)));
 
 /* ------------------- sidebar collapse state & active nav ------------------ */
 let navState = {};
@@ -106,12 +117,12 @@ for (const pre of document.querySelectorAll('.prose pre:not(.mermaid)')) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'copy-code';
-  btn.textContent = 'Copy';
+  btn.textContent = 'Copier';
   btn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(pre.querySelector('code')?.innerText || pre.innerText);
-      btn.textContent = 'Copied ✓';
-      setTimeout(() => (btn.textContent = 'Copy'), 1400);
+      btn.textContent = 'Copie';
+      setTimeout(() => (btn.textContent = 'Copier'), 1400);
     } catch (_) {}
   });
   pre.appendChild(btn);
@@ -173,6 +184,7 @@ async function openSearch() {
 function closeSearch() { if (searchModal) searchModal.hidden = true; }
 
 document.getElementById('search-trigger')?.addEventListener('click', openSearch);
+document.getElementById('header-search')?.addEventListener('click', openSearch);
 document.getElementById('search-close')?.addEventListener('click', closeSearch);
 searchModal?.addEventListener('click', (e) => { if (e.target === searchModal) closeSearch(); });
 searchInput?.addEventListener('input', () => renderResults(searchInput.value));
@@ -203,16 +215,14 @@ async function renderMermaid() {
   const diagrams = Array.from(document.querySelectorAll('pre.mermaid'));
   if (!diagrams.length) return;
   try {
-    mermaidPromise ||= import('mermaid').then(({ default: mermaid }) => {
-      mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: 'loose',
-        theme: root.dataset.theme === 'dark' ? 'dark' : 'default',
-        themeVariables: { fontFamily: 'Segoe UI, system-ui, sans-serif', fontSize: '15px' },
-      });
-      return mermaid;
-    });
+    mermaidPromise ||= import('mermaid').then(({ default: mermaid }) => mermaid);
     const mermaid = await mermaidPromise;
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose',
+      theme: root.dataset.theme === 'dark' ? 'dark' : 'default',
+      themeVariables: { fontFamily: 'Inter, system-ui, sans-serif', fontSize: '15px' },
+    });
     for (const [i, el] of diagrams.entries()) {
       if (!el.dataset.source) el.dataset.source = el.textContent.trim();
       delete el.dataset.processed;
@@ -226,3 +236,23 @@ async function renderMermaid() {
 }
 renderMermaid();
 window.addEventListener('k-homelab:theme', () => renderMermaid());
+
+/* ------------------------------- TOC focus ------------------------------- */
+const tocLinks = Array.from(document.querySelectorAll('.page-toc a[href^="#"]'));
+if (tocLinks.length && 'IntersectionObserver' in window) {
+  const byId = new Map(tocLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+  const headings = Array.from(byId.keys())
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  const tocObserver = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        tocLinks.forEach((a) => a.classList.remove('active'));
+        byId.get(e.target.id)?.classList.add('active');
+      }
+    },
+    { rootMargin: '-80px 0px -65% 0px', threshold: 0 }
+  );
+  headings.forEach((h) => tocObserver.observe(h));
+}

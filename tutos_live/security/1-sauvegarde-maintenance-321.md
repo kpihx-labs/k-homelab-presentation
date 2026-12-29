@@ -3,7 +3,7 @@
 **Contexte :** Infrastructure de production.
 **Objectif :** Garantir la pérennité des données et la stabilité à long terme (Règle du 3‑2‑1).
 
-> **Architecture Phoenix v3.1** — Tous les scripts sont maintenant regroupés dans des dossiers portables (`proxmox/` et `docker_host/`) déployés directement dans `/root/` de chaque nœud. Plus aucun script dans `/usr/local/bin/` ou `/root/scripts/`.
+> **Architecture Phoenix v3.1** : Tous les scripts sont maintenant regroupés dans des dossiers portables (`proxmox/` et `docker_host/`) déployés directement dans `/root/` de chaque nœud. Plus aucun script dans `/usr/local/bin/` ou `/root/scripts/`.
 
 ---
 
@@ -83,18 +83,18 @@ Le PC Ubuntu sert de **hub de sauvegarde** :
 
 ## 🚨 5. Plan de Reprise d'Activité (PRA)
 
-### 🟦 Scénario A — *Erreur logicielle* (Gravité : Faible)
+### 🟦 Scénario A : *Erreur logicielle* (Gravité : Faible)
 1. Corrigez le code sur votre PC.
 2. `git push` GitLab pour déclencher le CI/CD.
 
-### 🟧 Scénario B — *Erreur système* (Gravité : Moyenne)
+### 🟧 Scénario B : *Erreur système* (Gravité : Moyenne)
 **"La maintenance a planté le conteneur"**
 1. Accédez à Proxmox WebUI : `https://kpihx-labs:8006`
-2. **Stockage local ➔ Backups** — sélectionnez le fichier de 03:00.
+2. **Stockage local ➔ Backups** : sélectionnez le fichier de 03:00.
 3. Cliquez sur **Restore**.
 ⏱️ *Rétablissement : ~5 minutes*
 
-### 🟥 Scénario C — *Catastrophe totale* (Gravité : Critique)
+### 🟥 Scénario C : *Catastrophe totale* (Gravité : Critique)
 **"Le SSD du serveur est mort"**
 1. Réinstallez Proxmox (ISO USB).
 2. Déployez à nouveau `/root/proxmox/` (voir `sh/proxmox/README.md`).
@@ -172,5 +172,5 @@ Le hook :
 | **Sam 04:00** | Cron `kpihx-labs` | APT + Docker Prune + Reboot | `/var/log/maintenance.log` |
 | **Toutes 4 min** | Cron `kpihx-labs` | Watchdog réseau auto-réparant | `/var/log/network_watchdog.log` |
 | **À chaque reboot** | Cron `kpihx-labs` | Notification Telegram | `/var/log/boot_notify_debug.log` |
-| **Manuel** | PC | Miroir HDD depuis PVE + sync Cloud | — |
-| **Manuel** | PC | Backup Vault local chiffré | — |
+| **Manuel** | PC | Miroir HDD depuis PVE + sync Cloud | - |
+| **Manuel** | PC | Backup Vault local chiffré | - |

@@ -107,7 +107,7 @@ Traefik utilise un certificat "maison" (auto-signé). Cloudflare va le rejeter p
 **💡 Cas machine-only (webhooks) :**
 Pour un service exposant des webhooks à des tiers machines (Telegram, WhatsApp, etc.), la logique est la même mais **sans Cloudflare Access** devant, car ces services ne savent pas passer un écran Google OAuth.
 
-**Capture — nouvelle UI Cloudflare :**
+**Capture : nouvelle UI Cloudflare**
 
 ![Cloudflare Published Application Routes](assets/n8n/cloudflare-add-published-route.png)
 

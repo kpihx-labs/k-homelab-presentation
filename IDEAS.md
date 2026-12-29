@@ -1,6 +1,6 @@
 # 💡 Ideas : Prochaines Ouvertures du Homelab
 
-Ce document recense les évolutions concrètes et réalistes qui prolongent l'aventure **décembre 2025 → avril 2026** : un homelab centralisé sur Proxmox VE 8 et un unique Docker-Host, déjà stable, sécurisé et documenté. Chaque piste part d'un besoin observé sur le terrain — pas d'une mode.
+Ce document recense les évolutions concrètes et réalistes qui prolongent l'aventure **décembre 2025 → avril 2026** : un homelab centralisé sur Proxmox VE 8 et un unique Docker-Host, déjà stable, sécurisé et documenté. Chaque piste part d'un besoin observé sur le terrain, pas d'une mode.
 
 ## 🛡️ Résilience & Continuité
 - [ ] **Test de restauration complète (PRA) sur machine neuve :** rejouer `restore_docker_host.sh` / `restore_vault.sh` et la dérivation GPG `hsh` depuis une installation Proxmox vierge, puis chronométrer le temps de reprise.
@@ -26,4 +26,4 @@ Ce document recense les évolutions concrètes et réalistes qui prolongent l'av
 
 ---
 
-> **À suivre — vers une orchestration distribuée / décentralisée en cours de conception :** une réflexion embryonnaire pour la suite du voyage, sans incidence sur l'architecture centralisée documentée dans ce dépôt. Voir [HORIZON.md](HORIZON.md).
+> **À suivre : vers une orchestration distribuée / décentralisée en cours de conception :** une réflexion embryonnaire pour la suite du voyage, sans incidence sur l'architecture centralisée documentée dans ce dépôt. Voir [HORIZON.md](HORIZON.md).
