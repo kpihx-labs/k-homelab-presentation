@@ -6,7 +6,7 @@ import { initPiField } from '../k-ui/pi-field.js';
 
 const root = document.documentElement;
 const BASE = root.dataset.base || '';
-const THEME_KEY = 'k-homelab-theme';
+const THEME_KEY = 'pi-ui-theme';
 const NAV_STATE_KEY = 'k-homelab-nav-state';
 const themeToggle = document.getElementById('theme-toggle');
 const sidebar = document.getElementById('sidebar');
@@ -22,18 +22,31 @@ const piCanvas = document.getElementById('pi-canvas');
 if (piCanvas) initPiField({ canvas: piCanvas, shapesBaseUrl: `${BASE}assets/shapes`, logosBaseUrl: `${BASE}assets` });
 
 /* --------------------------------- theme --------------------------------- */
-function applyTheme(theme) {
+const colorSchemeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function readSavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === 'light' || saved === 'dark' ? saved : null;
+  } catch (_) { return null; }
+}
+function osTheme() { return colorSchemeMq && !colorSchemeMq.matches ? 'light' : 'dark'; }
+function applyTheme(theme, persist = false) {
   // Suspend transitions for one paint so header/sidebar text never flashes
   // dark-on-light or light-on-dark before the reactive --k-* tokens settle.
   root.classList.add('k-theme-switch');
   root.dataset.theme = theme;
   void root.offsetWidth;
   requestAnimationFrame(() => root.classList.remove('k-theme-switch'));
-  try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  if (persist) { try { localStorage.setItem(THEME_KEY, theme); } catch (_) {} }
   window.dispatchEvent(new CustomEvent('k-homelab:theme', { detail: { theme } }));
 }
-applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
-themeToggle?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+applyTheme(readSavedTheme() || osTheme(), false);
+if (colorSchemeMq) {
+  const onOsChange = () => { if (!readSavedTheme()) applyTheme(osTheme(), false); };
+  if (colorSchemeMq.addEventListener) colorSchemeMq.addEventListener('change', onOsChange);
+  else if (colorSchemeMq.addListener) colorSchemeMq.addListener(onOsChange);
+}
+themeToggle?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
 
 /* ------------------------------ mobile sidebar --------------------------- */
 function setSidebar(open) {

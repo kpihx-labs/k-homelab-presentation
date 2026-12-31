@@ -310,7 +310,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix })
   <meta property="og:image" content="${prefix}assets/og-kpihx-labs.png">
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg">
   <link rel="stylesheet" href="${prefix}assets/site.css">
-  <script>try{var t=localStorage.getItem('k-homelab-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>(function(){var r=document.documentElement,k='pi-ui-theme',m=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;function saved(){try{var s=localStorage.getItem(k);return s==='dark'||s==='light'?s:null;}catch(e){return null;}}function os(){return m&&!m.matches?'light':'dark';}r.setAttribute('data-theme',saved()||os());if(m){var on=function(){if(!saved())r.setAttribute('data-theme',os());};if(m.addEventListener)m.addEventListener('change',on);else if(m.addListener)m.addListener(on);}})();</script>
 </head>
 <body>
   <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="logo:homelab" data-pi-cycle="logo:homelab,shape:homelab,shape:pi" aria-hidden="true"></canvas>
