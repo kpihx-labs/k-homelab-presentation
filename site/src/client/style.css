@@ -207,6 +207,8 @@ body.sidebar-open .sidebar-backdrop { opacity: 1; pointer-events: auto; }
 /* ------------------------------- header ---------------------------------- */
 .page-shell { position: relative; z-index: 1; margin-left: 310px; min-height: 100vh; }
 .page-shell .k-header-inner { max-width: none; padding: 10px clamp(14px, 2vw, 26px); }
+.kh-header-brand { flex-shrink: 0; font-size: 13px; font-weight: 600; }
+.kh-header-brand .k-brand-icon svg { width: 20px; height: 20px; }
 .menu-btn { display: none; }
 .breadcrumb {
   flex: 1;
@@ -620,6 +622,9 @@ main { min-width: 0; }
   .prose { padding: 18px 14px; }
   .prose h1 { font-size: 1.55rem; }
   .pager { flex-direction: column; }
+}
+@media (max-width: 680px) {
+  .kh-header-brand span:last-child { display: none; }
 }
 @media (max-width: 480px) {
   .page-shell .k-header-inner { padding: 8px 12px; }

@@ -281,7 +281,7 @@ function plainText(html) {
 
 function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix }) {
   const tocHtml = toc.length
-    ? `<details class="page-toc" open aria-label="Sur cette page"><summary class="toc-title">Sur cette page</summary><ul>${toc
+    ? `<details class="page-toc" open aria-label="On this page"><summary class="toc-title">Sur cette page</summary><ul>${toc
         .map((h) => `<li class="toc-depth-${h.depth}"><a href="#${escapeHtml(h.id)}">${escapeHtml(h.label)}</a></li>`)
         .join('')}</ul></details>`
     : '';
@@ -330,6 +330,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix })
     <header class="k-header">
       <div class="k-header-inner">
         <button class="k-icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Afficher la navigation" aria-expanded="false">${icon('menu', 17)}</button>
+        <a class="k-brand kh-header-brand" href="${prefix}index.html" data-pi="shape:homelab"><span class="k-brand-icon">${BRAND_ICON}</span><span>K-Homelab</span></a>
         <div class="breadcrumb">${breadcrumb}</div>
         <div class="k-header-right">
           <nav class="k-nav" aria-label="Accès rapide">
