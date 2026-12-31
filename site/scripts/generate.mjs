@@ -290,9 +290,11 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix })
     .map((p) => `<a class="pager-card ${p.kind}" href="${escapeHtml(rel(p.href, prefix))}"><span class="pager-label">${p.kind === 'prev' ? '← Précédent' : 'Suivant →'}</span><span class="pager-title">${escapeHtml(p.label)}</span></a>`)
     .join('');
   const socials = [
+    ['K-Homelab', 'https://homelab.kpihx-labs.com', 'globe'],
+    ['GitHub Pages', 'https://kpihx-labs.github.io/k-homelab-presentation/', 'arrow-up-right'],
     ['GitHub', 'https://github.com/kpihx-labs/k-homelab-presentation', 'github'],
     ['GitLab', 'https://gitlab.com/kpihx-labs/k-homelab-presentation', 'gitlab'],
-    ['ScienCurious', 'https://kpihx-labs.github.io/sciencurious/', 'globe'],
+    ['ScienCurious', 'https://science.kpihx-labs.com', 'globe'],
   ];
   const socialLinks = socials
     .map(([label, href, glyph]) => `<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">${icon(glyph, 16)}</a>`)
@@ -311,7 +313,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, prefix })
   <script>try{var t=localStorage.getItem('k-homelab-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="text:KπX-Labs" data-pi-cycle="text:KπX-Labs,shape:homelab,shape:pi,text:Homelab" aria-hidden="true"></canvas>
+  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="logo:homelab" data-pi-cycle="logo:homelab,shape:homelab,shape:pi" aria-hidden="true"></canvas>
   <a class="skip-link" href="#content">Aller au contenu</a>
   <div class="scroll-progress" id="scroll-progress"></div>
   <aside class="sidebar" id="sidebar" aria-label="Navigation du site">

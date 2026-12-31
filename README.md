@@ -61,10 +61,11 @@
 
 | Surface | URL |
 |---------|-----|
-| 🌐 **Documentation (ce site)** | **[kpihx-labs.github.io/k-homelab-presentation](https://kpihx-labs.github.io/k-homelab-presentation/)** |
+| 🌐 **K-Homelab** (principal) | **[homelab.kpihx-labs.com](https://homelab.kpihx-labs.com)** |
+| 📘 GitHub Pages | [kpihx-labs.github.io/k-homelab-presentation](https://kpihx-labs.github.io/k-homelab-presentation/) |
 | 🐙 GitHub | [github.com/kpihx-labs/k-homelab-presentation](https://github.com/kpihx-labs/k-homelab-presentation) |
 | 🦊 GitLab (source de vérité) | [gitlab.com/kpihx-labs/k-homelab-presentation](https://gitlab.com/kpihx-labs/k-homelab-presentation) |
-| 🔬 ScienCurious (site sœur) | [kpihx-labs.github.io/sciencurious](https://kpihx-labs.github.io/sciencurious/) |
+| 🔬 ScienCurious (site sœur) | [science.kpihx-labs.com](https://science.kpihx-labs.com) |
 
 > **Règle de transparence :** chaque tutoriel est écrit « Problème ➔ Pourquoi ➔ Solution », avec les templates immuables qui l'accompagnent dans [`tutos_live/templates/`](https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates). Rien n'est compressé, rien n'est caché.
 
@@ -83,10 +84,10 @@ python3 ~/Labs/KpihX-Labs/k-ui/scripts/check_ui.py site/src/
 
 ## 🎨 Design system souverain
 
-**`~/Labs/KpihX-Labs/k-ui/` (`@kpihx/k-ui`) est la source de vérité unique** du design system, des tokens, des primitives, des icônes, du moteur `pi-field.ts` et de tous les assets (`assets/README.md`).
+**`~/Labs/KpihX-Labs/k-ui/` (`@kpihx/k-ui`) est la source de vérité unique** du design system, des tokens, des primitives, des icônes, du moteur `pi-field.js` et de tous les assets (`assets/README.md`).
 
 - Thème par défaut `D1 Obsidienne` (`[data-theme="dark"]`), bascule iconique vers `L1 Brume` (`[data-theme="light"]`).
-- Fond atmosphérique `k-ui` et champ `π` discret (`pi-field.ts`, `assets/shapes/homelab.svg`, `assets/shapes/pi.svg`, texte).
+- Fond atmosphérique `k-ui` et champ `π` discret (`pi-field.js`, `assets/homelab.svg`, `assets/shapes/homelab.svg`, `assets/shapes/pi.svg`).
 - Logo vectoriel adaptatif 2 tokens (`assets/homelab.svg`), exports `homelab-{dark,light}.png` et bannière `og-kpihx-labs.png` synchronisés depuis `k-ui`.
 - Règles éditoriales : Litote, zéro tiret cadratin, zéro fuite méta, rayons `4px` / `8px`.
 <!-- DEV-DOCS:END -->

@@ -36,7 +36,8 @@
     - [Tous les templates sur GitHub](https://github.com/kpihx-labs/k-homelab-presentation/tree/main/tutos_live/templates)
 
 - **🔗 Surfaces**
-  - [🌐 GitHub Pages](https://kpihx-labs.github.io/k-homelab-presentation/)
+  - [🌐 K-Homelab](https://homelab.kpihx-labs.com)
+  - [📘 GitHub Pages](https://kpihx-labs.github.io/k-homelab-presentation/)
   - [🐙 GitHub Source](https://github.com/kpihx-labs/k-homelab-presentation)
   - [🦊 GitLab Source](https://gitlab.com/kpihx-labs/k-homelab-presentation)
-  - [🔬 ScienCurious](https://kpihx-labs.github.io/sciencurious/)
+  - [🔬 ScienCurious](https://science.kpihx-labs.com)

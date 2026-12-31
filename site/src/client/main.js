@@ -2,7 +2,7 @@ import 'katex/dist/katex.min.css';
 import '../k-ui/tokens.css';
 import '../k-ui/primitives.css';
 import './style.css';
-import { initPiField } from '../k-ui/pi-field';
+import { initPiField } from '../k-ui/pi-field.js';
 
 const root = document.documentElement;
 const BASE = root.dataset.base || '';
@@ -19,7 +19,7 @@ const searchResults = document.getElementById('search-results');
 
 /* ------------------------------- π field --------------------------------- */
 const piCanvas = document.getElementById('pi-canvas');
-if (piCanvas) initPiField({ canvas: piCanvas, shapesBaseUrl: `${BASE}assets/shapes` });
+if (piCanvas) initPiField({ canvas: piCanvas, shapesBaseUrl: `${BASE}assets/shapes`, logosBaseUrl: `${BASE}assets` });
 
 /* --------------------------------- theme --------------------------------- */
 function applyTheme(theme) {
